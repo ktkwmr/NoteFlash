@@ -1,0 +1,145 @@
+#!/usr/bin/env node
+// End-to-end check with Playwright (WEBAPP_BASELINE.md §12-9, 12-11): serves public/ on a local port,
+// plays Lv1 (all right → S, Lv2 opens), plays a stage with misses, a chord stage, the daily challenge,
+// the records and settings screens, in English and on the Japanese and Korean pages, at phone and
+// computer widths. Fails on any console error or CSP violation (the CSP of public/_headers is applied).
+// Math.random is pinned in the page, so the questions are known here (same generator, same seed).
+//   node scripts/test/e2e.mjs [--shots <dir>]
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { extname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { generateStage, generateDaily, mulberry32, utcDate } from "../../public/noteflash/generator.mjs";
+
+const { chromium } = createRequire(import.meta.url)("playwright");
+const ROOT = fileURLToPath(new URL("../../public/", import.meta.url));
+const shotsAt = process.argv.indexOf("--shots");
+const SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
+const csp = (await readFile(join(ROOT, "_headers"), "utf8")).match(/Content-Security-Policy: (.*)/)[1];
+const TYPES = { ".html": "text/html", ".mjs": "text/javascript", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".md": "text/markdown", ".png": "image/png" };
+const server = createServer(async (req, res) => {
+  let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (p.endsWith("/")) p += "index.html";
+  try {
+    const body = await readFile(join(ROOT, p));
+    res.writeHead(200, { "content-type": TYPES[extname(p)] || "application/octet-stream", "content-security-policy": csp });
+    res.end(body);
+  } catch { res.writeHead(404); res.end("not found"); }
+}).listen(0);
+const BASE = `http://localhost:${server.address().port}`;
+const SEED_RANDOM = 0.5, SEED = (SEED_RANDOM * 2 ** 32) >>> 0;
+
+const browser = await chromium.launch();
+let failures = 0;
+const ok = (cond, msg) => { if (!cond) { failures++; console.error("FAIL:", msg); } else console.log("ok:", msg); };
+
+async function newPage(viewport, path = "/noteflash/") {
+  const ctx = await browser.newContext({ viewport, serviceWorkers: "block", locale: "en-US" });
+  await ctx.route("https://static.cloudflareinsights.com/**", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.addInitScript((v) => { Math.random = () => v; }, SEED_RANDOM);
+  await page.goto(BASE + path);
+  await page.waitForSelector("#startBtn");
+  return { page, ctx, errors };
+}
+// Press the key of each pitch class (keys on screen start at C4 = 60)
+async function pressPcs(page, pcs) {
+  for (const pc of pcs) await page.locator(`.key[data-midi="${60 + pc}"]`).dispatchEvent("pointerdown", { pointerId: 1 + pc, button: 0, isPrimary: true });
+}
+async function playStage(page, questions, answers) {
+  await page.waitForSelector("#ready", { state: "hidden" });
+  for (let i = 0; i < questions.length; i++) {
+    await page.waitForFunction((n) => document.getElementById("hudQ").textContent.startsWith(n + "/"), i + 1);
+    await page.waitForTimeout(60);
+    await pressPcs(page, answers(questions[i], i));
+    if (i === 0 && SHOTS) await page.screenshot({ path: `${SHOTS}/play-${page.viewportSize().width}.png` });
+  }
+  await page.waitForSelector("#scrResult:not([hidden])", { timeout: 15000 });
+}
+const right = (q) => q.notes.map((n) => n.pc);
+const wrong = (q) => q.notes.map((n) => (n.pc + 1) % 12);
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390 }]) {
+  const { page, ctx, errors } = await newPage(viewport);
+  const w = viewport.width;
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/title-${w}.png` });
+  // Stage select: only Lv1 open
+  await page.click("#startBtn");
+  ok((await page.locator(".cell.locked").count()) === 4, `${w}: 4 locked levels at first`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/stages-${w}.png` });
+  // Lv1, all right and fast → S, Lv2 opens
+  await page.locator(".cell").first().click();
+  await playStage(page, generateStage(1, "single", mulberry32(SEED)), right);
+  ok((await page.textContent("#resRank")).trim() === "S", `${w}: Lv1 all right → S`);
+  ok((await page.textContent("#resCorrect")).trim() === "10/10", `${w}: 10/10`);
+  ok(+(await page.textContent("#resScore")) > 1000, `${w}: score with combo bonus`);
+  ok(await page.isVisible("#nextBtn"), `${w}: next level button`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/result-${w}.png`, fullPage: true });
+  // Lv2 all wrong → C, no next
+  await page.click("#nextBtn");
+  await playStage(page, generateStage(2, "single", mulberry32(SEED)), wrong);
+  ok((await page.textContent("#resRank")).trim() === "C", `${w}: Lv2 all wrong → C`);
+  ok(!(await page.isVisible("#nextBtn")), `${w}: no next level after C`);
+  ok((await page.locator(".review li.miss").count()) === 10, `${w}: 10 misses in the review`);
+  if (w !== 1280) { await ctx.close(); ok(!errors.length, `${w}: no console errors ${errors.join(" | ")}`); continue; }
+  // Triad stage with labels
+  await page.click("#toHomeBtn");
+  await page.click("#settingsScrBtn");
+  await page.selectOption("#labelSel", "movable-solfege");
+  await page.check("#colorChk");
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/settings-${w}.png`, fullPage: true });
+  await page.locator("[data-back]:visible").click();
+  await page.click("#startBtn");
+  await page.locator(".tab", { hasText: "3 notes" }).click();
+  await page.locator(".cell").first().click();
+  const tri = generateStage(1, "triad", mulberry32(SEED));
+  await playStage(page, tri, (q, i) => (i < 8 ? right(q) : wrong(q)));
+  ok((await page.textContent("#resCorrect")).trim() === "8/10", `${w}: triads 8/10`);
+  ok((await page.textContent("#resRank")).trim() === "A", `${w}: 8 right → A`);
+  // Daily challenge
+  await page.click("#toHomeBtn");
+  await page.locator("#dailyBtns .btn").nth(1).click();
+  await playStage(page, generateDaily(utcDate(), "dyad"), right);
+  ok((await page.textContent("#resBadges")).includes("saved"), `${w}: daily score saved`);
+  await page.click("#toHomeBtn");
+  ok((await page.textContent("#dailyBtns")).includes("·"), `${w}: daily score on the title`);
+  // Records
+  await page.click("#recordsBtn");
+  ok((await page.locator("#heatGrid svg").count()) === 4, `${w}: 4 heat maps`);
+  await page.locator('#heatGrid rect.k[data-midi="64"][data-staff="treble"]').first().click();
+  ok((await page.textContent("#heatInfo")).includes("answers") || (await page.textContent("#heatInfo")).includes("not asked"), `${w}: heat map info`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/records-${w}.png`, fullPage: true });
+  // Weak practice runs
+  await page.click("#weakBtn");
+  await page.waitForSelector("#scrPlay:not([hidden])");
+  await page.click("#quitBtn"); await page.click("#quitBtn");
+  ok(await page.isVisible("#scrRecords"), `${w}: quit weak practice (two presses)`);
+  // Records survive a reload
+  await page.reload(); await page.waitForSelector("#startBtn");
+  await page.click("#startBtn");
+  ok((await page.locator(".cell.locked").count()) === 3, `${w}: Lv2 stays open after reload`);
+  await ctx.close();
+  ok(!errors.length, `${w}: no console errors ${errors.join(" | ")}`);
+}
+
+// Japanese and Korean pages (generated, with <base href>), if built
+for (const l of ["ja", "ko"]) {
+  try { await readFile(join(ROOT, "noteflash", l, "index.html")); } catch { console.log(`skip ${l}: not built`); continue; }
+  const { page, ctx, errors } = await newPage({ width: 390, height: 844 }, `/noteflash/${l}/`);
+  ok((await page.getAttribute("html", "lang")) === l, `${l}: lang`);
+  await page.click("#startBtn");
+  await page.locator(".cell").first().click();
+  await playStage(page, generateStage(1, "single", mulberry32(SEED)), right);
+  ok((await page.textContent("#resRank")).trim() === "S", `${l}: plays`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/result-${l}.png` });
+  await ctx.close();
+  ok(!errors.length, `${l}: no console errors ${errors.join(" | ")}`);
+}
+await browser.close();
+server.close();
+if (failures) { console.error(failures + " failure(s)"); process.exit(1); }
+console.log("all ok");

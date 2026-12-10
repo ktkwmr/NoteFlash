@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<!-- Generated from ../index.html by scripts/build-ja.mjs. Do not edit. -->
+<html lang="ko" data-page-lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <base href="/noteflash/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="NoteFlash" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <title>악보 읽기 연습 게임｜오선의 음표를 피아노 건반으로 맞히기 – NoteFlash</title>
+  <meta name="description" content="오선에 나온 음표(화음도)를 시간이 다 되기 전에 피아노 건반으로 답하는 무료 악보 읽기 연습 게임. 높은음자리표·낮은음자리표·큰보표, 조표와 ♯·♭, 5단계와 HARD 모드, 약한 음 기록, 데일리 챌린지. 휴대폰과 PC에서, 회원 가입 없이 즐길 수 있습니다." />
+  <link rel="canonical" href="https://ktkwmr.com/noteflash/ko/" />
+  <link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/" />
+  <link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/" />
+  <link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NoteFlash" />
+  <meta property="og:title" content="악보 읽기 연습 게임｜오선의 음표를 피아노 건반으로 맞히기 – NoteFlash" />
+  <meta property="og:description" content="오선의 음표를 보고 제한 시간 안에 피아노 건반으로 답하는 악보 읽기 게임. 5단계·화음·HARD 모드·데일리 챌린지. 무료, 가입 없음." />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:url" content="https://ktkwmr.com/noteflash/ko/" />
+  <meta property="og:image" content="https://ktkwmr.com/noteflash/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="NoteFlash: 피아노 건반 위에 오선의 음표와 남은 시간 막대" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "NoteFlash",
+    "url": "https://ktkwmr.com/noteflash/ko/",
+    "description": "오선에 나온 음표·화음을 제한 시간 안에 피아노 건반으로 답하는 악보 읽기 연습 게임. 5단계, HARD 모드, 약한 음 기록, 데일리 챌린지 포함.",
+    "applicationCategory": "GameApplication",
+    "inLanguage": "ko",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "ktkwmr" }
+  }
+  </script>
+  <style>
+    /* Same look as the other ktkwmr.com apps: white toolbar, grey canvas, white panels, black and white */
+    :root {
+      color-scheme: light;
+      --ink: #000; --paper: #fff; --muted: #525252; --subtle: #737373; --line: #e5e5e5; --line-strong: #d4d4d4;
+      --hover-fill: #f5f5f5; --canvas: #f5f5f5; --press: #404040; --press-hover: #262626;
+      /* Right / wrong: green and lighter, orange and darker (the lightness differs too, not only the hue) */
+      --ok: #b2f2bb; --ok-ink: #0b5d1e; --ng: #d9480f; --ng-ink: #fff; --hint: #2f9e44;
+      --paper-shadow: 0 1px 3px rgba(0,0,0,.08), 0 6px 20px rgba(0,0,0,.08);
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+      --radius: 8px; --ctl-h: 34px;
+      --mono: "Cascadia Mono", "Consolas", "SF Mono", Menlo, "MS Gothic", monospace;
+      --sans: "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Meiryo UI", "Meiryo", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      --pad-x: 20px;
+      --gl: max(var(--pad-x), env(safe-area-inset-left, 0px)); --gr: max(var(--pad-x), env(safe-area-inset-right, 0px));
+    }
+    @media (max-width: 900px) { :root { --pad-x: 12px; } }
+    /* Korean: Hangul fonts before the Japanese ones (Yu Gothic UI and Meiryo have no Hangul) */
+    :root:lang(ko) { --sans: "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic", system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100dvh; color: var(--ink); background: var(--canvas); font-family: var(--sans); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+    button, select, input { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Toolbar: sticky with an opaque background (iOS 26 status bar, §9-12). Not sticky while playing, so the game gets the screen */
+    .topbar { position: sticky; top: 0; z-index: 900; background: var(--paper); border-bottom: 1px solid var(--line); padding: calc(8px + env(safe-area-inset-top, 0px)) var(--gr) 8px var(--gl); }
+    html.playing .topbar { position: static; }
+    html.playing body::before { content: ""; display: block; position: sticky; top: 0; z-index: 900; height: env(safe-area-inset-top, 0px); background: var(--paper); }
+    .toolbar { display: flex; align-items: center; gap: 12px 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+    .brand svg { width: 28px; height: 28px; flex: 0 0 auto; }
+    .toolbar .end { margin-left: auto; display: flex; align-items: center; }
+    #settingsBtn { appearance: none; width: 40px; height: 40px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    #settingsBtn svg { flex: none; width: 28px; height: 28px; }
+    @media (hover: hover) { #settingsBtn:hover { background: var(--hover-fill); } }
+
+    /* Settings menu */
+    .menu { position: fixed; z-index: 1000; min-width: 168px; padding: 4px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); }
+    .menu button, .menu a { display: block; width: 100%; height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+    .menu a { line-height: 44px; text-decoration: none; white-space: nowrap; }
+    .menu button:active, .menu a:active { background: var(--line); }
+    .menu button:focus-visible, .menu a:focus-visible { outline-offset: -2px; }
+    @media (hover: hover) { .menu button:hover, .menu a:hover { background: var(--hover-fill); } }
+
+    .canvas { padding: 12px var(--gr) calc(16px + env(safe-area-inset-bottom, 0px)) var(--gl); display: flex; flex-direction: column; gap: 14px; max-width: 1100px; margin: 0 auto; }
+    /* Scrolled to the app's top below the sticky toolbar (no toolbar while playing) */
+    #app { scroll-margin-top: calc(66px + env(safe-area-inset-top, 0px)); }
+    html.playing #app { scroll-margin-top: calc(6px + env(safe-area-inset-top, 0px)); }
+    .panel { background: var(--paper); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: var(--paper-shadow); border-color: transparent; }
+
+    /* Buttons */
+    .btn { appearance: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; touch-action: manipulation; text-decoration: none; }
+    .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .btn.big { min-height: 56px; font-size: 17px; width: 100%; }
+    .btn:disabled, .btn[aria-disabled="true"] { opacity: .4; cursor: default; }
+    @media (hover: hover) { .btn:not(.primary):not(:disabled):hover { border-color: var(--ink); background: var(--hover-fill); } .btn.primary:not(:disabled):hover { background: var(--press-hover); } }
+    .btn, .cell, #settingsBtn, .tab { transition: background-color .12s, border-color .12s, color .12s, transform .1s ease-out; }
+    .btn.is-pressed:not(.primary), .cell.is-pressed, #settingsBtn.is-pressed, .tab.is-pressed { background: var(--line); transform: scale(.94); }
+    .btn.primary.is-pressed { background: var(--press); transform: scale(.97); }
+    @media (prefers-reduced-motion: reduce) { .is-pressed { transform: none !important; } }
+    .icon-btn { min-width: 44px; padding: 0 10px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row > .btn { flex: 1 1 0; min-width: 120px; }
+
+    /* Screens */
+    .screen { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+    .screen-head { display: flex; align-items: center; gap: 10px; }
+    .screen-head h2 { margin: 0; font-size: 18px; }
+    .sub { margin: 0; color: var(--muted); font-size: 13px; }
+    h3 { margin: 0; font-size: 15px; }
+
+    /* Title */
+    .hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 10px 0 4px; }
+    .hero .logo { font-size: 34px; font-weight: 800; letter-spacing: .02em; margin: 0; }
+    .hero p { margin: 0; color: var(--muted); }
+    .title-main { display: grid; gap: 12px; max-width: 520px; width: 100%; margin: 0 auto; }
+    .daily { border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .daily-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .daily-head span { color: var(--subtle); font-size: 12px; font-family: var(--mono); }
+    .daily .row > .btn { flex-direction: column; gap: 0; min-height: 56px; font-size: 14px; }
+    .daily .btn small { font-weight: 600; font-size: 12px; color: var(--subtle); }
+
+    /* Tabs (modes) and the normal / HARD switch */
+    .tabs { display: flex; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+    .tab { flex: 1 1 0; appearance: none; min-height: 44px; border: 0; border-right: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; }
+    .tab:last-child { border-right: 0; }
+    .tab[aria-selected="true"], .tab[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .diff { max-width: 280px; }
+    .tab .new { font-size: 10px; margin-left: 4px; padding: 1px 4px; border-radius: 4px; background: var(--ng); color: #fff; vertical-align: 2px; }
+
+    /* Stage grid */
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .cell { appearance: none; min-height: 96px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--paper); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; touch-action: manipulation; }
+    .cell .lv { font-weight: 800; font-size: 16px; }
+    .cell .rank { font-size: 26px; font-weight: 800; line-height: 1.1; font-family: var(--mono); }
+    .cell .rank.none { color: var(--line-strong); }
+    .cell .best { font-size: 12px; color: var(--subtle); font-family: var(--mono); }
+    .cell.locked { background: var(--hover-fill); color: var(--subtle); cursor: default; }
+    .cell.locked svg { width: 22px; height: 22px; }
+    @media (hover: hover) { .cell:not(.locked):hover { border-color: var(--ink); } }
+    .level-note { margin: 0; color: var(--subtle); font-size: 12px; }
+
+    /* Play */
+    /* The play screen fills the screen height (the toolbar scrolls away while playing): the staff takes what the keyboard leaves */
+    .play { padding: 10px 12px 12px; gap: 6px; height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); min-height: 300px; max-height: 900px; }
+    .hud { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; }
+    .sub-hud { display: flex; justify-content: space-between; gap: 8px; min-height: 18px; }
+    .hud .qn { font-family: var(--mono); font-weight: 700; font-size: 15px; min-width: 3.2em; }
+    .hud .score { font-family: var(--mono); font-weight: 800; font-size: 18px; text-align: right; min-width: 4.5em; }
+    .sub-hud .combo { font-size: 12px; font-weight: 700; color: var(--ink); }
+    .timebar { position: relative; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+    .timebar i { position: absolute; inset: 0; background: var(--ink); transform-origin: left center; }
+    .timebar.low i { background: var(--ng); }
+    .stage-name { font-size: 12px; color: var(--subtle); margin: 0; }
+    .staff-wrap { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+    .staff-wrap svg { width: 100%; height: 100%; max-height: 360px; max-width: 640px; color: var(--ink); display: block; }
+    /* Short screens (a phone held sideways): less around the staff and the keyboard */
+    @media (max-height: 520px) { .play { padding: 6px 10px 8px; gap: 4px; } .kb-foot, .stage-name { display: none; } .play .kb { height: max(110px, 38dvh); } .hud .btn { min-height: 36px; } }
+    .float { position: absolute; top: 8%; right: 10%; font-family: var(--mono); font-weight: 800; font-size: 22px; pointer-events: none; opacity: 0; }
+    .float.show { animation: up .7s ease-out; }
+    @keyframes up { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18px); } }
+    .verdict { position: absolute; left: 0; top: 2px; padding: 2px 12px; border-radius: 99px; font-weight: 800; font-size: 14px; }
+    .verdict.ok { background: var(--ok); color: var(--ok-ink); }
+    .verdict.ng { background: var(--ng); color: var(--ng-ink); }
+    .ready { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; background: rgba(255,255,255,.85); }
+    .pick-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 22px; font-size: 13px; color: var(--muted); }
+    .pick-line b { color: var(--ink); }
+
+    /* Keyboard (keyboard.mjs) */
+    .kb { position: relative; height: clamp(120px, 30dvh, 230px); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; flex: none; }
+    .key { position: absolute; top: 0; margin: 0; padding: 0; appearance: none; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; font-family: var(--sans); touch-action: none; }
+    .key.white { bottom: 0; background: #fff; border: 1px solid #222; border-radius: 0 0 6px 6px; z-index: 1; color: #222; box-shadow: inset 0 -6px 0 #eee; }
+    .key.black { height: 60%; background: #111; border: 1px solid #000; border-radius: 0 0 4px 4px; z-index: 2; color: #fff; box-shadow: inset 0 -4px 0 #333; }
+    .key .lab { display: flex; flex-direction: column; align-items: center; gap: 0; padding-bottom: 8px; font-size: 12px; font-weight: 700; line-height: 1.15; pointer-events: none; white-space: nowrap; }
+    .key.black .lab { font-size: 10px; padding-bottom: 6px; }
+    @media (max-width: 480px) { .key .lab { font-size: 11px; } .key.black .lab { font-size: 9px; } }
+    .key.white.tint[data-step="C"] { background: #fbd9d7; } .key.white.tint[data-step="D"] { background: #fbe2c8; } .key.white.tint[data-step="E"] { background: #f6ebb4; }
+    .key.white.tint[data-step="F"] { background: #cdebd3; } .key.white.tint[data-step="G"] { background: #cfe5fb; } .key.white.tint[data-step="A"] { background: #ddd5f6; } .key.white.tint[data-step="B"] { background: #f6d1df; }
+    .key.white.down { background: #e9ecef; box-shadow: inset 0 -2px 0 #ddd; }
+    .key.black.down { background: #3a3a3a; }
+    .key.white.sel { background: #adb5bd; box-shadow: inset 0 0 0 3px #000; }
+    .key.black.sel { background: #555; box-shadow: inset 0 0 0 3px #fff; }
+    .key.ok { background: var(--ok) !important; color: var(--ok-ink) !important; }
+    .key.ng { background: var(--ng) !important; color: var(--ng-ink) !important; }
+    .key.hint { background: var(--ok) !important; color: var(--ok-ink) !important; box-shadow: inset 0 0 0 4px var(--hint) !important; }
+    .kb-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kb-keys { font-size: 12px; color: var(--subtle); margin: 0; }
+    @media (pointer: coarse) { .kb-keys { display: none; } }
+    kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; color: var(--muted); background: var(--paper); }
+
+    /* Result */
+    .result-top { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: center; }
+    .big-rank { grid-row: span 3; font-size: 76px; line-height: 1; font-weight: 900; font-family: var(--mono); width: 1.2em; text-align: center; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px 16px; margin: 0; }
+    .stats div { display: flex; flex-direction: column; }
+    .stats dt { font-size: 12px; color: var(--subtle); }
+    .stats dd { margin: 0; font-weight: 800; font-size: 18px; font-family: var(--mono); }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge { padding: 4px 10px; border-radius: 6px; font-weight: 800; font-size: 13px; border: 2px solid var(--ink); }
+    .badge.solid { background: var(--ink); color: var(--paper); }
+    .badge.hard { animation: pop 1s ease-out; background: var(--ng); border-color: var(--ng); color: #fff; }
+    @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 40% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+    .review { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+    .review li { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px 8px; display: grid; grid-template-columns: 130px 1fr; gap: 4px 8px; align-items: center; font-size: 12px; }
+    .review li.miss { border-color: var(--ng); }
+    .review svg { width: 130px; height: auto; color: var(--ink); }
+    .review .mark { font-weight: 800; }
+    .review .mark.ok { color: var(--ok-ink); } .review .mark.ng { color: var(--ng); }
+    .review p { margin: 0; color: var(--muted); }
+    .review b { color: var(--ink); }
+
+    /* Settings */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label, .field .lab-t { font-weight: 700; }
+    .field select { min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); color: var(--ink); padding: 0 10px; font-size: 15px; max-width: 360px; }
+    .check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; cursor: pointer; }
+    .check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: #000; flex: none; }
+    .check span { display: flex; flex-direction: column; }
+    .check small { color: var(--subtle); font-size: 12px; }
+    input[type="range"] { width: min(360px, 100%); accent-color: #000; height: 32px; }
+    .langs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .langs a[aria-current="page"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .danger { color: #b91c1c; border-color: #b91c1c !important; }
+
+    /* Records */
+    .rec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .rec-table th, .rec-table td { border-bottom: 1px solid var(--line); padding: 6px 6px; text-align: left; }
+    .rec-table td.num, .rec-table th.num { text-align: right; font-family: var(--mono); }
+    .rec-scroll { overflow-x: auto; }
+    .heat-block { display: flex; flex-direction: column; gap: 6px; }
+    .heat svg { width: 100%; height: auto; display: block; }
+    .heat svg rect.k { cursor: pointer; }
+    .heat-legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--subtle); }
+    .heat-legend .ramp { width: 120px; height: 10px; border-radius: 3px; border: 1px solid var(--line-strong); }
+    .heat-legend .nodata { width: 14px; height: 10px; border: 1px dashed var(--subtle); background: var(--paper); border-radius: 2px; }
+    .heat-info { min-height: 1.6em; font-size: 13px; color: var(--muted); margin: 0; }
+    .heat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+    @media (max-width: 700px) { .heat-grid { grid-template-columns: 1fr; } }
+    details summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+
+    /* Below the app: related apps, description, footer */
+    .related { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 10px 12px; margin: 4px 0 0; }
+    @media (max-width: 600px) { .related { grid-template-columns: minmax(0, 1fr); } }
+    .related a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); color: var(--ink); text-decoration: none; touch-action: manipulation; transition: background-color .12s, border-color .12s, transform .1s ease-out; }
+    .related a > span { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+    .related b { font-size: 14px; font-weight: 700; line-height: 1.4; }
+    .related small { color: var(--subtle); font-size: 12px; line-height: 1.4; }
+    .related svg { flex: none; color: var(--muted); }
+    .related a:active { background: var(--line); transform: scale(.98); }
+    @media (hover: hover) { .related a:hover { border-color: var(--ink); background: var(--hover-fill); } }
+    .intro { max-width: 760px; color: var(--muted); }
+    .intro h1 { font-size: 18px; color: var(--ink); margin: 8px 0 6px; line-height: 1.4; }
+    .intro p { margin: 0 0 10px; }
+    .site-foot { margin-top: 24px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.8; color: var(--muted); }
+    .site-foot .inner { max-width: 760px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+    .site-foot a { color: inherit; text-decoration: none; }
+    .site-foot a:hover { text-decoration: underline; }
+    .site-foot .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+
+    /* Dialogs */
+    dialog.msg { width: min(480px, calc(100vw - 32px)); max-height: calc(100% - 32px); border: 1px solid var(--ink); border-radius: 12px; padding: 24px 24px 20px; box-shadow: var(--shadow); background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    dialog.msg[open] { display: flex; flex-direction: column; }
+    dialog.msg:focus { outline: none; }
+    dialog.msg::backdrop { background: rgba(0, 0, 0, 0.55); }
+    dialog.msg h2 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+    .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .help-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; margin-bottom: 16px; -webkit-overflow-scrolling: touch; }
+    .help-list { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+    .help-list li { margin-bottom: 10px; }
+    .help-list b { color: var(--ink); }
+    .help-list a { color: inherit; }
+    dialog.about { width: min(560px, calc(100vw - 32px)); height: min(640px, calc(100% - 32px)); }
+    p.about-license { margin: 0 0 12px; color: var(--subtle); font-size: 12px; }
+    .about-license a { color: inherit; }
+    .about-body { flex: 1 1 auto; min-height: 0; overflow: auto; margin-bottom: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .about-body pre { margin: 0; padding: 12px; color: var(--muted); font-family: var(--mono); font-size: 11px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .msg-line { margin: 0; min-height: 1.4em; font-size: 13px; color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="toolbar">
+      <div class="brand">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"></rect><path d="M4 6.5h20M4 9.5h20M4 12.5h20" stroke="#fff" stroke-width="1"></path><ellipse cx="11" cy="11" rx="2.6" ry="1.8" transform="rotate(-20 11 11)" fill="#fff"></ellipse><path d="M17.2 4.2l-3 5.2h2.6l-2.2 5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 17h20v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#fff"></path><path d="M8 17v5M12 17v5M16 17v5M20 17v5" stroke="#000" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span>NoteFlash</span>
+      </div>
+      <div class="end">
+        <button id="settingsBtn" type="button" aria-label="메뉴" data-i18n-attr="aria-label:menu" aria-haspopup="menu" aria-expanded="false" aria-controls="settingsMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.89 5.11 L10.33 2.55 L13.67 2.55 L14.11 5.11 A7.2 7.2 0 0 1 15.38 5.64 L17.51 4.14 L19.86 6.49 L18.36 8.62 A7.2 7.2 0 0 1 18.89 9.89 L21.45 10.33 L21.45 13.67 L18.89 14.11 A7.2 7.2 0 0 1 18.36 15.38 L19.86 17.51 L17.51 19.86 L15.38 18.36 A7.2 7.2 0 0 1 14.11 18.89 L13.67 21.45 L10.33 21.45 L9.89 18.89 A7.2 7.2 0 0 1 8.62 18.36 L6.49 19.86 L4.14 17.51 L5.64 15.38 A7.2 7.2 0 0 1 5.11 14.11 L2.55 13.67 L2.55 10.33 L5.11 9.89 A7.2 7.2 0 0 1 5.64 8.62 L4.14 6.49 L6.49 4.14 L8.62 5.64 A7.2 7.2 0 0 1 9.89 5.11 Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="canvas">
+    <section class="panel" id="app" aria-live="off">
+      <!-- 1. Title -->
+      <div class="screen" id="scrTitle">
+        <div class="hero">
+          <p class="logo">NoteFlash</p>
+          <p data-i18n="title.tag">음표를 읽고 건반을 누르세요. 얼마나 빨리 맞힐 수 있을까요?</p>
+        </div>
+        <div class="title-main">
+          <button type="button" class="btn primary big" id="startBtn" data-i18n="title.start">시작</button>
+          <div class="daily">
+            <div class="daily-head"><h3 data-i18n="title.daily">데일리 챌린지</h3><span id="dailyDate"></span></div>
+            <p class="sub" data-i18n="title.dailyNote">오늘은 모두가 같은 10문제(Lv3). 첫 도전만 기록됩니다.</p>
+            <div class="row" id="dailyBtns"></div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="recordsBtn" data-i18n="title.records">기록</button>
+            <button type="button" class="btn" id="settingsScrBtn" data-i18n="title.settings">설정</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Stage select -->
+      <div class="screen" id="scrStages" hidden>
+        <div class="screen-head">
+          <button type="button" class="btn icon-btn" data-back aria-label="뒤로" data-i18n-attr="aria-label:back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg></button>
+          <h2 data-i18n="stages.title">스테이지 선택</h2>
+        </div>
+        <div class="tabs" role="tablist" id="modeTabs"></div>
+        <div class="tabs diff" id="diffTabs" hidden>
+          <button type="button" class="tab" data-diff="normal" aria-pressed="true" data-i18n="diff.normal">보통</button>
+          <button type="button" class="tab" data-diff="hard" aria-pressed="false">HARD</button>
+        </div>
+        <div class="grid" id="stageGrid"></div>
+        <p class="level-note" id="levelNote"></p>
+      </div>
+
+      <!-- 3. Play -->
+      <div class="screen play" id="scrPlay" hidden>
+        <div class="hud">
+          <span class="qn" id="hudQ">1/10</span>
+          <div class="timebar" id="timebar" role="progressbar" aria-label="남은 시간" data-i18n-attr="aria-label:play.time" aria-valuemin="0" aria-valuemax="100"><i id="timefill"></i></div>
+          <span class="score" id="hudScore">0</span>
+          <button type="button" class="btn icon-btn" id="quitBtn" aria-label="그만하기" data-i18n-attr="aria-label:play.quit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+        </div>
+        <div class="sub-hud"><p class="stage-name" id="stageName"></p><span class="combo" id="hudCombo"></span></div>
+        <div class="staff-wrap" id="staffWrap">
+          <div id="staffBox" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div>
+          <span class="float" id="floatPts"></span>
+          <span class="verdict" id="verdict" hidden></span>
+          <div class="ready" id="ready" hidden></div>
+        </div>
+        <div class="pick-line"><span id="pickInfo"></span><span id="playMsg" role="status" aria-live="polite"></span></div>
+        <div id="keyboard" aria-label="피아노 건반" data-i18n-attr="aria-label:kb.label"></div>
+        <div class="kb-foot"><p class="kb-keys" data-i18n-html="kb.keys">컴퓨터 키: <kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>K</kbd> 로 C4~C5</p></div>
+      </div>
+
+      <!-- 4. Result -->
+      <div class="screen" id="scrResult" hidden>
+        <div class="screen-head"><h2 id="resultTitle" data-i18n="result.title">결과</h2></div>
+        <div class="result-top">
+          <div class="big-rank" id="resRank">A</div>
+          <p class="sub" id="resStage"></p>
+          <dl class="stats">
+            <div><dt data-i18n="result.score">점수</dt><dd id="resScore">0</dd></div>
+            <div><dt data-i18n="result.correct">정답 수</dt><dd id="resCorrect">0/10</dd></div>
+            <div><dt data-i18n="result.avg">평균 응답 시간</dt><dd id="resAvg">0.0 s</dd></div>
+            <div><dt data-i18n="result.combo">최대 콤보</dt><dd id="resCombo">0</dd></div>
+          </dl>
+          <div class="badges" id="resBadges"></div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn primary" id="retryBtn" data-i18n="result.retry">다시 하기</button>
+          <button type="button" class="btn" id="nextBtn" data-i18n="result.next">다음 레벨</button>
+          <button type="button" class="btn" id="toStagesBtn" data-i18n="result.stages">스테이지 선택</button>
+          <button type="button" class="btn" id="toHomeBtn" data-i18n="result.home">타이틀</button>
+        </div>
+        <h3 data-i18n="result.review">돌아보기</h3>
+        <ol class="review" id="review"></ol>
+      </div>
+
+      <!-- 5. Settings -->
+      <div class="screen" id="scrSettings" hidden>
+        <div class="screen-head">
+          <button type="button" class="btn icon-btn" data-back aria-label="뒤로" data-i18n-attr="aria-label:back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg></button>
+          <h2 data-i18n="set.title">설정</h2>
+        </div>
+        <div class="field">
+          <label for="labelSel" data-i18n="set.labels">건반 표시</label>
+          <select id="labelSel"></select>
+          <p class="sub" data-i18n="set.labelsHint">이동도·숫자보·사르감은 문제마다 조표에 맞춰 바뀝니다.</p>
+        </div>
+        <label class="check"><input type="checkbox" id="hintChk" /><span><b data-i18n="set.hint">틀리면 정답 건반을 표시</b><small data-i18n="set.hintSub">HARD에서는 나오지 않습니다.</small></span></label>
+        <label class="check"><input type="checkbox" id="colorChk" /><span><b data-i18n="set.colors">색깔 힌트</b><small data-i18n="set.colorsSub">흰건반과 음표를 음이름별 색으로. HARD에서는 쓸 수 없습니다.</small></span></label>
+        <div class="field">
+          <label for="volRange" data-i18n="set.volume">음량</label>
+          <input type="range" id="volRange" min="0" max="100" step="5" />
+        </div>
+        <label class="check"><input type="checkbox" id="sfxChk" /><span><b data-i18n="set.sfx">정답·오답 효과음</b></span></label>
+        <div class="field">
+          <span class="lab-t" data-i18n="set.lang">언어</span>
+          <div class="langs">
+            <a class="btn" href="/noteflash/" data-lang="en" lang="en">English</a>
+            <a class="btn" href="/noteflash/ja/" data-lang="ja" lang="ja">日本語</a>
+            <a class="btn" href="/noteflash/ko/" data-lang="ko" lang="ko">한국어</a>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab-t" data-i18n="set.resetTitle">기록</span>
+          <div><button type="button" class="btn danger" id="resetBtn" data-i18n="set.reset">기록 모두 초기화</button></div>
+          <p class="msg-line" id="resetMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- 6. Records -->
+      <div class="screen" id="scrRecords" hidden>
+        <div class="screen-head">
+          <button type="button" class="btn icon-btn" data-back aria-label="뒤로" data-i18n-attr="aria-label:back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg></button>
+          <h2 data-i18n="rec.title">기록</h2>
+        </div>
+        <div class="field">
+          <h3 data-i18n="rec.weak">약한 음 연습</h3>
+          <p class="sub" data-i18n="rec.weakNote">자주 틀리거나 늦게 맞힌 음일수록 많이 나오는 단음 10문제. 스테이지 기록에는 남지 않습니다.</p>
+          <div><button type="button" class="btn primary" id="weakBtn" data-i18n="rec.weakStart">약한 음 연습하기</button></div>
+          <p class="msg-line" id="weakMsg"></p>
+        </div>
+        <div class="heat-block">
+          <h3 data-i18n="rec.heat">건반별 약한 음</h3>
+          <p class="sub" data-i18n="rec.heatNote">색이 진한 건반일수록 자주 틀린(파랑)·늦게 맞힌(주황) 음입니다. 지금까지의 모든 답에서 계산합니다. 건반을 누르면 숫자가 나옵니다.</p>
+          <div class="heat-grid" id="heatGrid"></div>
+          <p class="heat-info" id="heatInfo" role="status" aria-live="polite"></p>
+          <details><summary data-i18n="rec.table">모든 음의 표</summary><div class="rec-scroll" id="noteTable"></div></details>
+        </div>
+        <div class="field">
+          <h3 data-i18n="rec.stages">스테이지 최고 기록</h3>
+          <div class="rec-scroll" id="stageTable"></div>
+        </div>
+        <div class="field">
+          <h3 data-i18n="rec.daily">데일리 챌린지</h3>
+          <div class="rec-scroll" id="dailyTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 関連アプリへのリンク（2 つ。同じタブ・同じ言語のページへ。定義の正本は ktkwmr/webapp-baseline の related-apps.json） -->
+    <nav class="related" aria-label="관련 앱" data-i18n-attr="aria-label:rel.label">
+      <a href="/notenamer/ko/" data-i18n-attr="href:rel.1.href"><span><b data-i18n="rel.1.text">악보의 음표 아래에 계이름 적기</b><small>Note Namer</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+      <a href="/sheetmusicplayer/" data-i18n-attr="href:rel.2.href"><span><b data-i18n="rel.2.text">악보가 어떤 곡인지 들어 보기</b><small>Sheet Music Player</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+    </nav>
+
+    <section class="intro">
+      <h1 data-i18n="intro.title">악보 읽기 연습 게임 | 오선보의 음표를 피아노 건반으로 맞히기</h1>
+      <div data-i18n-html="intro.body"><p>NoteFlash(노트플래시)는 악보 읽기를 연습하는 무료 게임입니다. 오선보에 음표가 나오면 시간 막대가 다 줄기 전에 같은 음의 피아노 건반을 누르세요. 2음·3음 모드에서는 화음이 나오므로 모든 음의 건반을 누릅니다. 답은 음이름으로 판정하므로 옥타브는 상관없고, C♯과 D♭은 같은 건반입니다.</p>
+        <p>레벨은 5단계. 가운데 도 주변의 다섯 음에서 시작해 낮은음자리표, 덧줄, ♯·♭이 5개까지인 조표, 큰보표로 나아갑니다. A 랭크 이상으로 클리어하면 다음 레벨이 열리고, Lv5를 클리어하면 시간이 짧고 힌트가 없는 HARD가 등장합니다.</p>
+        <p>건반에는 도레미·C D E·Do Re Mi·ドレミ·독일식(H)·До Ре Ми·이동도·숫자보·사르감 등의 음이름을 표시할 수 있습니다. 기록 화면에서 약한 음을 한눈에 볼 수 있고, 약한 음 연습에서는 그 음이 많이 나옵니다. 데일리 챌린지는 그날 모두가 같은 10문제를 풉니다.</p>
+        <p>휴대폰·태블릿·컴퓨터의 브라우저에서 할 수 있습니다. 가입이 필요 없고, 기록은 브라우저 안에만 저장됩니다.</p></div>
+    </section>
+  </main>
+
+  <!-- サイトのフッター（ベースライン §9-14）。アプリの外へ出るリンクは新しいタブで開く -->
+  <footer class="site-foot">
+    <div class="inner">
+      <p class="meta" data-i18n-html="foot.meta"><span>NoteFlash · © 2026 ktkwmr</span>
+        <a href="/noteflash/ko/privacy/" target="_blank" rel="noopener">개인정보 처리방침</a>
+        <a href="/noteflash/ko/about/" target="_blank" rel="noopener">운영자 정보</a>
+        <a href="https://github.com/ktkwmr/NoteFlash" target="_blank" rel="noopener">소스 코드 (GitHub)</a>
+        <a href="https://github.com/ktkwmr/NoteFlash/issues" target="_blank" rel="noopener">의견·버그 신고</a>
+        <a href="https://ktkwmr.com/" target="_blank" rel="noopener">ktkwmr의 다른 앱</a></p>
+    </div>
+  </footer>
+
+  <dialog class="msg" id="helpDlg" tabindex="-1" aria-labelledby="helpTitle">
+    <h2 id="helpTitle" data-i18n="menu.help">게임 방법</h2>
+    <div class="help-body">
+      <ol class="help-list" data-i18n-html="help.body"><li><b>답하는 법</b> – 오선보에 음표가 나옵니다. 막대가 다 줄기 전에 그 음의 건반을 누르세요. 답은 음이름이므로 어느 옥타브의 건반이든 정답입니다.</li>
+        <li><b>2음·3음</b> – 화음의 모든 음의 건반을 원하는 순서로 누르세요. 누른 건반은 선택된 채로 남고, 한 번 더 누르면 해제됩니다. 음표 수만큼 고르면 판정합니다.</li>
+        <li><b>점수</b> – 정답이면 100점에, 남은 시간 0.1초마다 1점을 더합니다. 3문제 연속 정답부터 ×1.5, 6문제 연속부터 ×2.</li>
+        <li><b>랭크</b> – S: 모두 정답이고 평균 응답 시간이 제한 시간의 40% 이내. A: 8문제 이상. B: 6문제 이상. C: 그 미만. A 이상이면 클리어이고 다음 레벨이 열립니다.</li>
+        <li><b>HARD</b> – 한 모드의 Lv5를 클리어하면 그 모드의 HARD가 등장합니다. 시간이 짧고 힌트와 색깔 힌트를 쓸 수 없습니다.</li>
+        <li><b>설정</b> – 건반 표시(도레미·C D E·숫자보 등), 힌트, 색깔, 음량. 컴퓨터에서는 A W S E D F T G Y H U J K 키로 C4~C5를 칠 수 있습니다.</li></ol>
+    </div>
+    <div class="dlg-actions"><button class="btn primary" id="helpClose" type="button" data-i18n="close">닫기</button></div>
+  </dialog>
+
+  <dialog class="msg" id="privacyDlg" tabindex="-1" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle" data-i18n="menu.privacy">개인정보</h2>
+    <div class="help-body">
+      <ul class="help-list" data-i18n-html="privacy.body"><li><b>계정 없음, 전송 없음</b> – 게임은 브라우저 안에서 동작합니다. 답한 내용은 어디에도 보내지 않습니다.</li>
+        <li><b>브라우저에 저장하는 것</b> – 설정, 최고 점수, 데일리 챌린지 점수, 음별 오답 횟수를 다음을 위해 이 브라우저(localStorage)에 저장합니다. 설정의 「기록 모두 초기화」로 기록을 지울 수 있고, 브라우저 설정에서 이 사이트의 데이터를 지우면 모두 지워집니다.</li>
+        <li><b>서버 로그와 조회 수</b> – 이 사이트는 Cloudflare에서 제공합니다. 운영과 보안을 위해 일반적인 접속 기록(IP 주소, 시각, 요청한 페이지 등)이 남습니다. Cloudflare Web Analytics가 쿠키 없이 조회 수를 셉니다(페이지 URL, 참조 페이지, 브라우저 정보, 페이지 로드 시간).</li>
+        <li><b>문의</b> – 질문과 의견은 <a href="https://github.com/ktkwmr/NoteFlash/issues" target="_blank" rel="noopener">GitHub Issues</a>로 보내 주세요.</li>
+        <li><b>자세히</b> – <a href="/noteflash/ko/privacy/" target="_blank" rel="noopener">개인정보 처리방침</a>과 <a href="/noteflash/ko/about/" target="_blank" rel="noopener">운영자 정보</a>를 보세요.</li></ul>
+    </div>
+    <div class="dlg-actions"><button class="btn primary" id="privacyClose" type="button" data-i18n="close">닫기</button></div>
+  </dialog>
+
+  <div class="menu" id="settingsMenu" role="menu" aria-label="메뉴" data-i18n-attr="aria-label:menu" hidden>
+    <button type="button" role="menuitem" id="menuHelp" data-i18n="menu.help">게임 방법</button>
+    <button type="button" role="menuitem" id="menuSettings" data-i18n="title.settings">설정</button>
+    <button type="button" role="menuitem" id="menuPrivacy" data-i18n="menu.privacy">개인정보</button>
+    <button type="button" role="menuitem" id="menuAbout" data-i18n="menu.about">이 앱에 대해</button>
+    <a role="menuitem" id="menuApps" href="https://ktkwmr.com/" target="_blank" rel="noopener" data-i18n="menu.apps" data-i18n-attr="href:home.url">다른 앱</a>
+  </div>
+
+  <dialog class="msg about" id="aboutDlg" tabindex="-1" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle" data-i18n="menu.about">이 앱에 대해</h2>
+    <p class="about-license" data-i18n-html="about.license">© 2026 ktkwmr · <a href="https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE" target="_blank" rel="noopener">MIT 라이선스</a> · 음악 기호는 Bravura(SIL Open Font License)에서 · <a href="/noteflash/ko/about/" target="_blank" rel="noopener">운영자 정보</a></p>
+    <div class="about-body"><pre id="licenseText">Loading…</pre></div>
+    <div class="dlg-actions"><button class="btn primary" id="aboutClose" type="button" data-i18n="close">닫기</button></div>
+  </dialog>
+
+  <script>
+    (async function () {
+      // ---------- English / Japanese / Korean ----------
+      const I18N = {
+        en: {
+          "menu": "Menu",
+          "menu.help": "How to play",
+          "menu.privacy": "Privacy",
+          "menu.about": "About",
+          "menu.apps": "More apps",
+          "home.url": "https://ktkwmr.com/",
+          "close": "Close",
+          "back": "Back",
+          "loading": "Loading…",
+          "err.license": "Could not load the license list.",
+          "err.load": "The game could not start. Reload the page.",
+          "title.tag": "Read the note, press the key. How fast can you go?",
+          "title.start": "Start",
+          "title.daily": "Daily challenge",
+          "title.dailyNote": "The same 10 questions for everyone today (Lv3). Only your first try counts.",
+          "title.records": "Records",
+          "title.settings": "Settings",
+          "daily.notPlayed": "Not played",
+          "daily.played": "{score} · {rank}",
+          "mode.single": "1 note",
+          "mode.dyad": "2 notes",
+          "mode.triad": "3 notes",
+          "stages.title": "Choose a stage",
+          "diff.normal": "Normal",
+          "hard.new": "NEW",
+          "stage.locked": "Locked",
+          "stage.lockedMsg": "Clear Lv{n} with A or S to open this level.",
+          "lv": "Lv{n}",
+          "lv.1": "Treble clef, C4–G4 (white keys)",
+          "lv.2": "Treble clef, C4–G5 (white keys)",
+          "lv.3": "Treble clef with ledger lines, A3–C6; key signatures up to 2 sharps or flats",
+          "lv.4": "Treble or bass clef; key signatures up to 4; some accidentals",
+          "lv.5": "Grand staff, E2–C6; key signatures up to 5; accidentals with ♮",
+          "play.time": "Time left",
+          "play.quit": "Quit",
+          "play.ready": "Ready…",
+          "play.combo": "{n} in a row ×{m}",
+          "play.pick": "Press {n} keys",
+          "play.picked": "{k} of {n} selected",
+          "play.correct": "Right!",
+          "play.wrong": "Miss",
+          "play.timeup": "Time up",
+          "play.stage": "{mode} · Lv{lv}",
+          "play.stageHard": "{mode} · HARD Lv{lv}",
+          "play.daily": "Daily challenge · {mode} · {date}",
+          "play.weak": "Weak-note practice",
+          "play.quitConfirm": "Press × again to quit",
+          "kb.label": "Piano keyboard",
+          "kb.keys": "Computer keys: <kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>K</kbd> play C4–C5",
+          "key.name": "{name}",
+          "staff.label": "A staff with the notes to name",
+          "result.title": "Result",
+          "result.score": "Score",
+          "result.correct": "Correct",
+          "result.avg": "Average time",
+          "result.combo": "Best combo",
+          "result.sec": "{t} s",
+          "result.new": "NEW RECORD",
+          "result.clear": "CLEAR",
+          "result.open": "Lv{n} is open",
+          "result.hard": "HARD appeared!",
+          "result.dailyFirst": "Today's score saved",
+          "result.dailyAgain": "Already played today: this try is not recorded",
+          "result.weak": "Practice: not recorded as a stage",
+          "result.retry": "Play again",
+          "result.next": "Next level",
+          "result.stages": "Stages",
+          "result.home": "Title",
+          "result.review": "Review",
+          "result.answer": "Answer",
+          "result.yours": "You",
+          "result.none": "—",
+          "result.timeout": "time up",
+          "set.title": "Settings",
+          "set.labels": "Key labels",
+          "set.labelsHint": "Movable Do, numbers, and sargam follow the key signature of each question.",
+          "lab.none": "None",
+          "lab.katakana": "ドレミ (Japanese)",
+          "lab.letter": "C D E (letters)",
+          "lab.solfege": "Do Re Mi (fixed Do)",
+          "lab.korean": "도레미 (Korean)",
+          "lab.german": "C D E … H (German)",
+          "lab.cyrillic": "До Ре Ми (Russian etc.)",
+          "lab.movable-katakana": "ドレミ (movable Do)",
+          "lab.movable-solfege": "Do Re Mi (movable Do)",
+          "lab.jianpu": "1 2 3 (numbers, jianpu)",
+          "lab.sargam": "Sa Re Ga (sargam, India)",
+          "set.hint": "Show the right keys after a miss",
+          "set.hintSub": "Not in HARD.",
+          "set.colors": "Colour hint",
+          "set.colorsSub": "White keys and notes coloured by letter name. Not in HARD.",
+          "set.volume": "Volume",
+          "set.sfx": "Sound effects for right and wrong answers",
+          "set.lang": "Language",
+          "set.resetTitle": "Records",
+          "set.reset": "Reset all records",
+          "set.resetConfirm": "Press again to delete all records (stage bests, weak notes, daily scores). Settings are kept.",
+          "set.resetDone": "All records were deleted.",
+          "rec.title": "Records",
+          "rec.weak": "Weak-note practice",
+          "rec.weakNote": "10 single notes, the ones you miss or answer slowly more often. Not recorded as a stage.",
+          "rec.weakStart": "Practice weak notes",
+          "rec.weakNone": "Play a few stages first: there are no answers to learn from yet.",
+          "rec.heat": "Weak notes by key",
+          "rec.heatNote": "Darker keys: missed more often (blue) or answered more slowly (orange), from all your answers. Tap a key for its numbers.",
+          "rec.miss": "Miss rate",
+          "rec.slow": "Slowness (time used of the limit)",
+          "rec.treble": "Treble clef",
+          "rec.bass": "Bass clef",
+          "rec.low": "0%",
+          "rec.high": "100%",
+          "rec.noData": "not asked yet",
+          "rec.cell": "{clef} {note}: {seen} answers, {miss} missed ({rate}%), {slow}% of the time on average",
+          "rec.cellNone": "{clef} {note}: not asked yet",
+          "rec.table": "Table of all notes",
+          "rec.col.note": "Note",
+          "rec.col.seen": "Answers",
+          "rec.col.miss": "Missed",
+          "rec.col.avg": "Avg time",
+          "rec.stages": "Stage bests",
+          "rec.col.stage": "Stage",
+          "rec.col.rank": "Rank",
+          "rec.col.score": "Best score",
+          "rec.col.time": "Best avg time",
+          "rec.daily": "Daily challenge",
+          "rec.col.date": "Date (UTC)",
+          "rec.col.mode": "Mode",
+          "rec.empty": "No records yet.",
+          "intro.title": "Note reading game: name the notes on the staff with a piano keyboard",
+          "intro.body": "<p>NoteFlash is a free game for learning to read music. A note appears on the staff; press the matching piano key before the time bar runs out. In the 2-note and 3-note modes, chords appear and you press every key. Answers count by note name, in any octave, so C♯ and D♭ are the same key.</p>\n        <p>Five levels take you from the five notes around middle C to the bass clef, ledger lines, key signatures with up to five sharps or flats, and the grand staff. Clear a level with rank A or S to open the next one; clear Level 5 to unlock HARD, with less time and no hints.</p>\n        <p>The keys can show note names in many ways: C D E, Do Re Mi, ドレミ, 도레미, German (H), До Ре Ми, movable Do, numbers (jianpu), and sargam. Your records show which notes you miss most, and weak-note practice gives you more of them. The daily challenge gives everyone the same ten questions.</p>\n        <p>It runs in the browser on phones, tablets, and computers. No sign-up; your records stay in your browser.</p>",
+          "help.body": "<li><b>Answer</b> – A note appears on the staff. Press its key on the piano before the bar runs out. Any octave is right: the answer is the note name.</li>\n        <li><b>2 notes, 3 notes</b> – Press each key of the chord, in any order. A pressed key stays selected; press it again to unselect. The answer is checked when you have selected as many keys as there are notes.</li>\n        <li><b>Score</b> – 100 points for a right answer, plus 1 point for each 0.1 second left. From 3 right answers in a row ×1.5, from 6 in a row ×2.</li>\n        <li><b>Rank</b> – S: all right, and fast (on average within 40% of the time). A: 8 or more. B: 6 or more. C: fewer. A or S clears the level and opens the next one.</li>\n        <li><b>HARD</b> – Clear Level 5 of a mode to unlock its HARD levels: less time, no hints, no colours.</li>\n        <li><b>Settings</b> – Key labels (C D E, Do Re Mi, ドレミ, numbers …), hints, colours, volume. On a computer, the keys A W S E D F T G Y H U J K play C4 to C5.</li>",
+          "privacy.body": "<li><b>No accounts, nothing uploaded</b> – The game runs in your browser. Your answers are not sent anywhere.</li>\n        <li><b>Saved in your browser</b> – Your settings, best scores, daily challenge scores, and how often you missed each note are saved in this browser (localStorage) so they are there next time. “Reset all records” in Settings removes the records; clearing this site's data in your browser removes everything.</li>\n        <li><b>Server logs and page views</b> – This site is hosted on Cloudflare. Standard access logs (such as IP address, time, and the requested page) are kept for operation and security. Cloudflare Web Analytics counts page views without cookies (the page URL, referrer, browser information, and page load time).</li>\n        <li><b>Contact</b> – Questions and feedback: <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>.</li>\n        <li><b>Full policy</b> – See the <a href=\"/noteflash/privacy/\" target=\"_blank\" rel=\"noopener\">privacy policy</a> and <a href=\"/noteflash/about/\" target=\"_blank\" rel=\"noopener\">about this site</a>.</li>",
+          "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · Music symbols from Bravura (SIL Open Font License) · <a href=\"/noteflash/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>",
+          "foot.meta": "<span>NoteFlash · © 2026 ktkwmr</span>\n        <a href=\"/noteflash/privacy/\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>\n        <a href=\"/noteflash/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash\" target=\"_blank\" rel=\"noopener\">Source code on GitHub</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">Feedback</a>\n        <a href=\"https://ktkwmr.com/\" target=\"_blank\" rel=\"noopener\">More apps by ktkwmr</a>",
+          "rel.label": "Related apps",
+          "rel.1.text": "Write the note names under your sheet music",
+          "rel.1.href": "/notenamer/",
+          "rel.2.text": "Hear how your sheet music sounds",
+          "rel.2.href": "/sheetmusicplayer/"
+        },
+        ja: {
+          "menu": "メニュー",
+          "menu.help": "遊び方",
+          "menu.privacy": "プライバシー",
+          "menu.about": "このアプリについて",
+          "menu.apps": "ほかのアプリ",
+          "home.url": "https://ktkwmr.com/ja/",
+          "close": "閉じる",
+          "back": "戻る",
+          "loading": "読み込み中…",
+          "err.license": "ライセンスの一覧を読み込めませんでした。",
+          "err.load": "ゲームを始められませんでした。ページを再読み込みしてください。",
+          "title.tag": "音符を読んで、鍵盤を押す。どこまで速く答えられる？",
+          "title.start": "スタート",
+          "title.daily": "デイリーチャレンジ",
+          "title.dailyNote": "今日は全員が同じ10問（Lv3）。記録されるのは最初の1回だけです。",
+          "title.records": "記録",
+          "title.settings": "設定",
+          "daily.notPlayed": "未プレイ",
+          "daily.played": "{score}点 · {rank}",
+          "mode.single": "単音",
+          "mode.dyad": "2音",
+          "mode.triad": "3音",
+          "stages.title": "ステージを選ぶ",
+          "diff.normal": "通常",
+          "hard.new": "NEW",
+          "stage.locked": "未解放",
+          "stage.lockedMsg": "Lv{n} を A 以上でクリアすると開きます。",
+          "lv": "Lv{n}",
+          "lv.1": "ト音記号、C4〜G4（白鍵）",
+          "lv.2": "ト音記号、C4〜G5（白鍵）",
+          "lv.3": "加線ありのト音記号、A3〜C6。調号は♯・♭ 2個まで",
+          "lv.4": "ト音記号またはヘ音記号。調号は4個まで、臨時記号が少し",
+          "lv.5": "大譜表、E2〜C6。調号は5個まで、♮ を含む臨時記号",
+          "play.time": "残り時間",
+          "play.quit": "やめる",
+          "play.ready": "よーい…",
+          "play.combo": "{n}連続 ×{m}",
+          "play.pick": "鍵盤を{n}つ押す",
+          "play.picked": "{n}つのうち{k}つ選択",
+          "play.correct": "正解！",
+          "play.wrong": "ミス",
+          "play.timeup": "時間切れ",
+          "play.stage": "{mode} · Lv{lv}",
+          "play.stageHard": "{mode} · HARD Lv{lv}",
+          "play.daily": "デイリーチャレンジ · {mode} · {date}",
+          "play.weak": "苦手練習",
+          "play.quitConfirm": "もう一度 × を押すとやめます",
+          "kb.label": "ピアノの鍵盤",
+          "kb.keys": "パソコンのキー：<kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>K</kbd> で C4〜C5",
+          "key.name": "{name}",
+          "staff.label": "答える音符が書かれた五線譜",
+          "result.title": "結果",
+          "result.score": "スコア",
+          "result.correct": "正解数",
+          "result.avg": "平均回答時間",
+          "result.combo": "最大コンボ",
+          "result.sec": "{t}秒",
+          "result.new": "NEW RECORD",
+          "result.clear": "CLEAR",
+          "result.open": "Lv{n} が開きました",
+          "result.hard": "HARD 出現！",
+          "result.dailyFirst": "今日のスコアを記録しました",
+          "result.dailyAgain": "今日はプレイ済みのため、この回は記録されません",
+          "result.weak": "練習のため、ステージの記録にはなりません",
+          "result.retry": "もう一度",
+          "result.next": "次のレベル",
+          "result.stages": "ステージ選択",
+          "result.home": "タイトル",
+          "result.review": "振り返り",
+          "result.answer": "正解",
+          "result.yours": "あなた",
+          "result.none": "—",
+          "result.timeout": "時間切れ",
+          "set.title": "設定",
+          "set.labels": "鍵盤のラベル",
+          "set.labelsHint": "移動ド・数字譜・サルガムは、問題ごとの調号に合わせて変わります。",
+          "lab.none": "なし",
+          "lab.katakana": "ドレミ（カタカナ）",
+          "lab.letter": "C D E（英語）",
+          "lab.solfege": "Do Re Mi（固定ド）",
+          "lab.korean": "도레미（韓国語）",
+          "lab.german": "C D E … H（ドイツ式）",
+          "lab.cyrillic": "До Ре Ми（ロシア語など）",
+          "lab.movable-katakana": "ドレミ（移動ド）",
+          "lab.movable-solfege": "Do Re Mi（移動ド）",
+          "lab.jianpu": "1 2 3（数字譜）",
+          "lab.sargam": "Sa Re Ga（インド）",
+          "set.hint": "ミスしたら正しい鍵盤を光らせる",
+          "set.hintSub": "HARD では出ません。",
+          "set.colors": "色分けのヒント",
+          "set.colorsSub": "白鍵と音符を音名ごとの色に。HARD では使えません。",
+          "set.volume": "音量",
+          "set.sfx": "正解・不正解の効果音",
+          "set.lang": "言語",
+          "set.resetTitle": "記録",
+          "set.reset": "記録をすべてリセット",
+          "set.resetConfirm": "もう一度押すと、すべての記録（ステージのベスト、苦手な音、デイリーのスコア）を消します。設定は残ります。",
+          "set.resetDone": "記録をすべて消しました。",
+          "rec.title": "記録",
+          "rec.weak": "苦手練習",
+          "rec.weakNote": "ミスが多い音・答えるのが遅い音ほど多く出る、単音の10問。ステージの記録にはなりません。",
+          "rec.weakStart": "苦手な音を練習",
+          "rec.weakNone": "先にいくつかのステージを遊んでください。まだ答えの記録がありません。",
+          "rec.heat": "鍵盤ごとの苦手な音",
+          "rec.heatNote": "色が濃い鍵盤ほど、ミスが多い（青）・答えるのが遅い（橙）音です。これまでのすべての回答から。鍵盤を押すと数字が出ます。",
+          "rec.miss": "ミス率",
+          "rec.slow": "遅さ（制限時間のうち使った割合）",
+          "rec.treble": "ト音記号",
+          "rec.bass": "ヘ音記号",
+          "rec.low": "0%",
+          "rec.high": "100%",
+          "rec.noData": "まだ出ていない",
+          "rec.cell": "{clef} {note}：{seen}回、ミス{miss}回（{rate}%）、時間の{slow}%を使用（平均）",
+          "rec.cellNone": "{clef} {note}：まだ出ていません",
+          "rec.table": "すべての音の表",
+          "rec.col.note": "音",
+          "rec.col.seen": "回答数",
+          "rec.col.miss": "ミス",
+          "rec.col.avg": "平均時間",
+          "rec.stages": "ステージのベスト",
+          "rec.col.stage": "ステージ",
+          "rec.col.rank": "ランク",
+          "rec.col.score": "ベストスコア",
+          "rec.col.time": "ベスト平均時間",
+          "rec.daily": "デイリーチャレンジ",
+          "rec.col.date": "日付（UTC）",
+          "rec.col.mode": "モード",
+          "rec.empty": "まだ記録がありません。",
+          "intro.title": "譜読み練習ゲーム｜五線譜の音符をピアノの鍵盤で答える",
+          "intro.body": "<p>NoteFlash（ノートフラッシュ）は、楽譜を読む練習をする無料のゲームです。五線譜に音符が出たら、時間のバーがなくなる前に、ピアノの同じ音の鍵盤を押します。2音・3音のモードでは和音が出るので、すべての音の鍵盤を押します。答えは音名で判定するので、オクターブは問いません。C♯ と D♭ は同じ鍵盤です。</p>\n        <p>レベルは5段階。真ん中のドのまわりの5音から始まり、ヘ音記号、加線、♯・♭ が5個までの調号、大譜表へと進みます。A ランク以上でクリアすると次のレベルが開き、Lv5 をクリアすると、時間が短くヒントのない HARD が出現します。</p>\n        <p>鍵盤には、ドレミ・C D E・Do Re Mi・도레미・ドイツ式（H）・До Ре Ми・移動ド・数字譜・サルガムなどの音名を表示できます。記録の画面では苦手な音がひと目でわかり、苦手練習ではその音が多く出ます。デイリーチャレンジは、その日は全員が同じ10問です。</p>\n        <p>スマホ・タブレット・パソコンのブラウザで遊べます。登録は不要で、記録はブラウザの中にだけ保存されます。</p>",
+          "help.body": "<li><b>答え方</b> – 五線譜に音符が出ます。バーがなくなる前に、その音の鍵盤を押します。答えは音名なので、どのオクターブの鍵盤でも正解です。</li>\n        <li><b>2音・3音</b> – 和音のすべての音の鍵盤を、好きな順番で押します。押した鍵盤は選択されたままになり、もう一度押すと解除できます。音符の数だけ選ぶと判定します。</li>\n        <li><b>スコア</b> – 正解で100点、残り時間0.1秒ごとに1点を足します。3問連続正解から×1.5、6問連続から×2。</li>\n        <li><b>ランク</b> – S：全問正解で、平均回答時間が制限時間の40%以内。A：8問以上。B：6問以上。C：それ未満。A 以上でクリアになり、次のレベルが開きます。</li>\n        <li><b>HARD</b> – あるモードの Lv5 をクリアすると、そのモードの HARD が出現します。時間が短く、ヒントや色分けは使えません。</li>\n        <li><b>設定</b> – 鍵盤のラベル（ドレミ・C D E・数字譜など）、ヒント、色分け、音量。パソコンでは A W S E D F T G Y H U J K のキーで C4〜C5 を弾けます。</li>",
+          "privacy.body": "<li><b>アカウントなし・送信なし</b> – ゲームはブラウザの中で動きます。答えた内容はどこにも送られません。</li>\n        <li><b>ブラウザに保存するもの</b> – 設定、ベストスコア、デイリーチャレンジのスコア、音ごとのミスの回数を、次回のためにこのブラウザ（localStorage）に保存します。設定の「記録をすべてリセット」で記録を消せます。ブラウザの設定でこのサイトのデータを消すと、すべて消えます。</li>\n        <li><b>サーバーのログと閲覧数</b> – このサイトは Cloudflare で配信しています。運用とセキュリティのために、通常のアクセスログ（IP アドレス、日時、リクエストしたページなど）が記録されます。Cloudflare Web Analytics が Cookie を使わずに閲覧数を数えます（ページの URL、参照元、ブラウザの情報、ページの読み込み時間）。</li>\n        <li><b>お問い合わせ</b> – 質問やご意見は <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a> へ。</li>\n        <li><b>詳しくは</b> – <a href=\"/noteflash/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>と<a href=\"/noteflash/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>をご覧ください。</li>",
+          "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT ライセンス</a> · 音楽記号は Bravura（SIL Open Font License）から · <a href=\"/noteflash/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>",
+          "foot.meta": "<span>NoteFlash · © 2026 ktkwmr</span>\n        <a href=\"/noteflash/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>\n        <a href=\"/noteflash/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash\" target=\"_blank\" rel=\"noopener\">ソースコード（GitHub）</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">ご意見・不具合の報告</a>\n        <a href=\"https://ktkwmr.com/ja/\" target=\"_blank\" rel=\"noopener\">ktkwmr のほかのアプリ</a>",
+          "rel.label": "関連アプリ",
+          "rel.1.text": "楽譜の音符の下にドレミを書く",
+          "rel.1.href": "/notenamer/ja/",
+          "rel.2.text": "楽譜がどんな曲か聴いてみる",
+          "rel.2.href": "/sheetmusicplayer/ja/"
+        },
+        ko: {
+          "menu": "메뉴",
+          "menu.help": "게임 방법",
+          "menu.privacy": "개인정보",
+          "menu.about": "이 앱에 대해",
+          "menu.apps": "다른 앱",
+          "home.url": "https://ktkwmr.com/",
+          "close": "닫기",
+          "back": "뒤로",
+          "loading": "불러오는 중…",
+          "err.license": "라이선스 목록을 불러오지 못했습니다.",
+          "err.load": "게임을 시작하지 못했습니다. 페이지를 새로 고쳐 주세요.",
+          "title.tag": "음표를 읽고 건반을 누르세요. 얼마나 빨리 맞힐 수 있을까요?",
+          "title.start": "시작",
+          "title.daily": "데일리 챌린지",
+          "title.dailyNote": "오늘은 모두가 같은 10문제(Lv3). 첫 도전만 기록됩니다.",
+          "title.records": "기록",
+          "title.settings": "설정",
+          "daily.notPlayed": "아직 안 함",
+          "daily.played": "{score}점 · {rank}",
+          "mode.single": "단음",
+          "mode.dyad": "2음",
+          "mode.triad": "3음",
+          "stages.title": "스테이지 선택",
+          "diff.normal": "보통",
+          "hard.new": "NEW",
+          "stage.locked": "잠김",
+          "stage.lockedMsg": "Lv{n}을 A 이상으로 클리어하면 열립니다.",
+          "lv": "Lv{n}",
+          "lv.1": "높은음자리표, C4~G4 (흰건반)",
+          "lv.2": "높은음자리표, C4~G5 (흰건반)",
+          "lv.3": "덧줄이 있는 높은음자리표, A3~C6. 조표는 ♯·♭ 2개까지",
+          "lv.4": "높은음자리표 또는 낮은음자리표. 조표 4개까지, 임시표 조금",
+          "lv.5": "큰보표, E2~C6. 조표 5개까지, ♮를 포함한 임시표",
+          "play.time": "남은 시간",
+          "play.quit": "그만하기",
+          "play.ready": "준비…",
+          "play.combo": "{n}연속 ×{m}",
+          "play.pick": "건반 {n}개를 누르세요",
+          "play.picked": "{n}개 중 {k}개 선택",
+          "play.correct": "정답!",
+          "play.wrong": "오답",
+          "play.timeup": "시간 초과",
+          "play.stage": "{mode} · Lv{lv}",
+          "play.stageHard": "{mode} · HARD Lv{lv}",
+          "play.daily": "데일리 챌린지 · {mode} · {date}",
+          "play.weak": "약한 음 연습",
+          "play.quitConfirm": "× 를 한 번 더 누르면 그만둡니다",
+          "kb.label": "피아노 건반",
+          "kb.keys": "컴퓨터 키: <kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>K</kbd> 로 C4~C5",
+          "key.name": "{name}",
+          "staff.label": "맞힐 음표가 그려진 오선보",
+          "result.title": "결과",
+          "result.score": "점수",
+          "result.correct": "정답 수",
+          "result.avg": "평균 응답 시간",
+          "result.combo": "최대 콤보",
+          "result.sec": "{t}초",
+          "result.new": "NEW RECORD",
+          "result.clear": "CLEAR",
+          "result.open": "Lv{n}이 열렸습니다",
+          "result.hard": "HARD 등장!",
+          "result.dailyFirst": "오늘의 점수를 기록했습니다",
+          "result.dailyAgain": "오늘은 이미 했기 때문에 이번 도전은 기록되지 않습니다",
+          "result.weak": "연습이므로 스테이지 기록에는 남지 않습니다",
+          "result.retry": "다시 하기",
+          "result.next": "다음 레벨",
+          "result.stages": "스테이지 선택",
+          "result.home": "타이틀",
+          "result.review": "돌아보기",
+          "result.answer": "정답",
+          "result.yours": "내 답",
+          "result.none": "—",
+          "result.timeout": "시간 초과",
+          "set.title": "설정",
+          "set.labels": "건반 표시",
+          "set.labelsHint": "이동도·숫자보·사르감은 문제마다 조표에 맞춰 바뀝니다.",
+          "lab.none": "없음",
+          "lab.katakana": "ドレミ (일본어)",
+          "lab.letter": "C D E (영어)",
+          "lab.solfege": "Do Re Mi (고정도)",
+          "lab.korean": "도레미 (한국어)",
+          "lab.german": "C D E … H (독일식)",
+          "lab.cyrillic": "До Ре Ми (러시아어 등)",
+          "lab.movable-katakana": "ドレミ (이동도)",
+          "lab.movable-solfege": "Do Re Mi (이동도)",
+          "lab.jianpu": "1 2 3 (숫자보)",
+          "lab.sargam": "Sa Re Ga (인도)",
+          "set.hint": "틀리면 정답 건반을 표시",
+          "set.hintSub": "HARD에서는 나오지 않습니다.",
+          "set.colors": "색깔 힌트",
+          "set.colorsSub": "흰건반과 음표를 음이름별 색으로. HARD에서는 쓸 수 없습니다.",
+          "set.volume": "음량",
+          "set.sfx": "정답·오답 효과음",
+          "set.lang": "언어",
+          "set.resetTitle": "기록",
+          "set.reset": "기록 모두 초기화",
+          "set.resetConfirm": "한 번 더 누르면 모든 기록(스테이지 최고 기록, 약한 음, 데일리 점수)을 지웁니다. 설정은 남습니다.",
+          "set.resetDone": "기록을 모두 지웠습니다.",
+          "rec.title": "기록",
+          "rec.weak": "약한 음 연습",
+          "rec.weakNote": "자주 틀리거나 늦게 맞힌 음일수록 많이 나오는 단음 10문제. 스테이지 기록에는 남지 않습니다.",
+          "rec.weakStart": "약한 음 연습하기",
+          "rec.weakNone": "먼저 스테이지를 몇 번 해 보세요. 아직 답한 기록이 없습니다.",
+          "rec.heat": "건반별 약한 음",
+          "rec.heatNote": "색이 진한 건반일수록 자주 틀린(파랑)·늦게 맞힌(주황) 음입니다. 지금까지의 모든 답에서 계산합니다. 건반을 누르면 숫자가 나옵니다.",
+          "rec.miss": "오답률",
+          "rec.slow": "느린 정도 (제한 시간 중 쓴 비율)",
+          "rec.treble": "높은음자리표",
+          "rec.bass": "낮은음자리표",
+          "rec.low": "0%",
+          "rec.high": "100%",
+          "rec.noData": "아직 안 나옴",
+          "rec.cell": "{clef} {note}: {seen}회, 오답 {miss}회({rate}%), 평균 시간의 {slow}% 사용",
+          "rec.cellNone": "{clef} {note}: 아직 나오지 않았습니다",
+          "rec.table": "모든 음의 표",
+          "rec.col.note": "음",
+          "rec.col.seen": "답한 수",
+          "rec.col.miss": "오답",
+          "rec.col.avg": "평균 시간",
+          "rec.stages": "스테이지 최고 기록",
+          "rec.col.stage": "스테이지",
+          "rec.col.rank": "랭크",
+          "rec.col.score": "최고 점수",
+          "rec.col.time": "최고 평균 시간",
+          "rec.daily": "데일리 챌린지",
+          "rec.col.date": "날짜 (UTC)",
+          "rec.col.mode": "모드",
+          "rec.empty": "아직 기록이 없습니다.",
+          "intro.title": "악보 읽기 연습 게임 | 오선보의 음표를 피아노 건반으로 맞히기",
+          "intro.body": "<p>NoteFlash(노트플래시)는 악보 읽기를 연습하는 무료 게임입니다. 오선보에 음표가 나오면 시간 막대가 다 줄기 전에 같은 음의 피아노 건반을 누르세요. 2음·3음 모드에서는 화음이 나오므로 모든 음의 건반을 누릅니다. 답은 음이름으로 판정하므로 옥타브는 상관없고, C♯과 D♭은 같은 건반입니다.</p>\n        <p>레벨은 5단계. 가운데 도 주변의 다섯 음에서 시작해 낮은음자리표, 덧줄, ♯·♭이 5개까지인 조표, 큰보표로 나아갑니다. A 랭크 이상으로 클리어하면 다음 레벨이 열리고, Lv5를 클리어하면 시간이 짧고 힌트가 없는 HARD가 등장합니다.</p>\n        <p>건반에는 도레미·C D E·Do Re Mi·ドレミ·독일식(H)·До Ре Ми·이동도·숫자보·사르감 등의 음이름을 표시할 수 있습니다. 기록 화면에서 약한 음을 한눈에 볼 수 있고, 약한 음 연습에서는 그 음이 많이 나옵니다. 데일리 챌린지는 그날 모두가 같은 10문제를 풉니다.</p>\n        <p>휴대폰·태블릿·컴퓨터의 브라우저에서 할 수 있습니다. 가입이 필요 없고, 기록은 브라우저 안에만 저장됩니다.</p>",
+          "help.body": "<li><b>답하는 법</b> – 오선보에 음표가 나옵니다. 막대가 다 줄기 전에 그 음의 건반을 누르세요. 답은 음이름이므로 어느 옥타브의 건반이든 정답입니다.</li>\n        <li><b>2음·3음</b> – 화음의 모든 음의 건반을 원하는 순서로 누르세요. 누른 건반은 선택된 채로 남고, 한 번 더 누르면 해제됩니다. 음표 수만큼 고르면 판정합니다.</li>\n        <li><b>점수</b> – 정답이면 100점에, 남은 시간 0.1초마다 1점을 더합니다. 3문제 연속 정답부터 ×1.5, 6문제 연속부터 ×2.</li>\n        <li><b>랭크</b> – S: 모두 정답이고 평균 응답 시간이 제한 시간의 40% 이내. A: 8문제 이상. B: 6문제 이상. C: 그 미만. A 이상이면 클리어이고 다음 레벨이 열립니다.</li>\n        <li><b>HARD</b> – 한 모드의 Lv5를 클리어하면 그 모드의 HARD가 등장합니다. 시간이 짧고 힌트와 색깔 힌트를 쓸 수 없습니다.</li>\n        <li><b>설정</b> – 건반 표시(도레미·C D E·숫자보 등), 힌트, 색깔, 음량. 컴퓨터에서는 A W S E D F T G Y H U J K 키로 C4~C5를 칠 수 있습니다.</li>",
+          "privacy.body": "<li><b>계정 없음, 전송 없음</b> – 게임은 브라우저 안에서 동작합니다. 답한 내용은 어디에도 보내지 않습니다.</li>\n        <li><b>브라우저에 저장하는 것</b> – 설정, 최고 점수, 데일리 챌린지 점수, 음별 오답 횟수를 다음을 위해 이 브라우저(localStorage)에 저장합니다. 설정의 「기록 모두 초기화」로 기록을 지울 수 있고, 브라우저 설정에서 이 사이트의 데이터를 지우면 모두 지워집니다.</li>\n        <li><b>서버 로그와 조회 수</b> – 이 사이트는 Cloudflare에서 제공합니다. 운영과 보안을 위해 일반적인 접속 기록(IP 주소, 시각, 요청한 페이지 등)이 남습니다. Cloudflare Web Analytics가 쿠키 없이 조회 수를 셉니다(페이지 URL, 참조 페이지, 브라우저 정보, 페이지 로드 시간).</li>\n        <li><b>문의</b> – 질문과 의견은 <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>로 보내 주세요.</li>\n        <li><b>자세히</b> – <a href=\"/noteflash/ko/privacy/\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>과 <a href=\"/noteflash/ko/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>를 보세요.</li>",
+          "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT 라이선스</a> · 음악 기호는 Bravura(SIL Open Font License)에서 · <a href=\"/noteflash/ko/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>",
+          "foot.meta": "<span>NoteFlash · © 2026 ktkwmr</span>\n        <a href=\"/noteflash/ko/privacy/\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>\n        <a href=\"/noteflash/ko/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash\" target=\"_blank\" rel=\"noopener\">소스 코드 (GitHub)</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">의견·버그 신고</a>\n        <a href=\"https://ktkwmr.com/\" target=\"_blank\" rel=\"noopener\">ktkwmr의 다른 앱</a>",
+          "rel.label": "관련 앱",
+          "rel.1.text": "악보의 음표 아래에 계이름 적기",
+          "rel.1.href": "/notenamer/ko/",
+          "rel.2.text": "악보가 어떤 곡인지 들어 보기",
+          "rel.2.href": "/sheetmusicplayer/"
+        }
+      };
+
+      function detectLang() {
+        const q = new URLSearchParams(location.search).get("lang");
+        const known = (l) => Object.prototype.hasOwnProperty.call(I18N, l || "");
+        if (known(q)) return q;
+        const fixed = document.documentElement.dataset.pageLang;
+        if (known(fixed)) return fixed;
+        // The browser's first language: Japanese or Korean, otherwise English
+        const first = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        const m = /^(ja|ko)\b/i.exec(first);
+        return m ? m[1].toLowerCase() : "en";
+      }
+      const lang = detectLang();
+      function t(key, vars) {
+        let str = I18N[lang][key];
+        if (str === undefined) str = I18N.en[key] !== undefined ? I18N.en[key] : key;
+        if (vars) str = str.replace(/\{(\w+)\}/g, function (m, k) { return k in vars ? String(vars[k]) : m; });
+        return str;
+      }
+      function applyI18n() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.dataset.i18nHtml); });
+        document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+          el.dataset.i18nAttr.split(";").forEach(function (pair) {
+            const parts = pair.split(":");
+            el.setAttribute(parts[0], t(parts[1]));
+          });
+        });
+      }
+      applyI18n();
+
+      const $ = (id) => document.getElementById(id);
+      // Modules by absolute URL: Safari resolves import("./x.mjs") in an inline script against the page's own URL,
+      // not <base href> (ja/index.html, ko/index.html), which would look for /noteflash/ja/x.mjs (404)
+      const importApp = (path) => import(new URL(path, document.baseURI).href);
+      let C, G, SC, ST, KB, AU, STO, NN;
+      try {
+        [C, G, SC, ST, KB, AU, STO, NN] = await Promise.all(["config.mjs", "generator.mjs", "scoring.mjs", "staff.mjs", "keyboard.mjs", "audio.mjs", "storage.mjs", "note-names.mjs"].map(importApp));
+      } catch (e) {
+        const p = document.createElement("p"); p.className = "sub"; p.style.padding = "18px"; p.textContent = t("err.load");
+        $("app").prepend(p);
+        return;
+      }
+
+      // ---------- State ----------
+      const data = STO.load();
+      const S = data.settings;
+      let ui = { mode: "single", hard: false };
+      let play = null; // the game in progress (see startGame)
+      const nameSystem = () => (S.labels !== "none" ? S.labels : NN.defaultSystem(lang));
+      const fmt1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+      const modeName = (m) => t("mode." + m);
+      // Note names for screen readers and the review: in the chosen label system, or the page language's
+      const noteText = (n, fifths) => NN.noteName(n.step, n.alter, nameSystem(), fifths) + n.octave;
+      function pcText(pc, fifths) { return KB.keyLabels(60 + pc, nameSystem(), fifths).join("/"); }
+
+      // ---------- Screens ----------
+      const SCREENS = ["scrTitle", "scrStages", "scrPlay", "scrResult", "scrSettings", "scrRecords"];
+      let backTo = "scrTitle";
+      function show(id, from) {
+        SCREENS.forEach((s) => { $(s).hidden = s !== id; });
+        document.documentElement.classList.toggle("playing", id === "scrPlay");
+        if (from) backTo = from;
+        if (id === "scrTitle") renderTitle();
+        if (id === "scrStages") renderStages();
+        if (id === "scrSettings") renderSettings();
+        if (id === "scrRecords") renderRecords();
+        // Keep the app's top on screen (the page below has the description and footer)
+        const top = $("app").getBoundingClientRect().top;
+        if (top < 70 || id === "scrPlay") $("app").scrollIntoView({ block: "start" });
+      }
+      document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => show(backTo === "scrPlay" ? "scrTitle" : backTo)));
+
+      // ---------- Title ----------
+      function renderTitle() {
+        const date = G.utcDate();
+        $("dailyDate").textContent = date + " UTC";
+        const box = $("dailyBtns"); box.textContent = "";
+        C.MODES.forEach((m) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "btn";
+          const r = data.daily[date + "|" + m];
+          b.innerHTML = "<span></span><small></small>";
+          b.firstChild.textContent = modeName(m);
+          b.lastChild.textContent = r ? t("daily.played", { score: r.score, rank: r.rank }) : t("daily.notPlayed");
+          b.addEventListener("click", () => { AU.ensureAudio(); startGame({ kind: "daily", mode: m, level: C.DAILY_LEVEL, hard: false, date }); });
+          box.appendChild(b);
+        });
+      }
+      $("startBtn").addEventListener("click", () => { AU.ensureAudio(); show("scrStages", "scrTitle"); });
+      $("recordsBtn").addEventListener("click", () => show("scrRecords", "scrTitle"));
+      $("settingsScrBtn").addEventListener("click", () => show("scrSettings", "scrTitle"));
+
+      // ---------- Stage select ----------
+      const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>';
+      function renderStages() {
+        const tabs = $("modeTabs"); tabs.textContent = "";
+        C.MODES.forEach((m) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab");
+          b.setAttribute("aria-selected", String(m === ui.mode));
+          b.textContent = modeName(m);
+          b.addEventListener("click", () => { ui.mode = m; if (!SC.hardOpen(data.records, m)) ui.hard = false; renderStages(); });
+          tabs.appendChild(b);
+        });
+        const hardOk = SC.hardOpen(data.records, ui.mode);
+        $("diffTabs").hidden = !hardOk;
+        if (!hardOk) ui.hard = false;
+        $("diffTabs").querySelectorAll(".tab").forEach((b) => {
+          const on = (b.dataset.diff === "hard") === ui.hard;
+          b.setAttribute("aria-pressed", String(on));
+          if (b.dataset.diff === "hard") b.innerHTML = "HARD" + (hardOk && !data.seenHard[ui.mode] ? ' <span class="new">' + t("hard.new") + "</span>" : "");
+        });
+        if (ui.hard && !data.seenHard[ui.mode]) { data.seenHard[ui.mode] = true; STO.save(data); }
+        const grid = $("stageGrid"); grid.textContent = "";
+        C.LEVEL_IDS.forEach((lv) => {
+          const open = SC.isUnlocked(data.records, ui.mode, ui.hard, lv);
+          const rec = data.records[SC.stageKey(ui.mode, ui.hard, lv)];
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "cell" + (open ? "" : " locked");
+          b.dataset.track = "stage:" + lv;
+          const lvEl = document.createElement("span"); lvEl.className = "lv"; lvEl.textContent = (ui.hard ? "HARD " : "") + t("lv", { n: lv });
+          b.appendChild(lvEl);
+          if (open) {
+            const rk = document.createElement("span"); rk.className = "rank" + (rec ? "" : " none"); rk.textContent = rec ? rec.rank : "–";
+            const best = document.createElement("span"); best.className = "best"; best.textContent = rec ? String(rec.score) : "";
+            b.append(rk, best);
+            b.setAttribute("aria-label", t("lv", { n: lv }) + (rec ? " · " + rec.rank + " · " + rec.score : ""));
+            b.addEventListener("click", () => { AU.ensureAudio(); startGame({ kind: "stage", mode: ui.mode, level: lv, hard: ui.hard }); });
+            b.addEventListener("pointerenter", () => { $("levelNote").textContent = t("lv", { n: lv }) + "：" + t("lv." + lv); });
+          } else {
+            b.insertAdjacentHTML("beforeend", LOCK);
+            b.setAttribute("aria-disabled", "true");
+            b.setAttribute("aria-label", t("lv", { n: lv }) + " · " + t("stage.locked"));
+            b.addEventListener("click", () => { $("levelNote").textContent = t("stage.lockedMsg", { n: lv - 1 }); });
+          }
+          grid.appendChild(b);
+        });
+        $("levelNote").textContent = C.LEVEL_IDS.map((lv) => t("lv", { n: lv }) + " " + t("lv." + lv)).join(" / ");
+      }
+      $("diffTabs").addEventListener("click", (e) => {
+        const b = e.target.closest(".tab"); if (!b) return;
+        ui.hard = b.dataset.diff === "hard"; renderStages();
+      });
+
+      // ---------- Keyboard ----------
+      const kb = KB.createKeyboard($("keyboard"), {
+        onKey: onKey,
+        ariaName: (m, f) => KB.keyLabels(m, nameSystem(), f).join(" / ") + " (" + (Math.floor(m / 12) - 1) + ")",
+      });
+      function fitKeyboard() { kb.resize($("keyboard").clientWidth || 360); applyKeyLook(); }
+      function applyKeyLook() {
+        const hard = play && play.hard;
+        kb.setLabels(S.labels, play && play.q ? play.q.fifths : 0);
+        kb.setColors(S.colors && !hard);
+      }
+      new ResizeObserver(() => { if (!$("scrPlay").hidden) fitKeyboard(); }).observe($("keyboard"));
+
+      // ---------- Game ----------
+      // opts: { kind: "stage" | "daily" | "weak", mode, level, hard, date }
+      function startGame(opts) {
+        let questions;
+        if (opts.kind === "daily") questions = G.generateDaily(opts.date, opts.mode);
+        else if (opts.kind === "weak") questions = G.generateWeak(data.notes, G.mulberry32((Math.random() * 2 ** 32) >>> 0));
+        else questions = G.generateStage(opts.level, opts.mode, G.mulberry32((Math.random() * 2 ** 32) >>> 0));
+        if (!questions.length) return;
+        play = Object.assign({}, opts, {
+          questions, i: -1, q: null, run: SC.newRun(), limit: SC.timeLimit(opts.mode, opts.hard),
+          selected: [], locked: true, t0: 0, log: [], timer: null, raf: 0, quitArmed: false,
+        });
+        show("scrPlay");
+        $("stageName").textContent =
+          opts.kind === "daily" ? t("play.daily", { mode: modeName(opts.mode), date: opts.date }) :
+          opts.kind === "weak" ? t("play.weak") :
+          t(opts.hard ? "play.stageHard" : "play.stage", { mode: modeName(opts.mode), lv: opts.level });
+        $("hudScore").textContent = "0"; $("hudCombo").textContent = ""; $("playMsg").textContent = "";
+        $("quitBtn").setAttribute("aria-label", t("play.quit"));
+        kb.clear(); fitKeyboard();
+        $("ready").textContent = t("play.ready"); $("ready").hidden = false;
+        $("staffBox").innerHTML = "";
+        play.timer = setTimeout(() => { $("ready").hidden = true; nextQuestion(); }, 900);
+      }
+      function nextQuestion() {
+        if (!play) return;
+        play.i++;
+        if (play.i >= play.questions.length) { finishGame(); return; }
+        const q = play.q = play.questions[play.i];
+        play.selected = []; play.locked = false;
+        kb.clear(); applyKeyLook();
+        $("staffBox").innerHTML = ST.renderStaff(q, { colors: S.colors && !play.hard, title: t("staff.label") });
+        $("hudQ").textContent = (play.i + 1) + "/" + play.questions.length;
+        $("verdict").hidden = true;
+        updatePick();
+        play.t0 = performance.now();
+        cancelAnimationFrame(play.raf);
+        tick();
+      }
+      function tick() {
+        if (!play || play.locked) return;
+        const el = (performance.now() - play.t0) / 1000;
+        const left = Math.max(0, play.limit - el);
+        const frac = left / play.limit;
+        $("timefill").style.transform = "scaleX(" + frac + ")";
+        $("timebar").classList.toggle("low", frac < 0.25);
+        $("timebar").setAttribute("aria-valuenow", String(Math.round(frac * 100)));
+        if (left <= 0) { judge(true); return; }
+        play.raf = requestAnimationFrame(tick);
+      }
+      function updatePick() {
+        const n = play.q.notes.length;
+        $("pickInfo").textContent = n > 1 ? (play.selected.length ? t("play.picked", { k: play.selected.length, n }) : t("play.pick", { n })) : "";
+      }
+      function onKey(midi) {
+        AU.ensureAudio();
+        AU.playKey(midi);
+        if (!play || play.locked || !play.q) return;
+        const pc = ((midi % 12) + 12) % 12;
+        const n = play.q.notes.length;
+        if (n === 1) { play.selected = [pc]; judge(false); return; }
+        const i = play.selected.indexOf(pc);
+        if (i >= 0) play.selected.splice(i, 1); else play.selected.push(pc);
+        kb.setSelected(play.selected);
+        updatePick();
+        if (play.selected.length === n) judge(false);
+      }
+      function judge(timeout) {
+        const q = play.q;
+        play.locked = true;
+        cancelAnimationFrame(play.raf);
+        const time = timeout ? play.limit : Math.min(play.limit, (performance.now() - play.t0) / 1000);
+        const correct = !timeout && G.isCorrect(q, play.selected);
+        const pts = SC.answer(play.run, { correct, time, limit: play.limit });
+        // Statistics per note (every note of the question)
+        q.notes.forEach((n) => {
+          const miss = timeout || !play.selected.includes(n.pc) || !correct;
+          STO.addNoteStat(data, G.statKey(q.staff, n), { miss, time, limit: play.limit });
+        });
+        play.log.push({ q, picked: play.selected.slice(), correct, time, timeout });
+        $("hudScore").textContent = String(play.run.score);
+        const streak = play.run.streak, mult = SC.comboMultiplier(streak);
+        $("hudCombo").textContent = streak >= 2 ? t("play.combo", { n: streak, m: mult }) : "";
+        const pcs = q.notes.map((n) => n.pc);
+        const v = $("verdict");
+        v.hidden = false;
+        if (correct) {
+          AU.sfxCorrect();
+          kb.flash(pcs, "ok", 350);
+          v.className = "verdict ok"; v.textContent = t("play.correct");
+          const f = $("floatPts"); f.textContent = "+" + pts; f.classList.remove("show"); void f.offsetWidth; f.classList.add("show");
+        } else {
+          if (timeout) AU.sfxTimeout(); else AU.sfxWrong();
+          if (play.selected.length) kb.flash(play.selected, "ng", 450);
+          if (S.hint && !play.hard) setTimeout(() => kb.flash(pcs, "hint", 600), timeout ? 0 : 120);
+          v.className = "verdict ng"; v.textContent = timeout ? t("play.timeup") : t("play.wrong");
+        }
+        play.timer = setTimeout(nextQuestion, correct ? C.NEXT_AFTER_CORRECT : C.NEXT_AFTER_WRONG);
+      }
+      function stopGame() {
+        if (!play) return;
+        clearTimeout(play.timer); cancelAnimationFrame(play.raf);
+        play.locked = true;
+      }
+      $("quitBtn").addEventListener("click", () => {
+        if (!play) { show("scrTitle"); return; }
+        // Two presses, so a stray tap does not end the game (no confirm(): it does nothing in some frames)
+        if (!play.quitArmed) {
+          play.quitArmed = true; $("playMsg").textContent = t("play.quitConfirm");
+          setTimeout(() => { if (play) { play.quitArmed = false; $("playMsg").textContent = ""; } }, 2500);
+          return;
+        }
+        stopGame(); STO.save(data);
+        const kind = play.kind; play = null;
+        show(kind === "stage" ? "scrStages" : kind === "weak" ? "scrRecords" : "scrTitle");
+      });
+
+      function finishGame() {
+        stopGame();
+        const g = play;
+        const res = SC.summary(g.run, g.limit);
+        const badges = [];
+        let opened = { level: null, hard: false };
+        if (g.kind === "stage") {
+          const key = SC.stageKey(g.mode, g.hard, g.level);
+          const old = data.records[key];
+          const before = Object.assign({}, data.records);
+          if (!old || res.score > old.score) badges.push(["solid", t("result.new")]);
+          data.records[key] = SC.mergeRecord(old, res);
+          opened = SC.newlyOpened(before, data.records, g.mode, g.hard, g.level);
+          if (res.clear) badges.push(["", t("result.clear")]);
+          if (opened.level) badges.push(["", t("result.open", { n: opened.level })]);
+          if (opened.hard) badges.push(["hard", t("result.hard")]);
+        } else if (g.kind === "daily") {
+          const key = g.date + "|" + g.mode;
+          if (!data.daily[key]) { data.daily[key] = { score: res.score, rank: res.rank, correct: res.correct }; badges.push(["solid", t("result.dailyFirst")]); }
+          else badges.push(["", t("result.dailyAgain")]);
+        } else badges.push(["", t("result.weak")]);
+        STO.save(data);
+        show("scrResult");
+        $("resRank").textContent = res.rank;
+        $("resStage").textContent = $("stageName").textContent;
+        $("resScore").textContent = String(res.score);
+        $("resCorrect").textContent = res.correct + "/" + res.total;
+        $("resAvg").textContent = t("result.sec", { t: fmt1(res.avgTime) });
+        $("resCombo").textContent = String(res.bestCombo);
+        const bx = $("resBadges"); bx.textContent = "";
+        badges.forEach(([cls, text]) => { const s = document.createElement("span"); s.className = "badge " + cls; s.textContent = text; bx.appendChild(s); });
+        if (opened.hard || opened.level || res.rank === "S") AU.sfxFanfare();
+        $("nextBtn").hidden = !(g.kind === "stage" && C.LEVEL_IDS.includes(g.level + 1) && SC.isUnlocked(data.records, g.mode, g.hard, g.level + 1));
+        $("toStagesBtn").hidden = g.kind !== "stage";
+        $("retryBtn").onclick = () => { AU.ensureAudio(); startGame({ kind: g.kind, mode: g.mode, level: g.level, hard: g.hard, date: g.date }); };
+        $("nextBtn").onclick = () => { AU.ensureAudio(); startGame({ kind: "stage", mode: g.mode, level: g.level + 1, hard: g.hard }); };
+        if (opened.hard) { ui.mode = g.mode; }
+        renderReview(g);
+        play = null;
+      }
+      function renderReview(g) {
+        const ol = $("review"); ol.textContent = "";
+        g.log.forEach((e, i) => {
+          const li = document.createElement("li");
+          if (!e.correct) li.className = "miss";
+          li.innerHTML = ST.renderStaff(e.q, { title: t("staff.label") });
+          const div = document.createElement("div");
+          const mark = document.createElement("p"); mark.className = "mark " + (e.correct ? "ok" : "ng");
+          mark.textContent = (i + 1) + ". " + (e.correct ? "○ " + t("play.correct") : "× " + (e.timeout ? t("result.timeout") : t("play.wrong"))) + " · " + t("result.sec", { t: fmt1(e.time) });
+          const ans = document.createElement("p");
+          ans.innerHTML = t("result.answer") + ": <b></b>";
+          ans.lastChild.textContent = e.q.notes.map((n) => noteText(n, e.q.fifths)).join(" ");
+          div.append(mark, ans);
+          if (!e.correct) {
+            const you = document.createElement("p");
+            you.textContent = t("result.yours") + ": " + (e.picked.length ? e.picked.map((pc) => pcText(pc, e.q.fifths)).join(" ") : t("result.none"));
+            div.appendChild(you);
+          }
+          li.appendChild(div);
+          ol.appendChild(li);
+        });
+      }
+      $("toStagesBtn").addEventListener("click", () => show("scrStages", "scrTitle"));
+      $("toHomeBtn").addEventListener("click", () => show("scrTitle"));
+
+      // Computer keys: A W S E D F T G Y H U J K = C4 … C5 (not while a menu or dialog is open, or in a form field)
+      const KEYMAP = { a: 60, w: 61, s: 62, e: 63, d: 64, f: 65, t: 66, g: 67, y: 68, h: 69, u: 70, j: 71, k: 72 };
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing) return;
+        if (!$("settingsMenu").hidden || document.querySelector("dialog[open]")) return;
+        const tag = e.target && e.target.tagName;
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+        if ($("scrPlay").hidden) return;
+        const m = KEYMAP[e.key.toLowerCase()];
+        if (m) {
+          e.preventDefault(); onKey(m);
+          const b = $("keyboard").querySelector('.key[data-midi="' + m + '"]');
+          if (b) { b.classList.add("down"); setTimeout(() => b.classList.remove("down"), 120); }
+        } else if (e.key === "Escape") $("quitBtn").click();
+      });
+
+      // ---------- Settings ----------
+      function renderSettings() {
+        const sel = $("labelSel");
+        if (!sel.options.length) {
+          ["none"].concat(NN.SYSTEM_IDS).forEach((id) => { const o = document.createElement("option"); o.value = id; o.textContent = t("lab." + id); sel.appendChild(o); });
+        }
+        sel.value = S.labels;
+        $("hintChk").checked = S.hint; $("colorChk").checked = S.colors; $("sfxChk").checked = S.sfx;
+        $("volRange").value = String(Math.round(S.volume * 100));
+        document.querySelectorAll(".langs a").forEach((a) => { if (a.dataset.lang === lang) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+        $("resetMsg").textContent = "";
+      }
+      const saveS = () => STO.save(data);
+      $("labelSel").addEventListener("change", (e) => { S.labels = e.target.value; saveS(); });
+      $("hintChk").addEventListener("change", (e) => { S.hint = e.target.checked; saveS(); });
+      $("colorChk").addEventListener("change", (e) => { S.colors = e.target.checked; saveS(); });
+      $("sfxChk").addEventListener("change", (e) => { S.sfx = e.target.checked; AU.setSfx(S.sfx); saveS(); if (S.sfx) { AU.ensureAudio(); AU.sfxCorrect(); } });
+      $("volRange").addEventListener("input", (e) => { S.volume = +e.target.value / 100; AU.setVolume(S.volume); });
+      $("volRange").addEventListener("change", () => { saveS(); AU.ensureAudio(); AU.playKey(67, 0.5); });
+      let resetArmed = 0;
+      $("resetBtn").addEventListener("click", () => {
+        if (Date.now() - resetArmed > 4000) { resetArmed = Date.now(); $("resetMsg").textContent = t("set.resetConfirm"); return; }
+        resetArmed = 0; STO.resetRecords(data); $("resetMsg").textContent = t("set.resetDone");
+      });
+      AU.setVolume(S.volume); AU.setSfx(S.sfx);
+
+      // ---------- Records ----------
+      function table(head, rows, numCols) {
+        if (!rows.length) { const p = document.createElement("p"); p.className = "sub"; p.textContent = t("rec.empty"); return p; }
+        const tb = document.createElement("table"); tb.className = "rec-table";
+        const tr = document.createElement("tr");
+        head.forEach((h, i) => { const th = document.createElement("th"); th.textContent = h; if (numCols.includes(i)) th.className = "num"; tr.appendChild(th); });
+        const thead = document.createElement("thead"); thead.appendChild(tr); tb.appendChild(thead);
+        const body = document.createElement("tbody");
+        rows.forEach((r) => { const tr2 = document.createElement("tr"); r.forEach((c, i) => { const td = document.createElement("td"); td.textContent = c; if (numCols.includes(i)) td.className = "num"; tr2.appendChild(td); }); body.appendChild(tr2); });
+        tb.appendChild(body);
+        return tb;
+      }
+      // Sequential ramps (one hue each, light → dark): miss rate in blue, slowness in orange
+      const RAMP = { miss: ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"], slow: ["#fde3d3", "#fbc6a6", "#f8a675", "#f47230", "#d85a1c", "#a94412", "#73300d"] };
+      const rampColor = (kind, v) => RAMP[kind][Math.min(6, Math.max(0, Math.floor(v * 7)))];
+      const CLEF_RANGE = { treble: [57, 84], bass: [40, 64] }; // A3–C6, E2–E4 (MIDI)
+      // Statistics by staff and MIDI pitch (spellings of the same key added together)
+      function keyStats() {
+        const out = { treble: {}, bass: {} };
+        for (const [k, s] of Object.entries(data.notes)) {
+          const p = G.parseStatKey(k);
+          if (!out[p.staff]) continue;
+          const midi = G.makeNote(p.d, p.alter, 0).midi;
+          const o = out[p.staff][midi] || (out[p.staff][midi] = { seen: 0, miss: 0, time: 0, ratio: 0 });
+          o.seen += s.seen; o.miss += s.miss; o.time += s.time; o.ratio += s.ratio;
+        }
+        return out;
+      }
+      const midiName = (m) => KB.keyLabels(m, nameSystem(), 0).join("/") + (Math.floor(m / 12) - 1);
+      function heatSvg(staff, kind, stats) {
+        const [lo, hi] = CLEF_RANGE[staff];
+        const whites = []; for (let m = lo; m <= hi; m++) if (!KB.isBlack(m)) whites.push(m);
+        const W = 20, H = 64, BW = 12, BH = 40;
+        let s = '<svg viewBox="-1 -1 ' + (whites.length * W + 2) + " " + (H + 2) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + t("rec." + staff) + " · " + t("rec." + kind) + '">';
+        const cell = (m, x, y, w, h, black) => {
+          const st = stats[m];
+          const v = st ? (kind === "miss" ? st.miss / st.seen : st.ratio / st.seen) : null;
+          const fill = v == null ? (black ? "#9e9e9e" : "#fff") : rampColor(kind, v);
+          const dash = v == null ? ' stroke-dasharray="3 2"' : "";
+          return '<rect class="k" data-midi="' + m + '" data-staff="' + staff + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="' + fill + '" stroke="' + (black ? "#000" : "#444") + '" stroke-width="' + (black ? 1.2 : 1) + '"' + dash + "></rect>";
+        };
+        whites.forEach((m, i) => { s += cell(m, i * W, 0, W, H, false); });
+        whites.forEach((m, i) => { if (m + 1 <= hi && KB.isBlack(m + 1)) s += cell(m + 1, (i + 1) * W - BW / 2, 0, BW, BH, true); });
+        // C labels under the keyboard area (text in the text ink, not in the data colour)
+        whites.forEach((m, i) => { if (m % 12 === 0) s += '<text x="' + (i * W + W / 2) + '" y="' + (H - 5) + '" font-size="8" text-anchor="middle" fill="#525252" pointer-events="none">C' + (m / 12 - 1) + "</text>"; });
+        return s + "</svg>";
+      }
+      function renderRecords() {
+        const stats = keyStats();
+        const grid = $("heatGrid"); grid.textContent = "";
+        ["treble", "bass"].forEach((staff) => {
+          ["miss", "slow"].forEach((kind) => {
+            const box = document.createElement("div"); box.className = "heat";
+            const h = document.createElement("p"); h.className = "sub"; h.innerHTML = "<b></b> · ";
+            h.firstChild.textContent = t("rec." + staff); h.appendChild(document.createTextNode(t("rec." + kind)));
+            box.appendChild(h);
+            box.insertAdjacentHTML("beforeend", heatSvg(staff, kind, stats[staff]));
+            const lg = document.createElement("div"); lg.className = "heat-legend";
+            lg.innerHTML = '<span></span><span class="ramp"></span><span></span><span class="nodata"></span><span></span>';
+            lg.children[0].textContent = t("rec.low");
+            lg.children[1].style.background = "linear-gradient(90deg," + RAMP[kind].join(",") + ")";
+            lg.children[2].textContent = t("rec.high");
+            lg.children[4].textContent = t("rec.noData");
+            box.appendChild(lg);
+            grid.appendChild(box);
+          });
+        });
+        const info = (el) => {
+          const m = +el.dataset.midi, staff = el.dataset.staff, st = stats[staff][m];
+          const clef = t("rec." + staff), note = midiName(m);
+          $("heatInfo").textContent = st ? t("rec.cell", { clef, note, seen: st.seen, miss: st.miss, rate: Math.round((st.miss / st.seen) * 100), slow: Math.round((st.ratio / st.seen) * 100) }) : t("rec.cellNone", { clef, note });
+        };
+        grid.querySelectorAll("rect.k").forEach((r) => { r.addEventListener("click", () => info(r)); r.addEventListener("pointerenter", () => info(r)); });
+        $("heatInfo").textContent = "";
+        // Table of all notes (the same numbers as the heat maps)
+        const rows = [];
+        ["treble", "bass"].forEach((staff) => Object.keys(stats[staff]).map(Number).sort((a, b) => a - b).forEach((m) => {
+          const st = stats[staff][m];
+          rows.push([t("rec." + staff) + " " + midiName(m), String(st.seen), st.miss + " (" + Math.round((st.miss / st.seen) * 100) + "%)", t("result.sec", { t: fmt1(st.time / st.seen) })]);
+        }));
+        const nt = $("noteTable"); nt.textContent = "";
+        nt.appendChild(table([t("rec.col.note"), t("rec.col.seen"), t("rec.col.miss"), t("rec.col.avg")], rows, [1, 2, 3]));
+        // Stage bests
+        const srows = [];
+        C.MODES.forEach((m) => [false, true].forEach((hard) => C.LEVEL_IDS.forEach((lv) => {
+          const r = data.records[SC.stageKey(m, hard, lv)];
+          if (r) srows.push([modeName(m) + " · " + (hard ? "HARD " : "") + t("lv", { n: lv }), r.rank, String(r.score), t("result.sec", { t: fmt1(r.avgTime) })]);
+        })));
+        const stb = $("stageTable"); stb.textContent = "";
+        stb.appendChild(table([t("rec.col.stage"), t("rec.col.rank"), t("rec.col.score"), t("rec.col.time")], srows, [2, 3]));
+        const drows = Object.keys(data.daily).sort().reverse().slice(0, 60).map((k) => { const [d, m] = k.split("|"); const r = data.daily[k]; return [d, modeName(m), r.rank, String(r.score)]; });
+        const dtb = $("dailyTable"); dtb.textContent = "";
+        dtb.appendChild(table([t("rec.col.date"), t("rec.col.mode"), t("rec.col.rank"), t("rec.col.score")], drows, [3]));
+        const has = Object.keys(data.notes).length > 0;
+        $("weakBtn").setAttribute("aria-disabled", String(!has));
+        $("weakMsg").textContent = has ? "" : t("rec.weakNone");
+      }
+      $("weakBtn").addEventListener("click", () => {
+        if (!Object.keys(data.notes).length) { $("weakMsg").textContent = t("rec.weakNone"); return; }
+        AU.ensureAudio();
+        startGame({ kind: "weak", mode: "single", level: 0, hard: false });
+      });
+
+      // ---------- Tap feedback: buttons that don't stay on get .is-pressed for at least 150 ms ----------
+      const PRESSABLE = ".btn, .cell:not(.locked), .tab, #settingsBtn";
+      document.addEventListener("pointerdown", function (e) {
+        const el = e.target.closest && e.target.closest(PRESSABLE);
+        if (!el || el.disabled || e.button > 0) return;
+        const t0 = performance.now();
+        el.classList.add("is-pressed");
+        const release = function () {
+          document.removeEventListener("pointerup", release); document.removeEventListener("pointercancel", release);
+          setTimeout(() => el.classList.remove("is-pressed"), Math.max(0, 150 - (performance.now() - t0)));
+        };
+        document.addEventListener("pointerup", release); document.addEventListener("pointercancel", release);
+      });
+
+      // ---------- Menu (gear): How to play / Settings / Privacy / About / More apps ----------
+      const settingsBtn = $("settingsBtn"), settingsMenu = $("settingsMenu");
+      const helpDlg = $("helpDlg"), privacyDlg = $("privacyDlg"), aboutDlg = $("aboutDlg");
+      function closeMenu(returnFocus) {
+        if (settingsMenu.hidden) return;
+        settingsMenu.hidden = true; settingsBtn.setAttribute("aria-expanded", "false");
+        if (returnFocus) settingsBtn.focus();
+      }
+      function openMenu() {
+        const r = settingsBtn.getBoundingClientRect();
+        settingsMenu.style.top = r.bottom + 6 + "px";
+        settingsMenu.style.right = Math.max(8, document.documentElement.clientWidth - r.right) + "px";
+        settingsMenu.hidden = false; settingsBtn.setAttribute("aria-expanded", "true");
+        $("menuHelp").focus();
+      }
+      settingsBtn.addEventListener("click", function () { if (settingsMenu.hidden) openMenu(); else closeMenu(true); });
+      document.addEventListener("click", function (e) {
+        if (!settingsMenu.hidden && !settingsMenu.contains(e.target) && !settingsBtn.contains(e.target)) closeMenu(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (settingsMenu.hidden) return;
+        if (e.key === "Escape") { closeMenu(true); return; }
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const items = Array.prototype.slice.call(settingsMenu.querySelectorAll('[role="menuitem"]'));
+          const i = items.indexOf(document.activeElement);
+          items[e.key === "ArrowDown" ? (i + 1) % items.length : (i - 1 + items.length) % items.length].focus();
+        }
+      }, true);
+      window.addEventListener("resize", function () { closeMenu(false); });
+      let licenseLoaded = false;
+      async function loadLicenses() {
+        if (licenseLoaded) return;
+        const el = $("licenseText");
+        el.textContent = t("loading");
+        try {
+          const res = await fetch("THIRD_PARTY_LICENSES.md");
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          el.textContent = (await res.text()).replace(/<!--[\s\S]*?-->\n?/g, "");
+          licenseLoaded = true;
+        } catch (e) { el.textContent = t("err.license"); }
+      }
+      // Focus the dialog itself, not its first link; give the focus back when it closes
+      let opener = null;
+      function openDlg(dlg) {
+        if (typeof dlg.showModal !== "function") return;
+        dlg.showModal(); dlg.focus();
+        opener = settingsBtn;
+      }
+      $("menuHelp").addEventListener("click", function () { closeMenu(false); openDlg(helpDlg); });
+      $("menuSettings").addEventListener("click", function () { closeMenu(false); if (play) return; show("scrSettings", $("scrTitle").hidden ? backTo : "scrTitle"); });
+      $("menuPrivacy").addEventListener("click", function () { closeMenu(false); openDlg(privacyDlg); });
+      $("menuAbout").addEventListener("click", function () { closeMenu(false); loadLicenses(); openDlg(aboutDlg); });
+      [[helpDlg, "helpClose"], [privacyDlg, "privacyClose"], [aboutDlg, "aboutClose"]].forEach(function (pair) {
+        const dlg = pair[0];
+        $(pair[1]).addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("close", function () { if (opener && opener.focus) opener.focus(); opener = null; });
+        dlg.addEventListener("click", function (e) {
+          const r = dlg.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+        });
+      });
+      // A game in the background does not keep running (the timer would run out unseen)
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && play && !play.locked) { stopGame(); STO.save(data); const kind = play.kind; play = null; show(kind === "stage" ? "scrStages" : "scrTitle"); }
+      });
+
+      // ---------- Start ----------
+      show("scrTitle");
+    })();
+  </script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+</script>
+<!-- Cloudflare Web Analytics (page views; no cookies) -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5c53079cb9a64d819d1ca53e8533ca63"}'></script>
+</body>
+</html>
