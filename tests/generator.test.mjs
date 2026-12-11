@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LEVELS, MODES, NOTE_COUNT, CHORD_SPAN, NO_REPEAT } from "../public/noteflash/config.mjs";
-import { generateQuestion, generateStage, generateWeak, mulberry32, parseD, excluded, keyAlter, isCorrect, makeNote, STEPS, statKey } from "../public/noteflash/generator.mjs";
+import { generateQuestion, generateStage, generateWeak, soundingMidi, mulberry32, parseD, excluded, keyAlter, isCorrect, makeNote, STEPS, statKey } from "../public/noteflash/generator.mjs";
 
 const N = 400;
 function each(fn) {
@@ -135,4 +135,13 @@ test("weak-note practice prefers notes with misses", () => {
   const f5 = qs.filter((q) => q.notes[0].d === n1.d).length;
   assert.ok(f5 > 120, String(f5));
   assert.deepEqual(generateWeak({}, mulberry32(1)), []);
+});
+
+test("a right key sounds at the written height; other keys sound as themselves", () => {
+  const c5 = makeNote(parseD("C5"), 0, 0), e4 = makeNote(parseD("E4"), 0, 0), fs5 = makeNote(parseD("F5"), 1, 0);
+  assert.equal(soundingMidi(60, [c5]), 72); // the C4 key for C5 on the staff → C5
+  assert.equal(soundingMidi(62, [c5]), 62); // a wrong key → itself
+  assert.equal(soundingMidi(64, [c5, e4]), 64);
+  assert.equal(soundingMidi(66, [fs5]), 78); // F♯4 key for F♯5
+  assert.equal(soundingMidi(60, []), 60);
 });

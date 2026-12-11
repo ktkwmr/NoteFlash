@@ -42,6 +42,12 @@ async function newPage(viewport, path = "/noteflash/") {
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.addInitScript((v) => { Math.random = () => v; }, SEED_RANDOM);
+  // Record the frequency of each key sound (the triangle wave of audio.mjs playKey)
+  await page.addInitScript(() => {
+    window.__keyHz = [];
+    const start = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (...a) { if (this.type === "triangle") window.__keyHz.push(this.frequency.value); return start.apply(this, a); };
+  });
   await page.goto(BASE + path);
   await page.waitForSelector("#startBtn");
   return { page, ctx, errors };
@@ -73,7 +79,13 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/stages-${w}.png` });
   // Lv1, all right and fast → S, Lv2 opens
   await page.locator(".cell").first().click();
-  await playStage(page, generateStage(1, "single", mulberry32(SEED)), right);
+  const lv1 = generateStage(1, "single", mulberry32(SEED));
+  await page.evaluate(() => { window.__keyHz = []; });
+  await playStage(page, lv1, right);
+  // A right key sounds at the height written on the staff, whatever octave the key is in
+  const hz = (m) => Math.round(440 * 2 ** ((m - 69) / 12));
+  const heard = (await page.evaluate(() => window.__keyHz)).slice(0, 10).map(Math.round); // (the result fanfare follows)
+  ok(heard.length === 10 && heard.every((f, i) => f === hz(lv1[i].notes[0].midi)), `${w}: right keys sound at the written height (${heard.join(",")})`);
   ok((await page.textContent("#resRank")).trim() === "S", `${w}: Lv1 all right → S`);
   ok((await page.textContent("#resCorrect")).trim() === "10/10", `${w}: 10/10`);
   ok(+(await page.textContent("#resScore")) > 1000, `${w}: score with combo bonus`);

@@ -1170,7 +1170,7 @@
       }
       function onKey(midi) {
         AU.ensureAudio();
-        AU.playKey(midi);
+        AU.playKey(play && !play.locked && play.q ? G.soundingMidi(midi, play.q.notes) : midi); // at the written height
         if (!play || play.locked || !play.q) return;
         const pc = ((midi % 12) + 12) % 12;
         const n = play.q.notes.length;

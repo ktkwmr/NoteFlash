@@ -187,6 +187,15 @@ export function generateWeak(stats, rng, n = QUESTIONS) {
   return out;
 }
 
+// The pitch to sound for a pressed key. The keyboard has only one or two octaves from C4 and answers count in
+// any octave, so a key that is a note of the question sounds at the height written on the staff
+// (C5 on the staff + the C4 key → C5); any other key sounds as itself.
+export function soundingMidi(keyMidi, notes = []) {
+  const pc = ((keyMidi % 12) + 12) % 12;
+  const n = notes.find((x) => x.pc === pc);
+  return n ? n.midi : keyMidi;
+}
+
 // ---------- Answers ----------
 // Answers are by pitch class (the keyboard has about two octaves; enharmonics such as C♯ = D♭ are one key)
 export function isCorrect(question, pcs) {
