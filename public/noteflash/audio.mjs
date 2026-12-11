@@ -115,7 +115,7 @@ function blip(freqs, type, dur, vol, gap = 0) {
   });
 }
 // Right: two quick high notes. Wrong: one low, soft buzz. Time up: a short falling pair.
-export const sfxCorrect = () => blip([1318.5, 1760], "sine", 0.14, 0.12, 0.06);
+// No sound for a right answer (the key itself sounds; 2026-12-11)
 export const sfxWrong = () => blip([196], "square", 0.18, 0.05);
 export const sfxTimeout = () => blip([392, 262], "triangle", 0.16, 0.1, 0.09);
 export const sfxFanfare = () => blip([523.3, 659.3, 784, 1046.5], "triangle", 0.22, 0.1, 0.09);

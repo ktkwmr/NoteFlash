@@ -78,6 +78,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   ok((await page.textContent("#resCorrect")).trim() === "10/10", `${w}: 10/10`);
   ok(+(await page.textContent("#resScore")) > 1000, `${w}: score with combo bonus`);
   ok(await page.isVisible("#nextBtn"), `${w}: next level button`);
+  ok(await page.evaluate(() => { const b = document.getElementById("nextBtn"); return b.classList.contains("primary") && !b.previousElementSibling; }), `${w}: next level is the first, main button`);
   await page.waitForTimeout(800);
   ok(!(await page.isVisible("#shareDlg")), `${w}: no new-record dialog on the first try`);
   ok(!/\d/.test(await page.locator(".review li b").first().textContent()), `${w}: answers without an octave number`);
@@ -97,6 +98,9 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   await playStage(page, generateStage(1, "single", mulberry32(SEED)), right);
   await page.waitForSelector("#shareDlg[open]", { timeout: 3000 }).catch(() => {});
   ok(await page.isVisible("#shareDlg"), `${w}: new-record dialog on a later S`);
+  ok((await page.textContent("#shareTitle")).includes("Congratulations!"), `${w}: Congratulations!`);
+  await page.waitForTimeout(700);
+  ok(await page.evaluate(() => { const c = document.getElementById("confetti"); const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) return true; return false; }), `${w}: confetti`);
   ok((await page.textContent("#shareBody")).includes("up from 100"), `${w}: dialog shows the old best`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/share-${w}.png` });
   await page.click("#shareBtn");
@@ -113,6 +117,10 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   await page.locator("[data-back]:visible").click();
   // Triad stage with labels
   await page.click("#settingsScrBtn");
+  await page.click("#resetBtn");
+  ok(await page.evaluate(() => document.getElementById("resetBtn").classList.contains("armed")), `${w}: reset button turns red after one press`);
+  await page.waitForTimeout(4300);
+  ok(!(await page.evaluate(() => document.getElementById("resetBtn").classList.contains("armed"))), `${w}: and back after 4 s`);
   await page.selectOption("#labelSel", "movable-solfege");
   await page.check("#colorChk");
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/settings-${w}.png`, fullPage: true });
