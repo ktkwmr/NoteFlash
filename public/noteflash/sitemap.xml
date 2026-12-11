@@ -24,6 +24,111 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/" />
   </url>
   <url>
+    <loc>https://ktkwmr.com/noteflash/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/guide/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/guide/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/guide/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/ja/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/guide/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/guide/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/guide/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/ko/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/guide/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/guide/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/guide/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/faq/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/ja/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/faq/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/ko/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/faq/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/faq/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/faq/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/read-faster/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/read-faster/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/read-faster/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/read-faster/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/read-faster/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/ja/read-faster/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/read-faster/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/read-faster/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/read-faster/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/read-faster/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/ko/read-faster/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/read-faster/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/read-faster/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/read-faster/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/read-faster/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/bass-clef/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/bass-clef/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/bass-clef/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/bass-clef/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/bass-clef/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/ja/bass-clef/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/bass-clef/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/bass-clef/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/bass-clef/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/bass-clef/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/ko/bass-clef/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/bass-clef/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/bass-clef/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/bass-clef/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/bass-clef/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/key-signatures/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/key-signatures/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/key-signatures/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/key-signatures/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/key-signatures/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/ja/key-signatures/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/key-signatures/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/key-signatures/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/key-signatures/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/key-signatures/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/noteflash/ko/key-signatures/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/key-signatures/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/key-signatures/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ktkwmr.com/noteflash/ko/key-signatures/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/noteflash/key-signatures/" />
+  </url>
+  <url>
     <loc>https://ktkwmr.com/noteflash/about/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/about/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/about/" />

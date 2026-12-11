@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { renderPage, ORIGIN, APP_PATH, PUBLISHED, LANGS, pagePath } from "./pages/layout.mjs";
 
 // Footer order
-const PAGES = [];
+const PAGES = ["guide", "faq", "read-faster", "bass-clef", "key-signatures"];
 // Site information (operator and privacy policy)
 const INFO_PAGES = ["about", "privacy"];
 

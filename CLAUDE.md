@@ -25,7 +25,8 @@
 - 手で編集するのは `public/noteflash/index.html`・`*.mjs`（`glyphs.mjs` を除く）・`sw.js`・`manifest.json`、`scripts/`、`tests/`。
   生成ファイルは編集しない:
   - `public/noteflash/ja/index.html`・`ko/index.html` → `node scripts/build-ja.mjs`
-  - `about/`・`privacy/`（と `ja/`・`ko/` の下）、`sitemap.xml` → `node scripts/build-pages.mjs`（文章は `scripts/pages/*.mjs`）
+  - `guide/`・`faq/`・記事（`read-faster/`・`bass-clef/`・`key-signatures/`）・`about/`・`privacy/`（と `ja/`・`ko/` の下）、`sitemap.xml` → `node scripts/build-pages.mjs`（文章は `scripts/pages/*.mjs`、五線の図は `figures.mjs`、数値は `common.mjs` 経由で `config.mjs` から読む）
+  - `img/guide/*.png` → `node scripts/render-guide-images.mjs`（画面を変えたら撮り直す）
   - `glyphs.mjs` → `python3 scripts/build-glyphs.py <Bravura.otf>`（fontTools が必要。Bravura は https://github.com/steinbergmedia/bravura）
   - `og-image.png` → `node scripts/render-og-image.mjs`（`scripts/og-image.html`）、`icons/*.png` → `node scripts/render-icons.mjs`
   - 生成ファイルが最新かは `--check`（`npm run check`）で確かめる。
@@ -37,6 +38,7 @@
 - レベルは 10 段階（2026-12-11 にユーザーの指示で 5 → 10。5 段階では Lv3 で急に難しくなり離脱しそうだったため）。1 レベルで新しい要素は 1 つ（音域 → 加線 → ヘ音記号 → 両方 → 調号 → 臨時記号 → 大譜表）。♯・♭ は「調号中心」（2026-12-10 にユーザーが選択）: Lv7 から調号、Lv9・10 で臨時記号を少し。値は `config.mjs`（`tests/generator.test.mjs` が段差の大きさを確かめる）。HARD は Lv10 のクリアで出る。
 - 記録は `localStorage` の `noteflash-state`（`storage.mjs`。読み込んだ値は検証してから使う）。形を変えるときは `v` を上げ、古い形を読めるようにする。
 - 音（`audio.mjs`）は iPhone のマナーモード対策（`audioSession.type = "playback"`・無音の `<audio>`）と、running のまま時計が止まる context の作り直し（ベースライン 9-19・9-22）を入れている。iPhone の実機での確認はユーザーに頼む。
+- 記事（ベースライン §10）: 遊び方・FAQ・知識記事 3 本（2026-12-11）。PR のプレビューで人が読んでからマージする（観点は `docs/article-review.md`）。FAQ に「広告なし」と書いているので、広告を入れるときは直す。記事を足したら `build-pages.mjs` の `PAGES`、アプリのフッター（`I18N` の `foot.guides`）、ktkwmr.com の `home.mjs` の `guides` も直す。
 - 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（`scripts/pages/privacy.mjs`、アプリ内の `privacy.body`、README）を同じ PR で直す。
 - トップページ（https://ktkwmr.com/）のアプリ一覧にこのアプリを載せる（`ktkwmr/ktkwmr.com` の `scripts/pages/home.mjs` の `APPS`・`ICON`・`PREVIEW`・`tags`、`public/robots.txt` の `Sitemap:` 行）。アプリ名・説明・アイコンを変えたら、そちらにも PR を出す（ベースライン §2-16）。
 - 作業はブランチ → PR → Cloudflare のプレビュービルド確認 → squash マージ。

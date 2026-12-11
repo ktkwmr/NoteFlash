@@ -267,6 +267,8 @@
     .site-foot a { color: inherit; text-decoration: none; }
     .site-foot a:hover { text-decoration: underline; }
     .site-foot .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+    .site-foot .guides { margin-bottom: 12px; }
+    .help-more { margin: 12px 0 0; font-size: 14px; }
 
     /* Dialogs */
     dialog.msg { width: min(480px, calc(100vw - 32px)); max-height: calc(100% - 32px); border: 1px solid var(--ink); border-radius: 12px; padding: 24px 24px 20px; box-shadow: var(--shadow); background: var(--paper); color: var(--ink); font-family: var(--sans); }
@@ -291,7 +293,7 @@
     .help-list { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.7; color: var(--muted); }
     .help-list li { margin-bottom: 10px; }
     .help-list b { color: var(--ink); }
-    .help-list a { color: inherit; }
+    .help-list a, .help-more a { color: inherit; }
     dialog.about { width: min(560px, calc(100vw - 32px)); height: min(640px, calc(100% - 32px)); }
     p.about-license { margin: 0 0 12px; color: var(--subtle); font-size: 12px; }
     .about-license a { color: inherit; }
@@ -471,6 +473,13 @@
   <!-- サイトのフッター（ベースライン §9-14）。アプリの外へ出るリンクは新しいタブで開く -->
   <footer class="site-foot">
     <div class="inner">
+      <p class="meta guides" data-i18n-html="foot.guides">
+        <a href="/noteflash/guide/" target="_blank" rel="noopener">How to play</a>
+        <a href="/noteflash/faq/" target="_blank" rel="noopener">FAQ</a>
+        <a href="/noteflash/read-faster/" target="_blank" rel="noopener">Reading notes faster</a>
+        <a href="/noteflash/bass-clef/" target="_blank" rel="noopener">Bass clef and ledger lines</a>
+        <a href="/noteflash/key-signatures/" target="_blank" rel="noopener">Reading key signatures</a>
+      </p>
       <p class="meta" data-i18n-html="foot.meta">
         <span>NoteFlash · © 2026 ktkwmr</span>
         <a href="/noteflash/privacy/" target="_blank" rel="noopener">Privacy policy</a>
@@ -493,6 +502,7 @@
         <li><b>HARD</b> – Clear Level 10 of a mode to unlock its HARD levels: less time, no hints, no colours.</li>
         <li><b>Settings</b> – Key labels (C D E, Do Re Mi, ドレミ, numbers …), hints, colours, volume. On a computer, the keys A W S E D F T G Y H U J K play C4 to C5.</li>
       </ol>
+      <p class="help-more" data-i18n-html="help.more">More in the <a href="/noteflash/guide/" target="_blank" rel="noopener">full guide</a> and the <a href="/noteflash/faq/" target="_blank" rel="noopener">FAQ</a>.</p>
     </div>
     <div class="dlg-actions"><button class="btn primary" id="helpClose" type="button" data-i18n="close">Close</button></div>
   </dialog>
@@ -681,6 +691,8 @@
           "privacy.body": "<li><b>No accounts, nothing uploaded</b> – The game runs in your browser. Your answers are not sent anywhere.</li>\n        <li><b>Saved in your browser</b> – Your settings, best scores, and how often you missed each note are saved in this browser (localStorage) so they are there next time. “Reset all records” in Settings removes the records; clearing this site's data in your browser removes everything.</li>\n        <li><b>Server logs and page views</b> – This site is hosted on Cloudflare. Standard access logs (such as IP address, time, and the requested page) are kept for operation and security. Cloudflare Web Analytics counts page views without cookies (the page URL, referrer, browser information, and page load time).</li>\n        <li><b>Contact</b> – Questions and feedback: <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>.</li>\n        <li><b>Full policy</b> – See the <a href=\"/noteflash/privacy/\" target=\"_blank\" rel=\"noopener\">privacy policy</a> and <a href=\"/noteflash/about/\" target=\"_blank\" rel=\"noopener\">about this site</a>.</li>",
           "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · Music symbols from Bravura (SIL Open Font License) · <a href=\"/noteflash/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>",
           "foot.meta": "<span>NoteFlash · © 2026 ktkwmr</span>\n        <a href=\"/noteflash/privacy/\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>\n        <a href=\"/noteflash/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash\" target=\"_blank\" rel=\"noopener\">Source code on GitHub</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">Feedback</a>\n        <a href=\"https://ktkwmr.com/\" target=\"_blank\" rel=\"noopener\">More apps by ktkwmr</a>",
+          "foot.guides": "<a href=\"/noteflash/guide/\" target=\"_blank\" rel=\"noopener\">How to play</a>\n        <a href=\"/noteflash/faq/\" target=\"_blank\" rel=\"noopener\">FAQ</a>\n        <a href=\"/noteflash/read-faster/\" target=\"_blank\" rel=\"noopener\">Reading notes faster</a>\n        <a href=\"/noteflash/bass-clef/\" target=\"_blank\" rel=\"noopener\">Bass clef and ledger lines</a>\n        <a href=\"/noteflash/key-signatures/\" target=\"_blank\" rel=\"noopener\">Reading key signatures</a>",
+          "help.more": "More in the <a href=\"/noteflash/guide/\" target=\"_blank\" rel=\"noopener\">full guide</a> and the <a href=\"/noteflash/faq/\" target=\"_blank\" rel=\"noopener\">FAQ</a>.",
           "rel.label": "Related apps",
           "rel.1.text": "Write the note names under your sheet music",
           "rel.1.href": "/notenamer/",
@@ -825,6 +837,8 @@
           "privacy.body": "<li><b>アカウントなし・送信なし</b> – ゲームはブラウザの中で動きます。答えた内容はどこにも送られません。</li>\n        <li><b>ブラウザに保存するもの</b> – 設定、ベストスコア、音ごとのミスの回数を、次回のためにこのブラウザ（localStorage）に保存します。設定の「記録をすべてリセット」で記録を消せます。ブラウザの設定でこのサイトのデータを消すと、すべて消えます。</li>\n        <li><b>サーバーのログと閲覧数</b> – このサイトは Cloudflare で配信しています。運用とセキュリティのために、通常のアクセスログ（IP アドレス、日時、リクエストしたページなど）が記録されます。Cloudflare Web Analytics が Cookie を使わずに閲覧数を数えます（ページの URL、参照元、ブラウザの情報、ページの読み込み時間）。</li>\n        <li><b>お問い合わせ</b> – 質問やご意見は <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a> へ。</li>\n        <li><b>詳しくは</b> – <a href=\"/noteflash/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>と<a href=\"/noteflash/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>をご覧ください。</li>",
           "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT ライセンス</a> · 音楽記号は Bravura（SIL Open Font License）から · <a href=\"/noteflash/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>",
           "foot.meta": "<span>NoteFlash · © 2026 ktkwmr</span>\n        <a href=\"/noteflash/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>\n        <a href=\"/noteflash/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash\" target=\"_blank\" rel=\"noopener\">ソースコード（GitHub）</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">ご意見・不具合の報告</a>\n        <a href=\"https://ktkwmr.com/ja/\" target=\"_blank\" rel=\"noopener\">ktkwmr のほかのアプリ</a>",
+          "foot.guides": "<a href=\"/noteflash/ja/guide/\" target=\"_blank\" rel=\"noopener\">遊び方</a>\n        <a href=\"/noteflash/ja/faq/\" target=\"_blank\" rel=\"noopener\">よくある質問</a>\n        <a href=\"/noteflash/ja/read-faster/\" target=\"_blank\" rel=\"noopener\">譜読みを速くするコツ</a>\n        <a href=\"/noteflash/ja/bass-clef/\" target=\"_blank\" rel=\"noopener\">ヘ音記号と加線の音</a>\n        <a href=\"/noteflash/ja/key-signatures/\" target=\"_blank\" rel=\"noopener\">調号をすばやく読む</a>",
+          "help.more": "くわしくは<a href=\"/noteflash/ja/guide/\" target=\"_blank\" rel=\"noopener\">遊び方のガイド</a>と<a href=\"/noteflash/ja/faq/\" target=\"_blank\" rel=\"noopener\">よくある質問</a>へ。",
           "rel.label": "関連アプリ",
           "rel.1.text": "楽譜の音符の下にドレミを書く",
           "rel.1.href": "/notenamer/ja/",
@@ -969,6 +983,8 @@
           "privacy.body": "<li><b>계정 없음, 전송 없음</b> – 게임은 브라우저 안에서 동작합니다. 답한 내용은 어디에도 보내지 않습니다.</li>\n        <li><b>브라우저에 저장하는 것</b> – 설정, 최고 점수, 음별 오답 횟수를 다음을 위해 이 브라우저(localStorage)에 저장합니다. 설정의 「기록 모두 초기화」로 기록을 지울 수 있고, 브라우저 설정에서 이 사이트의 데이터를 지우면 모두 지워집니다.</li>\n        <li><b>서버 로그와 조회 수</b> – 이 사이트는 Cloudflare에서 제공합니다. 운영과 보안을 위해 일반적인 접속 기록(IP 주소, 시각, 요청한 페이지 등)이 남습니다. Cloudflare Web Analytics가 쿠키 없이 조회 수를 셉니다(페이지 URL, 참조 페이지, 브라우저 정보, 페이지 로드 시간).</li>\n        <li><b>문의</b> – 질문과 의견은 <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>로 보내 주세요.</li>\n        <li><b>자세히</b> – <a href=\"/noteflash/ko/privacy/\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>과 <a href=\"/noteflash/ko/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>를 보세요.</li>",
           "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT 라이선스</a> · 음악 기호는 Bravura(SIL Open Font License)에서 · <a href=\"/noteflash/ko/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>",
           "foot.meta": "<span>NoteFlash · © 2026 ktkwmr</span>\n        <a href=\"/noteflash/ko/privacy/\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>\n        <a href=\"/noteflash/ko/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash\" target=\"_blank\" rel=\"noopener\">소스 코드 (GitHub)</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">의견·버그 신고</a>\n        <a href=\"https://ktkwmr.com/\" target=\"_blank\" rel=\"noopener\">ktkwmr의 다른 앱</a>",
+          "foot.guides": "<a href=\"/noteflash/ko/guide/\" target=\"_blank\" rel=\"noopener\">하는 법</a>\n        <a href=\"/noteflash/ko/faq/\" target=\"_blank\" rel=\"noopener\">자주 묻는 질문</a>\n        <a href=\"/noteflash/ko/read-faster/\" target=\"_blank\" rel=\"noopener\">악보를 빨리 읽는 요령</a>\n        <a href=\"/noteflash/ko/bass-clef/\" target=\"_blank\" rel=\"noopener\">낮은음자리표와 덧줄의 음</a>\n        <a href=\"/noteflash/ko/key-signatures/\" target=\"_blank\" rel=\"noopener\">조표 빨리 읽기</a>",
+          "help.more": "자세한 내용은 <a href=\"/noteflash/ko/guide/\" target=\"_blank\" rel=\"noopener\">하는 법 가이드</a>와 <a href=\"/noteflash/ko/faq/\" target=\"_blank\" rel=\"noopener\">자주 묻는 질문</a>을 보세요.",
           "rel.label": "관련 앱",
           "rel.1.text": "악보의 음표 아래에 계이름 적기",
           "rel.1.href": "/notenamer/ko/",

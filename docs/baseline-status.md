@@ -114,7 +114,7 @@
 | 9-9 | 自動テスト | ✅ | 単体 21 件（`npm test`）と Playwright の E2E（`scripts/test/e2e.mjs`） |
 | 9-10, 9-11 | 押したときの反応・ダイアログのフォーカス | ✅ | |
 | 9-12 | ステータスバーのにじみ | ✅ | ヘッダーは sticky。プレイ中はヘッダーを固定せず `body::before` の帯。iPhone 実機は未確認 |
-| 9-14 | アプリの下のサイトのフッター | ✅ | |
+| 9-14 | アプリの下のサイトのフッター | ✅ | 記事の一覧（`foot.guides`）とポリシー・運営者情報など。遊び方のダイアログからもガイド・FAQ へ |
 | 9-18 | 関連アプリへのリンク | ✅ | Note Namer・Sheet Music Player。`related-apps.json` への追加は 👤（ベースラインの PR） |
 | 9-19, 9-20, 9-22 | iPhone の音 | ✅ | マナーモード対策・時計が止まった context の作り直し。実機は 👤 待ち |
 
@@ -122,7 +122,7 @@
 
 | # | 項目 | 状態 | メモ |
 |---|---|---|---|
-| 10 | 記事 | — | 初回は記事なし（about・privacy だけ） |
+| 10 | 記事 | ✅ | 遊び方・FAQ・知識記事 3 本（譜読みを速くする・ヘ音記号と加線・調号）、en/ja/ko。画面写真は `render-guide-images.mjs`、図は `figures.mjs`。10-7 の確認は `docs/article-review.md`。ktkwmr.com の `guides` はマージ後に PR |
 | 11-1〜11-3 | Web Analytics | ✅ | 同じ token |
 | 11-4 | 本番での beacon 確認 | 👤 待ち | |
 | 12-1, 12-2 | Actions | ✅ | `build-ja.yml`・`third-party-licenses.yml`・`test.yml` |
