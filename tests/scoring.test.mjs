@@ -39,7 +39,7 @@ test("ranks", () => {
   assert.equal(s.rank, "S"); assert.ok(s.clear); assert.equal(s.avgTime, 2);
 });
 
-test("unlocking: Lv1 open, next level on clear, HARD after normal Lv5", () => {
+test("unlocking: Lv1 open, next level on clear, HARD after normal Lv10", () => {
   const rec = {};
   assert.ok(isUnlocked(rec, "single", false, 1));
   assert.ok(!isUnlocked(rec, "single", false, 2));
@@ -52,11 +52,12 @@ test("unlocking: Lv1 open, next level on clear, HARD after normal Lv5", () => {
   assert.ok(isUnlocked(rec, "single", false, 2));
   assert.deepEqual(newlyOpened(before, rec, "single", false, 1), { level: 2, hard: false });
   assert.ok(!isUnlocked(rec, "dyad", false, 2), "modes are separate");
-  for (let lv = 2; lv <= 4; lv++) rec[stageKey("single", false, lv)] = { score: 1, rank: "S", avgTime: 1 };
-  const b5 = { ...rec };
-  rec[stageKey("single", false, 5)] = { score: 1, rank: "A", avgTime: 1 };
+  for (let lv = 2; lv <= 9; lv++) rec[stageKey("single", false, lv)] = { score: 1, rank: "S", avgTime: 1 };
+  assert.ok(!hardOpen(rec, "single"), "not before Lv10");
+  const b10 = { ...rec };
+  rec[stageKey("single", false, 10)] = { score: 1, rank: "A", avgTime: 1 };
   assert.ok(hardOpen(rec, "single"));
-  assert.deepEqual(newlyOpened(b5, rec, "single", false, 5), { level: null, hard: true });
+  assert.deepEqual(newlyOpened(b10, rec, "single", false, 10), { level: null, hard: true });
   assert.ok(isUnlocked(rec, "single", true, 1));
   assert.ok(!isUnlocked(rec, "single", true, 2), "HARD levels open one by one");
   assert.ok(!hardOpen(rec, "dyad"));

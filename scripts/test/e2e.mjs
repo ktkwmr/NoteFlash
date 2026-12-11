@@ -69,7 +69,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/title-${w}.png` });
   // Stage select: only Lv1 open
   await page.click("#startBtn");
-  ok((await page.locator(".cell.locked").count()) === 4, `${w}: 4 locked levels at first`);
+  ok((await page.locator(".cell.locked").count()) === 9, `${w}: 9 locked levels at first`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/stages-${w}.png` });
   // Lv1, all right and fast → S, Lv2 opens
   await page.locator(".cell").first().click();
@@ -145,7 +145,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   // Records survive a reload
   await page.reload(); await page.waitForSelector("#startBtn");
   await page.click("#startBtn");
-  ok((await page.locator(".cell.locked").count()) === 3, `${w}: Lv2 stays open after reload`);
+  ok((await page.locator(".cell.locked").count()) === 8, `${w}: Lv2 stays open after reload`);
   await ctx.close();
   ok(!errors.length, `${w}: no console errors ${errors.join(" | ")}`);
 }

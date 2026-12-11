@@ -8,19 +8,24 @@ A note reading game. A note (or an interval, or a chord) appears on the staff: p
 
 ## Features / 機能
 
-- **Three modes × five levels / 3 モード × 5 レベル**: single notes, two notes, and three notes (half of them major or minor triads). 10 questions per stage, with a time limit per question and a combo bonus. Ranks S / A / B / C; S or A clears the stage and opens the next level. Clearing a level opens its **HARD** version (shorter time)
-  単音・2 音・3 音（半分は長三和音・短三和音）。1 ステージ 10 問、1 問ごとに制限時間、連続正解でボーナス。ランク S／A／B／C、S か A でクリアして次のレベルが開く。クリアしたレベルは **HARD**（制限時間が短い）も遊べる
-- **Levels / レベル** (`public/noteflash/config.mjs`): sharps and flats come mostly from key signatures, with few accidentals
-  ♯・♭ は主に調号から、臨時記号は少なめ
+- **Three modes × ten levels / 3 モード × 10 レベル**: single notes, two notes, and three notes (half of them major or minor triads). 10 questions per stage, with a time limit per question and a combo bonus. Ranks S / A / B / C; S or A clears the stage and opens the next level. Clearing Lv10 opens the **HARD** levels (shorter time)
+  単音・2 音・3 音（半分は長三和音・短三和音）。1 ステージ 10 問、1 問ごとに制限時間、連続正解でボーナス。ランク S／A／B／C、S か A でクリアして次のレベルが開く。Lv10 をクリアすると **HARD**（制限時間が短い）が出る
+- **Levels / レベル** (`public/noteflash/config.mjs`): one new thing per level, so it gets harder in small steps. Sharps and flats come mostly from key signatures, with few accidentals
+  1 レベルごとに新しい要素を 1 つずつ。♯・♭ は主に調号から、臨時記号は少なめ
   | Lv | Staff / 譜表 | Range / 音域 | Key signatures / 調号 | Accidentals / 臨時記号 |
   |---|---|---|---|---|
   | 1 | Treble / ト音 | C4–G4 | none / なし | none / なし |
-  | 2 | Treble / ト音 | C4–G5 | none / なし | none / なし |
-  | 3 | Treble / ト音 | A3–C6 | up to 2 ♯/♭ | none / なし |
-  | 4 | Treble or bass / ト音かヘ音 | A3–C6, E2–E4 | up to 4 | 15% |
-  | 5 | Grand staff / 大譜表 | E2–C6 | up to 5 | 25% |
-- **Daily challenge / デイリーチャレンジ**: the same 10 questions (level 3) for everyone each day (UTC), per mode. The first try of the day is recorded
-  毎日（UTC）同じ 10 問（レベル 3）をモードごとに。その日の最初の挑戦を記録
+  | 2 | Treble / ト音 | C4–C5 | none | none |
+  | 3 | Treble / ト音 | C4–G5 | none | none |
+  | 4 | Treble / ト音 | A3–C6 (ledger lines / 加線) | none | none |
+  | 5 | Bass / ヘ音 | F2–C4 | none | none |
+  | 6 | Treble or bass / ト音かヘ音 | A3–C6, E2–E4 | none | none |
+  | 7 | Treble or bass | A3–C6, E2–E4 | 1 ♯/♭ | none |
+  | 8 | Treble or bass | A3–C6, E2–E4 | up to 3 | none |
+  | 9 | Treble or bass | A3–C6, E2–E4 | up to 4 | 15% |
+  | 10 | Grand staff / 大譜表 | E2–C6 | up to 5 | 25% |
+- **Daily challenge / デイリーチャレンジ**: the same 10 questions (level 6) for everyone each day (UTC), per mode. The first try of the day is recorded
+  毎日（UTC）同じ 10 問（レベル 6）をモードごとに。その日の最初の挑戦を記録
 - **New record with rank S / S ランクの新記録**: beating your best with rank S on a later try opens a congratulation dialog that invites you to share the result (Web Share, or copied to the clipboard)
   2 回目以降の挑戦で S ランクの新記録を出すと、お祝いのダイアログで結果のシェアを案内（Web Share、使えなければクリップボードにコピー）
 - **Weak notes / 苦手な音**: the right answers and slow answers of each note are kept, shown as heatmaps on a keyboard (accuracy and slowness, per staff, with a table view), and “Practice weak notes” asks the notes you get wrong more often

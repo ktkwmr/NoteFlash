@@ -60,7 +60,7 @@ export function isCleared(records, mode, hard, level) {
   return !!(r && isClear(r.rank));
 }
 // Lv1 (normal) of every mode is open. Lv n+1 opens when Lv n of the same mode and difficulty is cleared.
-// HARD (from Lv1) appears when normal Lv5 of that mode is cleared.
+// HARD (from Lv1) appears when the last normal level (Lv10) of that mode is cleared.
 export function hardOpen(records, mode) { return isCleared(records, mode, false, LEVEL_IDS[LEVEL_IDS.length - 1]); }
 export function isUnlocked(records, mode, hard, level) {
   if (hard && !hardOpen(records, mode)) return false;

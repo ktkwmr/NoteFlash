@@ -41,11 +41,25 @@ test("no E♯ B♯ F♭ C♭, no double accidentals; accidentals match the key",
   });
 });
 
-test("Lv1–2 use only white keys; Lv3 has key signatures but no accidentals", () => {
+test("white-key levels have no sharps or flats; levels without accidentals write none", () => {
   each((q, level) => {
-    if (level <= 2) for (const n of q.notes) { assert.equal(n.alter, 0); assert.equal(n.acc, null); assert.equal(q.fifths, 0); }
-    if (level === 3) for (const n of q.notes) assert.equal(n.acc, null);
+    const lv = LEVELS[level];
+    if (lv.whiteOnly) for (const n of q.notes) { assert.equal(n.alter, 0); assert.equal(n.acc, null); assert.equal(q.fifths, 0); }
+    if (!(lv.accidental > 0)) for (const n of q.notes) assert.equal(n.acc, null);
   });
+});
+
+test("10 levels that get harder one step at a time", () => {
+  const ids = Object.keys(LEVELS).map(Number);
+  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  for (let i = 1; i < ids.length; i++) {
+    const a = LEVELS[ids[i - 1]], b = LEVELS[ids[i]];
+    const maxKey = (lv) => Math.max(...lv.keys.map(Math.abs));
+    assert.ok(maxKey(b) >= maxKey(a), `Lv${ids[i]}: key signatures do not get fewer`);
+    assert.ok(b.accidental >= a.accidental, `Lv${ids[i]}: accidentals do not get fewer`);
+    assert.ok(maxKey(b) - maxKey(a) <= 2, `Lv${ids[i]}: at most 2 more sharps or flats than the level before`);
+  }
+  assert.ok(ids.filter((l) => LEVELS[l].whiteOnly).length >= 5, "the first half uses white keys only");
 });
 
 test("Lv1 single notes cover C4–G4 only", () => {
@@ -54,8 +68,8 @@ test("Lv1 single notes cover C4–G4 only", () => {
   assert.deepEqual([...seen].sort((a, b) => a - b), [60, 62, 64, 65, 67]);
 });
 
-test("accidentals appear in Lv4–5 at roughly the configured share", () => {
-  for (const level of [4, 5]) {
+test("accidentals appear at roughly the configured share", () => {
+  for (const level of Object.keys(LEVELS).map(Number).filter((l) => LEVELS[l].accidental > 0)) {
     const rng = mulberry32(7);
     let notes = 0, acc = 0;
     for (let i = 0; i < 3000; i++) for (const n of generateQuestion(level, "single", rng).notes) { notes++; if (n.acc) acc++; }
