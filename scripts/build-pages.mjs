@@ -61,7 +61,7 @@ function jsonLdFor(lang, page) {
       url,
       inLanguage: lang,
       ...(page.modified ? { dateModified: page.modified } : {}),
-      isPartOf: { "@type": "WebSite", name: "NoteFlash", url: ORIGIN + APP_PATH[lang] },
+      isPartOf: { "@type": "WebSite", name: "Note Flash", url: ORIGIN + APP_PATH[lang] },
     };
   }
   if (page.faq) {
@@ -89,7 +89,7 @@ function jsonLdFor(lang, page) {
     author,
     publisher: author,
     image: ORIGIN + "/noteflash/og-image.png",
-    isPartOf: { "@type": "WebSite", name: "NoteFlash", url: ORIGIN + APP_PATH[lang] },
+    isPartOf: { "@type": "WebSite", name: "Note Flash", url: ORIGIN + APP_PATH[lang] },
   };
 }
 

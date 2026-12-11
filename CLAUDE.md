@@ -1,4 +1,4 @@
-# NoteFlash
+# Note Flash
 
 五線譜に出た音符・和音を、時間内にピアノの鍵盤で答える譜読み練習ゲーム。公開 URL: https://ktkwmr.com/noteflash/ （日本語: /noteflash/ja/、韓国語: /noteflash/ko/）
 構成・開発の詳細は README.md。

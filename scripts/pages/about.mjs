@@ -11,12 +11,12 @@ export default {
     title: "About This Site",
     heading: "About this site",
     nav: "About this site",
-    description: "Operator information for NoteFlash: who runs the site, how to contact us, disclaimer, and copyright.",
+    description: "Operator information for Note Flash: who runs the site, how to contact us, disclaimer, and copyright.",
     body: () => `
 <div class="table-wrap">
   <table class="text stack">
     <tbody>
-      <tr><th scope="row">Site name</th><td>NoteFlash</td></tr>
+      <tr><th scope="row">Site name</th><td>Note Flash</td></tr>
       <tr><th scope="row">URL</th><td><a href="/noteflash/">https://ktkwmr.com/noteflash/</a></td></tr>
       <tr><th scope="row">Operator</th><td>ktkwmr (individual developer)</td></tr>
       <tr><th scope="row">What we offer</th><td>A free web game for practicing note reading: a note or chord appears on the staff, and you press the piano keys before time runs out</td></tr>
@@ -52,12 +52,12 @@ export default {
     title: "運営者情報",
     heading: "運営者情報",
     nav: "運営者情報",
-    description: "NoteFlash の運営者情報。運営者、お問い合わせ先、免責事項、著作権について。",
+    description: "Note Flash の運営者情報。運営者、お問い合わせ先、免責事項、著作権について。",
     body: () => `
 <div class="table-wrap">
   <table class="text stack">
     <tbody>
-      <tr><th scope="row">サイト名</th><td>NoteFlash</td></tr>
+      <tr><th scope="row">サイト名</th><td>Note Flash</td></tr>
       <tr><th scope="row">URL</th><td><a href="/noteflash/ja/">https://ktkwmr.com/noteflash/ja/</a></td></tr>
       <tr><th scope="row">運営者</th><td>ktkwmr（個人開発者）</td></tr>
       <tr><th scope="row">提供内容</th><td>五線譜に出た音符・和音を、時間内にピアノの鍵盤で答える無料の譜読み練習ゲーム</td></tr>
@@ -93,12 +93,12 @@ export default {
     title: "운영자 정보",
     heading: "운영자 정보",
     nav: "운영자 정보",
-    description: "NoteFlash의 운영자 정보. 운영자, 문의처, 면책 사항, 저작권에 대해.",
+    description: "Note Flash의 운영자 정보. 운영자, 문의처, 면책 사항, 저작권에 대해.",
     body: () => `
 <div class="table-wrap">
   <table class="text stack">
     <tbody>
-      <tr><th scope="row">사이트 이름</th><td>NoteFlash</td></tr>
+      <tr><th scope="row">사이트 이름</th><td>Note Flash</td></tr>
       <tr><th scope="row">URL</th><td><a href="/noteflash/ko/">https://ktkwmr.com/noteflash/ko/</a></td></tr>
       <tr><th scope="row">운영자</th><td>ktkwmr (개인 개발자)</td></tr>
       <tr><th scope="row">제공 내용</th><td>오선에 나온 음표·화음을 제한 시간 안에 피아노 건반으로 답하는 무료 악보 읽기 연습 게임</td></tr>

@@ -2,7 +2,7 @@
   "name": "noteflash",
   "private": true,
   "type": "module",
-  "description": "NoteFlash: a note reading game. No build step and no runtime dependencies; this file only defines the scripts.",
+  "description": "Note Flash: a note reading game. No build step and no runtime dependencies; this file only defines the scripts.",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build-ja.mjs && node scripts/build-pages.mjs",

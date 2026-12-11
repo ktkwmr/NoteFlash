@@ -1,4 +1,4 @@
-# ベースラインの実施状況（NoteFlash）
+# ベースラインの実施状況（Note Flash）
 
 基準: WEBAPP_BASELINE.md（最終更新 2026-12-06 版）
 
@@ -9,7 +9,7 @@
 
 | 変数 | 値 |
 |---|---|
-| アプリ名 | NoteFlash |
+| アプリ名 | Note Flash |
 | スラッグ | `noteflash` |
 | ドメイン | `ktkwmr.com`（§0 の **A**: 別 Worker `noteflash` + Route `ktkwmr.com/noteflash*`） |
 | リポジトリ | `ktkwmr/NoteFlash` |
@@ -61,7 +61,7 @@
 | # | 項目 | 状態 | メモ |
 |---|---|---|---|
 | 4-1〜4-3 | I18N・言語の決め方・生成 | ✅ | `build-ja.mjs` が ja・ko を生成し、キーのそろいを確かめる。言語の切り替えは設定画面の 3 言語のページへのリンク（言語の記憶はしない） |
-| 4-4 | 日本語の検索用タイトル・説明 | ✅ | 「譜読み練習ゲーム｜五線譜の音符をピアノの鍵盤で答える – NoteFlash」（`build-ja.mjs` の `PAGES`。韓国語も同じ所）。運営者の確認待ち |
+| 4-4 | 日本語の検索用タイトル・説明 | ✅ | 「譜読み練習ゲーム｜五線譜の音符をピアノの鍵盤で答える – Note Flash」（`build-ja.mjs` の `PAGES`。韓国語も同じ所）。運営者の確認待ち |
 | 4-6 | 3 言語目 | ✅ | 韓国語。アプリ・about・privacy |
 | 4-7 | `<base>` と `document.baseURI` | ✅ | `importApp` |
 

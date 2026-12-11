@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extracts the music symbols NoteFlash draws from the Bravura font (SMuFL, SIL OFL 1.1)
+"""Extracts the music symbols Note Flash draws from the Bravura font (SMuFL, SIL OFL 1.1)
 into public/noteflash/glyphs.mjs, as SVG path data. The page draws the staff with SVG paths,
 so no font file is loaded.
 

@@ -29,7 +29,7 @@ const UI = {
     guides: "Guides",
     cta: "Practice reading notes",
     ctaBody: "A note appears on the staff: press its piano key before time runs out. Single notes, intervals, and chords, ten levels each. Free, no sign-up.",
-    footer: "NoteFlash · © 2026 ktkwmr",
+    footer: "Note Flash · © 2026 ktkwmr",
     source: "Source code on GitHub",
     feedback: "Feedback",
     home: "More apps by ktkwmr",
@@ -44,7 +44,7 @@ const UI = {
     guides: "ガイド",
     cta: "譜読みを練習する",
     ctaBody: "五線譜に出た音符を、時間内にピアノの鍵盤で答えます。単音・2音・和音をそれぞれ 10 レベル。無料・登録不要。",
-    footer: "NoteFlash · © 2026 ktkwmr",
+    footer: "Note Flash · © 2026 ktkwmr",
     source: "GitHub のソースコード",
     feedback: "ご意見・ご質問",
     home: "ktkwmr のほかのアプリ",
@@ -59,7 +59,7 @@ const UI = {
     guides: "가이드",
     cta: "악보 읽기 연습하기",
     ctaBody: "오선에 나온 음표를 제한 시간 안에 피아노 건반으로 답합니다. 단음·2음·화음을 각각 10단계로. 무료, 회원 가입 없음.",
-    footer: "NoteFlash · © 2026 ktkwmr",
+    footer: "Note Flash · © 2026 ktkwmr",
     source: "GitHub 소스 코드",
     feedback: "의견·문의",
     home: "ktkwmr의 다른 앱",
@@ -201,7 +201,7 @@ export function renderPage({ lang, page, pages, infoPages = [], body, jsonLd }) 
   const others = LANGS.filter((l) => l !== lang);
   const url = ORIGIN + pagePath(lang, page.slug);
   const enUrl = ORIGIN + pagePath("en", page.slug);
-  const fullTitle = `${t.title} | NoteFlash`;
+  const fullTitle = `${t.title} | Note Flash`;
 
   const nav = pages
     .map((p) => {
@@ -225,7 +225,7 @@ export function renderPage({ lang, page, pages, infoPages = [], body, jsonLd }) 
 ${LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${ORIGIN + pagePath(l, page.slug)}" />`).join("\n")}
   <link rel="alternate" hreflang="x-default" href="${enUrl}" />
   <meta property="og:type" content="${page.info ? "website" : "article"}" />
-  <meta property="og:site_name" content="NoteFlash" />
+  <meta property="og:site_name" content="Note Flash" />
   <meta property="og:title" content="${escapeHtml(t.title)}" />
   <meta property="og:description" content="${escapeHtml(t.description)}" />
   <meta property="og:locale" content="${ui.locale}" />
@@ -244,7 +244,7 @@ ${JSON.stringify(jsonLd, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "  ")}
 <body>
   <header class="site-head">
     <div class="inner">
-      <a class="brand" href="${APP_PATH[lang]}">${MARK}<span>NoteFlash</span></a>
+      <a class="brand" href="${APP_PATH[lang]}">${MARK}<span>Note Flash</span></a>
       <nav class="head-links" aria-label="${ui.site}">
 ${others.map((l) => `        <a class="lang" href="${pagePath(l, page.slug)}" hreflang="${l}" lang="${l}">${UI[l].label}</a>`).join("\n")}
         <a class="btn" href="${APP_PATH[lang]}">${ui.openApp}</a>
