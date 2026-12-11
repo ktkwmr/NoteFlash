@@ -39,7 +39,7 @@
 | 2-8 | LICENSE | ✅ | MIT |
 | 2-9 | CLAUDE.md | ✅ | |
 | 2-10 | バージョン番号なし・キャッシュ名固定 | ✅ | |
-| 2-11 | Cloudflare に接続・ルート設定 | 👤 待ち | Project name `noteflash`、Production branch `main` |
+| 2-11 | Cloudflare に接続・ルート設定 | ⚠️ | 2026-12-11 にリポジトリを接続。接続時の `main` のビルドは「Could not detect a directory containing static files」で失敗（`main` はまだ README だけで `wrangler.jsonc`・`public/` がないため。PR #1 のマージで直る）。Production branch が `main` か（Settings → Build）と、Domains タブの Route `ktkwmr.com/noteflash*` はマージ後に確認 |
 | 2-13 | 自動デプロイの確認 | 👤 待ち | 最初のマージのあと |
 | 2-14 | 2 つ目以降のアプリの設定 | ⚠️ | sitemap は `public/noteflash/sitemap.xml`。Domains タブの Preview URL のオンと、`ktkwmr/ktkwmr.com` の robots.txt の `Sitemap:` 行は 👤 待ち |
 | 2-16 | トップページへのアプリの追加 | 👤 待ち | `ktkwmr/ktkwmr.com` の `home.mjs`（`APPS`・`ICON`・`PREVIEW`・`tags`）。公開後に別 PR |
