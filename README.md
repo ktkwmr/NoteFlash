@@ -21,8 +21,10 @@ A note reading game. A note (or an interval, or a chord) appears on the staff: p
   | 5 | Grand staff / 大譜表 | E2–C6 | up to 5 | 25% |
 - **Daily challenge / デイリーチャレンジ**: the same 10 questions (level 3) for everyone each day (UTC), per mode. The first try of the day is recorded
   毎日（UTC）同じ 10 問（レベル 3）をモードごとに。その日の最初の挑戦を記録
-- **Weak notes / 苦手な音**: the misses and slow answers of each note are kept, shown as heatmaps on a keyboard (miss rate and slowness, per staff, with a table view), and “Practice weak notes” asks the notes you get wrong more often
-  音ごとのまちがえ・遅れを記録し、鍵盤の形のヒートマップ（まちがえ率・遅さ、譜表ごと、表でも）で表示。「苦手な音を練習」でよくまちがえる音を多めに出題
+- **New record with rank S / S ランクの新記録**: beating your best with rank S on a later try opens a congratulation dialog that invites you to share the result (Web Share, or copied to the clipboard)
+  2 回目以降の挑戦で S ランクの新記録を出すと、お祝いのダイアログで結果のシェアを案内（Web Share、使えなければクリップボードにコピー）
+- **Weak notes / 苦手な音**: the right answers and slow answers of each note are kept, shown as heatmaps on a keyboard (accuracy and slowness, per staff, with a table view), and “Practice weak notes” asks the notes you get wrong more often
+  音ごとの正解・遅れを記録し、鍵盤の形のヒートマップ（正解率・遅さ、譜表ごと、表でも）で表示。「苦手な音を練習」でよくまちがえる音を多めに出題
 - **Keyboard / 鍵盤**: multi-touch piano keys sized to the screen (7–14 white keys), with sound; PC keys A W S E D F T G Y H U J K. Optional key labels in 10 note-name systems (C D E, ドレミ, 도레미, movable Do, …; `note-names.mjs` from ktkwmr/NoteNamer), hints, and colored notes
   画面に合わせた鍵盤（白鍵 7〜14）、音付き、マルチタッチ。PC は A W S E D F T G Y H U J K キー。鍵盤の音名表示（10 種類の書き方）、ヒント、音符の色分けを設定で
 - English / Japanese / Korean (`/noteflash/ja/` and `/noteflash/ko/` are generated from `index.html`). Installable PWA, works offline. No accounts, no ads; records stay in the browser (localStorage)

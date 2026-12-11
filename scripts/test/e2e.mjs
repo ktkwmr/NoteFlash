@@ -78,6 +78,9 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   ok((await page.textContent("#resCorrect")).trim() === "10/10", `${w}: 10/10`);
   ok(+(await page.textContent("#resScore")) > 1000, `${w}: score with combo bonus`);
   ok(await page.isVisible("#nextBtn"), `${w}: next level button`);
+  await page.waitForTimeout(800);
+  ok(!(await page.isVisible("#shareDlg")), `${w}: no new-record dialog on the first try`);
+  ok(!/\d/.test(await page.locator(".review li b").first().textContent()), `${w}: answers without an octave number`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/result-${w}.png`, fullPage: true });
   // Lv2 all wrong → C, no next
   await page.click("#nextBtn");
@@ -86,8 +89,29 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   ok(!(await page.isVisible("#nextBtn")), `${w}: no next level after C`);
   ok((await page.locator(".review li.miss").count()) === 10, `${w}: 10 misses in the review`);
   if (w !== 1280) { await ctx.close(); ok(!errors.length, `${w}: no console errors ${errors.join(" | ")}`); continue; }
-  // Triad stage with labels
+  // Lv1 again with a lower saved best: rank S and a new record → the congratulation dialog with sharing
+  await page.evaluate(() => { const d = JSON.parse(localStorage.getItem("noteflash-state")); d.records["single-n-1"].score = 100; localStorage.setItem("noteflash-state", JSON.stringify(d)); });
+  await page.reload(); await page.waitForSelector("#startBtn");
+  await page.click("#startBtn");
+  await page.locator(".cell").first().click();
+  await playStage(page, generateStage(1, "single", mulberry32(SEED)), right);
+  await page.waitForSelector("#shareDlg[open]", { timeout: 3000 }).catch(() => {});
+  ok(await page.isVisible("#shareDlg"), `${w}: new-record dialog on a later S`);
+  ok((await page.textContent("#shareBody")).includes("up from 100"), `${w}: dialog shows the old best`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/share-${w}.png` });
+  await page.click("#shareBtn");
+  await page.waitForFunction(() => document.getElementById("shareMsg").textContent || !document.getElementById("shareDlg").open);
+  ok(true, `${w}: share button answers (${await page.textContent("#shareMsg")})`);
+  if (await page.isVisible("#shareDlg")) await page.click("#shareLater");
+  ok(!(await page.isVisible("#shareDlg")), `${w}: dialog closes`);
+  // Records: accuracy, not miss rate
   await page.click("#toHomeBtn");
+  await page.click("#recordsBtn");
+  ok((await page.textContent("#heatGrid")).includes("Accuracy"), `${w}: heat map of accuracy`);
+  await page.locator('#heatGrid rect.k[data-midi="60"][data-staff="treble"]').first().click();
+  ok(/right \(\d+% accuracy\)/.test(await page.textContent("#heatInfo")), `${w}: accuracy in the key info`);
+  await page.locator("[data-back]:visible").click();
+  // Triad stage with labels
   await page.click("#settingsScrBtn");
   await page.selectOption("#labelSel", "movable-solfege");
   await page.check("#colorChk");
