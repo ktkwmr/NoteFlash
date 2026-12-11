@@ -13,7 +13,7 @@ export const DEFAULT_SETTINGS = {
 };
 
 function empty() {
-  return { v: VERSION, settings: { ...DEFAULT_SETTINGS }, records: {}, notes: {}, daily: {}, seenHard: {} };
+  return { v: VERSION, settings: { ...DEFAULT_SETTINGS }, records: {}, notes: {}, seenHard: {} };
 }
 const isObj = (x) => x && typeof x === "object" && !Array.isArray(x);
 
@@ -29,7 +29,7 @@ export function load() {
     }
     if (isObj(d.records)) for (const [k, r] of Object.entries(d.records)) if (isObj(r) && typeof r.score === "number" && typeof r.rank === "string") s.records[k] = r;
     if (isObj(d.notes)) for (const [k, r] of Object.entries(d.notes)) if (isObj(r) && r.seen > 0) s.notes[k] = { seen: +r.seen || 0, miss: +r.miss || 0, time: +r.time || 0, ratio: +r.ratio || 0 };
-    if (isObj(d.daily)) for (const [k, r] of Object.entries(d.daily)) if (isObj(r) && typeof r.score === "number") s.daily[k] = r;
+    // ("daily", the scores of the removed daily challenge in older saves, is not read and goes away at the next save)
     if (isObj(d.seenHard)) s.seenHard = d.seenHard;
   } catch (e) {}
   return s;
@@ -37,9 +37,9 @@ export function load() {
 export function save(state) {
   try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch (e) { return false; }
 }
-// Clears the records (stage bests, note statistics, daily scores); keeps the settings
+// Clears the records (stage bests, note statistics); keeps the settings
 export function resetRecords(state) {
-  state.records = {}; state.notes = {}; state.daily = {}; state.seenHard = {};
+  state.records = {}; state.notes = {}; state.seenHard = {};
   save(state);
 }
 // One answer to one note: seen, missed, seconds, and seconds as a share of the limit

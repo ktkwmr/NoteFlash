@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LEVELS, MODES, NOTE_COUNT, CHORD_SPAN, NO_REPEAT } from "../public/noteflash/config.mjs";
-import { generateQuestion, generateStage, generateDaily, generateWeak, mulberry32, parseD, excluded, keyAlter, isCorrect, makeNote, STEPS, statKey } from "../public/noteflash/generator.mjs";
+import { generateQuestion, generateStage, generateWeak, mulberry32, parseD, excluded, keyAlter, isCorrect, makeNote, STEPS, statKey } from "../public/noteflash/generator.mjs";
 
 const N = 400;
 function each(fn) {
@@ -113,14 +113,11 @@ test("a question is never the same as one of the last two", () => {
   });
 });
 
-test("the same seed gives the same questions; the daily challenge is per date and mode", () => {
+test("the same seed gives the same questions", () => {
   const a = generateStage(4, "dyad", mulberry32(42)).map((q) => q.id);
   const b = generateStage(4, "dyad", mulberry32(42)).map((q) => q.id);
   assert.deepEqual(a, b);
   assert.equal(a.length, 10);
-  assert.deepEqual(generateDaily("2026-12-10", "single").map((q) => q.id), generateDaily("2026-12-10", "single").map((q) => q.id));
-  assert.notDeepEqual(generateDaily("2026-12-10", "single").map((q) => q.id), generateDaily("2026-12-11", "single").map((q) => q.id));
-  assert.notDeepEqual(generateDaily("2026-12-10", "single").map((q) => q.id), generateDaily("2026-12-10", "dyad").map((q) => q.id));
 });
 
 test("answers are judged by pitch class, in any order, enharmonics alike", () => {

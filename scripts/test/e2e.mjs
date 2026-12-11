@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // End-to-end check with Playwright (WEBAPP_BASELINE.md §12-9, 12-11): serves public/ on a local port,
-// plays Lv1 (all right → S, Lv2 opens), plays a stage with misses, a chord stage, the daily challenge,
+// plays Lv1 (all right → S, Lv2 opens), plays a stage with misses, a chord stage,
 // the records and settings screens, in English and on the Japanese and Korean pages, at phone and
 // computer widths. Fails on any console error or CSP violation (the CSP of public/_headers is applied).
 // Math.random is pinned in the page, so the questions are known here (same generator, same seed).
@@ -10,7 +10,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateStage, generateDaily, mulberry32, utcDate } from "../../public/noteflash/generator.mjs";
+import { generateStage, mulberry32 } from "../../public/noteflash/generator.mjs";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const ROOT = fileURLToPath(new URL("../../public/", import.meta.url));
@@ -132,13 +132,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   await playStage(page, tri, (q, i) => (i < 8 ? right(q) : wrong(q)));
   ok((await page.textContent("#resCorrect")).trim() === "8/10", `${w}: triads 8/10`);
   ok((await page.textContent("#resRank")).trim() === "A", `${w}: 8 right → A`);
-  // Daily challenge
   await page.click("#toHomeBtn");
-  await page.locator("#dailyBtns .btn").nth(1).click();
-  await playStage(page, generateDaily(utcDate(), "dyad"), right);
-  ok((await page.textContent("#resBadges")).includes("saved"), `${w}: daily score saved`);
-  await page.click("#toHomeBtn");
-  ok((await page.textContent("#dailyBtns")).includes("·"), `${w}: daily score on the title`);
   // Records
   await page.click("#recordsBtn");
   ok((await page.locator("#heatGrid svg").count()) === 4, `${w}: 4 heat maps`);

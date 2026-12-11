@@ -67,9 +67,6 @@ export const CLEAR_RANKS = ["S", "A"]; // a stage is cleared with these
 export const NEXT_AFTER_CORRECT = 350;
 export const NEXT_AFTER_WRONG = 800;
 
-// The daily challenge: same 10 questions for everyone on a date (UTC), per mode
-export const DAILY_LEVEL = 6; // both clefs, white keys (the middle of the 10 levels)
-// (the level is also written in the title.dailyNote text of index.html: change both)
 
 // Weak-note practice: notes with at least this many answers count; how much misses and slowness weigh
 export const WEAK_MIN_SEEN = 1;

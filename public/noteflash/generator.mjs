@@ -1,5 +1,5 @@
 // Question generation: makes each question on the spot from the conditions of the level (config.mjs),
-// with a seeded random number generator so a seed always gives the same questions (the daily challenge).
+// with a seeded random number generator (the same seed always gives the same questions, for the tests).
 // No DOM.
 //
 // A note: { step: "C".."B", octave, alter: -1 | 0 | 1 (the sounding pitch, key signature applied),
@@ -7,7 +7,7 @@
 //           d: diatonic index (octave * 7 + step; the staff position), midi, pc (pitch class 0–11) }
 // A question: { staff: "treble" | "bass", grand: bool, fifths, notes: [low → high], id }
 
-import { LEVELS, NOTE_COUNT, CHORD_SPAN, TRIAD_SHARE, NO_REPEAT, QUESTIONS, WEAK_MIN_SEEN, WEAK_MISS_WEIGHT, WEAK_SLOW_WEIGHT, DAILY_LEVEL } from "./config.mjs";
+import { LEVELS, NOTE_COUNT, CHORD_SPAN, TRIAD_SHARE, NO_REPEAT, QUESTIONS, WEAK_MIN_SEEN, WEAK_MISS_WEIGHT, WEAK_SLOW_WEIGHT } from "./config.mjs";
 
 export const STEPS = "CDEFGAB";
 const SEMI = [0, 2, 4, 5, 7, 9, 11];
@@ -23,12 +23,6 @@ export function mulberry32(seed) {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-// A 32-bit seed from a string (FNV-1a)
-export function seedFrom(str) {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-  return h >>> 0;
 }
 const randInt = (rng, lo, hi) => lo + Math.floor(rng() * (hi - lo + 1)); // lo..hi inclusive
 const pick = (rng, list) => list[Math.floor(rng() * list.length)];
@@ -154,13 +148,6 @@ export function generateStage(level, mode, rng, n = QUESTIONS) {
     out.push(q); recent.push(q.id);
   }
   return out;
-}
-
-// The daily challenge: the date (UTC, "YYYY-MM-DD") and the mode make the seed
-export const utcDate = (date = new Date()) => date.toISOString().slice(0, 10);
-export function dailySeed(dateStr, mode) { return seedFrom("noteflash-daily|" + dateStr + "|" + mode); }
-export function generateDaily(dateStr, mode) {
-  return generateStage(DAILY_LEVEL, mode, mulberry32(dailySeed(dateStr, mode)));
 }
 
 // ---------- Weak notes ----------

@@ -35,7 +35,7 @@ export default {
 <p>The following data is saved in your browser's storage on your device (localStorage and the cache of the app's files). It is not sent to us.</p>
 <ul>
   <li><b>Settings:</b> key labels, hints, colors, volume, and sound effects.</li>
-  <li><b>Records:</b> the best score and rank of each stage, daily challenge scores, and how often you missed or were slow on each note (used for "Practice weak notes").</li>
+  <li><b>Records:</b> the best score and rank of each stage and how often you missed or were slow on each note (used for "Practice weak notes").</li>
   <li><b>App files:</b> the pages of this site you have opened, so the app starts quickly and works offline.</li>
 </ul>
 <p>“Reset all records” in Settings removes the records. To delete everything, clear this site's data (site data, cookies, and storage for ktkwmr.com) in your browser settings.</p>
@@ -93,7 +93,7 @@ export default {
 <p>次のデータを、お使いの端末のブラウザ（localStorage とアプリのファイルのキャッシュ）に保存します。運営者には送られません。</p>
 <ul>
   <li><b>設定:</b> 鍵盤の表示、ヒント、色、音量、効果音。</li>
-  <li><b>記録:</b> ステージごとの最高得点・ランク、デイリーチャレンジの得点、音ごとのまちがえ・遅れの回数（「苦手な音を練習」に使います）。</li>
+  <li><b>記録:</b> ステージごとの最高得点・ランク、音ごとのまちがえ・遅れの回数（「苦手な音を練習」に使います）。</li>
   <li><b>アプリのファイル:</b> 開いたことのある本サイトのページ（すばやく起動し、オフラインでも使えるようにするため）。</li>
 </ul>
 <p>記録は設定の「記録をすべてリセット」で消せます。すべてを消すには、ブラウザの設定で本サイト（ktkwmr.com）のデータ（サイトデータ・Cookie・ストレージ）を消してください。</p>
@@ -151,7 +151,7 @@ export default {
 <p>다음 데이터를 사용하시는 기기의 브라우저(localStorage와 앱 파일의 캐시)에 저장합니다. 운영자에게 보내지 않습니다.</p>
 <ul>
   <li><b>설정:</b> 건반 표시, 힌트, 색, 음량, 효과음.</li>
-  <li><b>기록:</b> 스테이지별 최고 점수·등급, 데일리 챌린지 점수, 음마다 틀리거나 늦은 횟수('약한 음 연습하기'에 씁니다).</li>
+  <li><b>기록:</b> 스테이지별 최고 점수·등급, 음마다 틀리거나 늦은 횟수('약한 음 연습하기'에 씁니다).</li>
   <li><b>앱 파일:</b> 연 적이 있는 이 사이트의 페이지(빠르게 시작하고 오프라인에서도 쓸 수 있도록).</li>
 </ul>
 <p>기록은 설정의 '기록 모두 초기화'로 지울 수 있습니다. 모두 지우려면 브라우저 설정에서 이 사이트(ktkwmr.com)의 데이터(사이트 데이터·쿠키·저장소)를 지우세요.</p>

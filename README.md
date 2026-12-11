@@ -24,8 +24,6 @@ A note reading game. A note (or an interval, or a chord) appears on the staff: p
   | 8 | Treble or bass | A3–C6, E2–E4 | up to 3 | none |
   | 9 | Treble or bass | A3–C6, E2–E4 | up to 4 | 15% |
   | 10 | Grand staff / 大譜表 | E2–C6 | up to 5 | 25% |
-- **Daily challenge / デイリーチャレンジ**: the same 10 questions (level 6) for everyone each day (UTC), per mode. The first try of the day is recorded
-  毎日（UTC）同じ 10 問（レベル 6）をモードごとに。その日の最初の挑戦を記録
 - **New record with rank S / S ランクの新記録**: beating your best with rank S on a later try opens a congratulation dialog that invites you to share the result (Web Share, or copied to the clipboard)
   2 回目以降の挑戦で S ランクの新記録を出すと、お祝いのダイアログで結果のシェアを案内（Web Share、使えなければクリップボードにコピー）
 - **Weak notes / 苦手な音**: the right answers and slow answers of each note are kept, shown as heatmaps on a keyboard (accuracy and slowness, per staff, with a table view), and “Practice weak notes” asks the notes you get wrong more often
@@ -41,7 +39,7 @@ A note reading game. A note (or an interval, or a chord) appears on the staff: p
 |---|---|
 | `public/noteflash/index.html` | The app: markup, styles, `I18N` (en / ja / ko), and the game screens / アプリ本体 |
 | `config.mjs` | Levels, time limits, scoring, and ranks / レベル・制限時間・得点・ランク |
-| `generator.mjs` | Questions (seeded random, daily seed, weak-note weights) and answer checking / 出題と判定 |
+| `generator.mjs` | Questions (seeded random, weak-note weights) and answer checking / 出題と判定 |
 | `scoring.mjs` | Points, combo, rank, records, and unlocking / 得点・ランク・記録・解放 |
 | `staff.mjs`, `glyphs.mjs` | The staff as SVG; music symbols are outlines from Bravura (`scripts/build-glyphs.py`) / 五線譜の SVG |
 | `keyboard.mjs`, `audio.mjs`, `storage.mjs`, `note-names.mjs` | Piano keys, sound, saved data, note names / 鍵盤・音・保存・音名 |

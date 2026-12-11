@@ -32,9 +32,9 @@
 - 画面の文言は `index.html` の `I18N`（en / ja / ko。キーは 3 言語でそろえる。`build-ja.mjs` が確かめる）。`I18N` の閉じかっこは 6 字下げの `};`（`build-ja.mjs` の正規表現）。要素には `data-i18n` / `data-i18n-html` / `data-i18n-attr`、JS で作る文言は `t()`。子要素を持つ要素に `data-i18n` は付けない。
 - `ja/`・`ko/` には `<base href="/noteflash/">` がある。モジュールは `importApp("x.mjs")`（`document.baseURI` 基準。Safari はインラインスクリプトの `import()` を `<base>` で解決しない）で読む。
 - `note-names.mjs` は ktkwmr/NoteNamer の `public/notenamer/note-names.mjs`（コミット `ef48158`）から必要な部分をコピーした。音名の不具合を直したら、NoteNamer にも移植する案を出す。
-- 出題（`generator.mjs`）は乱数を引数で受ける（mulberry32）。デイリーチャレンジは「日付（UTC）＋モード」から作る種で全員同じ問題になる。出題の仕組みを変えると同じ日の問題が変わるので、変えるときは日付の切り替わりを待つか、気にしないかを決める。
+- 出題（`generator.mjs`）は乱数を引数で受ける（mulberry32）。デイリーチャレンジは 2026-12-11 にユーザーの指示でなくした（記録の `daily` は読まない）。
 - 判定は音高クラス（オクターブ違いも正解）。和音は押した鍵の音高クラスの集合が答えと同じなら正解。
-- レベルは 10 段階（2026-12-11 にユーザーの指示で 5 → 10。5 段階では Lv3 で急に難しくなり離脱しそうだったため）。1 レベルで新しい要素は 1 つ（音域 → 加線 → ヘ音記号 → 両方 → 調号 → 臨時記号 → 大譜表）。♯・♭ は「調号中心」（2026-12-10 にユーザーが選択）: Lv7 から調号、Lv9・10 で臨時記号を少し。値は `config.mjs`（`tests/generator.test.mjs` が段差の大きさを確かめる）。HARD は Lv10 のクリアで出る。デイリーチャレンジは Lv6。
+- レベルは 10 段階（2026-12-11 にユーザーの指示で 5 → 10。5 段階では Lv3 で急に難しくなり離脱しそうだったため）。1 レベルで新しい要素は 1 つ（音域 → 加線 → ヘ音記号 → 両方 → 調号 → 臨時記号 → 大譜表）。♯・♭ は「調号中心」（2026-12-10 にユーザーが選択）: Lv7 から調号、Lv9・10 で臨時記号を少し。値は `config.mjs`（`tests/generator.test.mjs` が段差の大きさを確かめる）。HARD は Lv10 のクリアで出る。
 - 記録は `localStorage` の `noteflash-state`（`storage.mjs`。読み込んだ値は検証してから使う）。形を変えるときは `v` を上げ、古い形を読めるようにする。
 - 音（`audio.mjs`）は iPhone のマナーモード対策（`audioSession.type = "playback"`・無音の `<audio>`）と、running のまま時計が止まる context の作り直し（ベースライン 9-19・9-22）を入れている。iPhone の実機での確認はユーザーに頼む。
 - 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（`scripts/pages/privacy.mjs`、アプリ内の `privacy.body`、README）を同じ PR で直す。
