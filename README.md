@@ -44,7 +44,9 @@ A note reading game. A note (or an interval, or a chord) appears on the staff: p
 | `staff.mjs`, `glyphs.mjs` | The staff as SVG; music symbols are outlines from Bravura (`scripts/build-glyphs.py`) / 五線譜の SVG |
 | `keyboard.mjs`, `audio.mjs`, `storage.mjs`, `note-names.mjs` | Piano keys, sound, saved data, note names / 鍵盤・音・保存・音名 |
 | `scripts/build-ja.mjs` | Generates `ja/index.html` and `ko/index.html` / 日本語・韓国語ページを生成 |
-| `scripts/build-pages.mjs`, `scripts/pages/` | About and privacy pages (en / ja / ko) and `sitemap.xml` / 運営者情報・プライバシーポリシー・sitemap |
+| `scripts/build-pages.mjs`, `scripts/pages/` | Guide, FAQ, articles (reading faster, bass clef and ledger lines, key signatures), about and privacy pages (en / ja / ko), and `sitemap.xml` / 遊び方・FAQ・記事・運営者情報・プライバシーポリシー・sitemap。五線の図は `figures.mjs`（アプリの `staff.mjs` と同じ字形） |
+| `scripts/render-guide-images.mjs` | Screenshots for the guide (`img/guide/`), taken from the app with Playwright / 遊び方の画面写真 |
+| `docs/article-review.md` | What to check before merging article changes / 記事の確認の観点 |
 
 ## Development / 開発
 
@@ -58,8 +60,10 @@ npm run check                    # generated pages are up to date
 NODE_PATH=$(npm root -g) node scripts/test/e2e.mjs   # Playwright: plays every screen at phone, PC, and landscape sizes
 ```
 
-- Edit `public/noteflash/index.html`, the `.mjs` files, and `scripts/`. Do not edit generated files: `ja/`, `ko/`, `about/`, `privacy/`, `sitemap.xml` (`node scripts/build-ja.mjs && node scripts/build-pages.mjs`), and `glyphs.mjs` (`python3 scripts/build-glyphs.py Bravura.otf`).
+- Edit `public/noteflash/index.html`, the `.mjs` files, and `scripts/`. Do not edit generated files: `ja/`, `ko/`, the guide and article pages, `about/`, `privacy/`, `sitemap.xml` (`node scripts/build-ja.mjs && node scripts/build-pages.mjs`), and `glyphs.mjs` (`python3 scripts/build-glyphs.py Bravura.otf`).
   手で編集するのは `index.html`・`.mjs`・`scripts/`。生成ファイルは編集しない。
+- When the screens change, retake the guide screenshots: `NODE_PATH=$(npm root -g) node scripts/render-guide-images.mjs`. Articles are checked by a person on the PR preview before merging (`docs/article-review.md`).
+  画面を変えたら遊び方の画面写真を撮り直す。記事は PR のプレビューで人が読んでからマージする。
 - Hosting: Cloudflare Workers static assets, route `ktkwmr.com/noteflash*` (`wrangler.jsonc`). Pushes to `main` deploy; branches get preview URLs.
   ホスティングは Cloudflare Workers の静的アセット。`main` への push で公開、ブランチはプレビュー URL。
 

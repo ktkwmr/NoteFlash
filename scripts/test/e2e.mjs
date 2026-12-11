@@ -49,7 +49,7 @@ async function newPage(viewport, path = "/noteflash/") {
     OscillatorNode.prototype.start = function (...a) { if (this.type === "triangle") window.__keyHz.push(this.frequency.value); return start.apply(this, a); };
   });
   await page.goto(BASE + path);
-  await page.waitForSelector("#startBtn");
+  await page.waitForSelector(path.match(/\/noteflash\/(ja\/|ko\/)?$/) ? "#startBtn" : "h1");
   return { page, ctx, errors };
 }
 // Press the key of each pitch class (keys on screen start at C4 = 60)
@@ -176,6 +176,18 @@ for (const l of ["ja", "ko"]) {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/result-${l}.png` });
   await ctx.close();
   ok(!errors.length, `${l}: no console errors ${errors.join(" | ")}`);
+}
+// Guide pages and articles (scripts/pages/*.mjs): load, images present, no sideways scroll on a phone
+for (const l of ["", "ja/", "ko/"]) {
+  for (const slug of ["guide", "faq", "read-faster", "bass-clef", "key-signatures"]) {
+    const { page, ctx, errors } = await newPage({ width: 390, height: 844 }, `/noteflash/${l}${slug}/`);
+    await page.$$eval("img", (imgs) => Promise.all(imgs.map((i) => { i.loading = "eager"; return i.decode().catch(() => {}); })));
+    const broken = await page.$$eval("img", (imgs) => imgs.filter((i) => !i.complete || !i.naturalWidth).map((i) => i.src));
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    ok(!broken.length && !wide && (await page.locator("h1").count()) === 1, `${l}${slug}: loads ${broken.join(" ")}${wide ? " (scrolls sideways)" : ""}`);
+    await ctx.close();
+    ok(!errors.length, `${l}${slug}: no console errors ${errors.join(" | ")}`);
+  }
 }
 await browser.close();
 server.close();

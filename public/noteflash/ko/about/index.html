@@ -96,6 +96,9 @@
     .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px 14px; margin: 0 0 20px; }
     .gallery figure { margin: 0; }
     figure.shot figcaption { margin-top: 6px; }
+    figure.staff { margin: 0 0 24px; overflow-x: auto; }
+    figure.staff svg { display: block; max-width: 100%; height: auto; color: var(--ink); }
+    figure.staff figcaption { margin-top: 4px; color: var(--subtle); font-size: 13px; }
     .note { margin: 0 0 20px; padding: 12px 16px; border-left: 3px solid var(--ink); background: var(--fill); border-radius: 0 var(--radius) var(--radius) 0; }
     .note p:last-child, .note ul:last-child { margin-bottom: 0; }
     .toc { margin: 0 0 32px; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); font-size: 15px; }
@@ -223,6 +226,16 @@
   </main>
   <footer class="site-foot">
     <div class="inner">
+      <nav aria-labelledby="guides-title">
+        <h2 id="guides-title">가이드</h2>
+        <ul>
+          <li><a href="/noteflash/ko/guide/">하는 법</a></li>
+          <li><a href="/noteflash/ko/faq/">자주 묻는 질문</a></li>
+          <li><a href="/noteflash/ko/read-faster/">악보를 빨리 읽는 요령</a></li>
+          <li><a href="/noteflash/ko/bass-clef/">낮은음자리표와 덧줄의 음</a></li>
+          <li><a href="/noteflash/ko/key-signatures/">조표 빨리 읽기</a></li>
+        </ul>
+      </nav>
       <p class="meta">
         <span>NoteFlash · © 2026 ktkwmr</span>
         <a href="/noteflash/ko/about/" aria-current="page">운영자 정보</a>
