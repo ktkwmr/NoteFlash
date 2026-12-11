@@ -1,0 +1,183 @@
+#!/usr/bin/env node
+// End-to-end check with Playwright (WEBAPP_BASELINE.md §12-9, 12-11): serves public/ on a local port,
+// plays Lv1 (all right → S, Lv2 opens), plays a stage with misses, a chord stage,
+// the records and settings screens, in English and on the Japanese and Korean pages, at phone and
+// computer widths. Fails on any console error or CSP violation (the CSP of public/_headers is applied).
+// Math.random is pinned in the page, so the questions are known here (same generator, same seed).
+//   node scripts/test/e2e.mjs [--shots <dir>]
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { extname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { generateStage, mulberry32 } from "../../public/noteflash/generator.mjs";
+
+const { chromium } = createRequire(import.meta.url)("playwright");
+const ROOT = fileURLToPath(new URL("../../public/", import.meta.url));
+const shotsAt = process.argv.indexOf("--shots");
+const SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
+const csp = (await readFile(join(ROOT, "_headers"), "utf8")).match(/Content-Security-Policy: (.*)/)[1];
+const TYPES = { ".html": "text/html", ".mjs": "text/javascript", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".md": "text/markdown", ".png": "image/png" };
+const server = createServer(async (req, res) => {
+  let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (p.endsWith("/")) p += "index.html";
+  try {
+    const body = await readFile(join(ROOT, p));
+    res.writeHead(200, { "content-type": TYPES[extname(p)] || "application/octet-stream", "content-security-policy": csp });
+    res.end(body);
+  } catch { res.writeHead(404); res.end("not found"); }
+}).listen(0);
+const BASE = `http://localhost:${server.address().port}`;
+const SEED_RANDOM = 0.5, SEED = (SEED_RANDOM * 2 ** 32) >>> 0;
+
+const browser = await chromium.launch();
+let failures = 0;
+const ok = (cond, msg) => { if (!cond) { failures++; console.error("FAIL:", msg); } else console.log("ok:", msg); };
+
+async function newPage(viewport, path = "/noteflash/") {
+  const ctx = await browser.newContext({ viewport, serviceWorkers: "block", locale: "en-US" });
+  await ctx.route("https://static.cloudflareinsights.com/**", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.addInitScript((v) => { Math.random = () => v; }, SEED_RANDOM);
+  // Record the frequency of each key sound (the triangle wave of audio.mjs playKey)
+  await page.addInitScript(() => {
+    window.__keyHz = [];
+    const start = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (...a) { if (this.type === "triangle") window.__keyHz.push(this.frequency.value); return start.apply(this, a); };
+  });
+  await page.goto(BASE + path);
+  await page.waitForSelector("#startBtn");
+  return { page, ctx, errors };
+}
+// Press the key of each pitch class (keys on screen start at C4 = 60)
+async function pressPcs(page, pcs) {
+  for (const pc of pcs) await page.locator(`.key[data-midi="${60 + pc}"]`).dispatchEvent("pointerdown", { pointerId: 1 + pc, button: 0, isPrimary: true });
+}
+async function playStage(page, questions, answers) {
+  await page.waitForSelector("#ready", { state: "hidden" });
+  for (let i = 0; i < questions.length; i++) {
+    await page.waitForFunction((n) => document.getElementById("hudQ").textContent.startsWith(n + "/"), i + 1);
+    await page.waitForTimeout(60);
+    await pressPcs(page, answers(questions[i], i));
+    if (i === 0 && SHOTS) await page.screenshot({ path: `${SHOTS}/play-${page.viewportSize().width}.png` });
+  }
+  await page.waitForSelector("#scrResult:not([hidden])", { timeout: 15000 });
+}
+const right = (q) => q.notes.map((n) => n.pc);
+const wrong = (q) => q.notes.map((n) => (n.pc + 1) % 12);
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }, { width: 844, height: 390 }]) {
+  const { page, ctx, errors } = await newPage(viewport);
+  const w = viewport.width;
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/title-${w}.png` });
+  // Stage select: only Lv1 open
+  await page.click("#startBtn");
+  ok((await page.locator(".cell.locked").count()) === 9, `${w}: 9 locked levels at first`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/stages-${w}.png` });
+  // Lv1, all right and fast → S, Lv2 opens
+  await page.locator(".cell").first().click();
+  const lv1 = generateStage(1, "single", mulberry32(SEED));
+  await page.evaluate(() => { window.__keyHz = []; });
+  await playStage(page, lv1, right);
+  // A right key sounds at the height written on the staff, whatever octave the key is in
+  const hz = (m) => Math.round(440 * 2 ** ((m - 69) / 12));
+  const heard = (await page.evaluate(() => window.__keyHz)).slice(0, 10).map(Math.round); // (the result fanfare follows)
+  ok(heard.length === 10 && heard.every((f, i) => f === hz(lv1[i].notes[0].midi)), `${w}: right keys sound at the written height (${heard.join(",")})`);
+  ok((await page.textContent("#resRank")).trim() === "S", `${w}: Lv1 all right → S`);
+  ok((await page.textContent("#resCorrect")).trim() === "10/10", `${w}: 10/10`);
+  ok(+(await page.textContent("#resScore")) > 1000, `${w}: score with combo bonus`);
+  ok(await page.isVisible("#nextBtn"), `${w}: next level button`);
+  ok(await page.evaluate(() => { const b = document.getElementById("nextBtn"); return b.classList.contains("primary") && !b.previousElementSibling; }), `${w}: next level is the first, main button`);
+  await page.waitForTimeout(800);
+  ok(!(await page.isVisible("#shareDlg")), `${w}: no new-record dialog on the first try`);
+  ok(!/\d/.test(await page.locator(".review li b").first().textContent()), `${w}: answers without an octave number`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/result-${w}.png`, fullPage: true });
+  // Lv2 all wrong → C, no next
+  await page.click("#nextBtn");
+  await playStage(page, generateStage(2, "single", mulberry32(SEED)), wrong);
+  ok((await page.textContent("#resRank")).trim() === "C", `${w}: Lv2 all wrong → C`);
+  ok(!(await page.isVisible("#nextBtn")), `${w}: no next level after C`);
+  ok((await page.locator(".review li.miss").count()) === 10, `${w}: 10 misses in the review`);
+  if (w !== 1280) { await ctx.close(); ok(!errors.length, `${w}: no console errors ${errors.join(" | ")}`); continue; }
+  // Lv1 again with a lower saved best: rank S and a new record → the congratulation dialog with sharing
+  await page.evaluate(() => { const d = JSON.parse(localStorage.getItem("noteflash-state")); d.records["single-n-1"].score = 100; localStorage.setItem("noteflash-state", JSON.stringify(d)); });
+  await page.reload(); await page.waitForSelector("#startBtn");
+  await page.click("#startBtn");
+  await page.locator(".cell").first().click();
+  await playStage(page, generateStage(1, "single", mulberry32(SEED)), right);
+  await page.waitForSelector("#shareDlg[open]", { timeout: 3000 }).catch(() => {});
+  ok(await page.isVisible("#shareDlg"), `${w}: new-record dialog on a later S`);
+  ok((await page.textContent("#shareTitle")).includes("Congratulations!"), `${w}: Congratulations!`);
+  await page.waitForTimeout(700);
+  ok(await page.evaluate(() => { const c = document.getElementById("confetti"); const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) return true; return false; }), `${w}: confetti`);
+  ok((await page.textContent("#shareBody")).includes("up from 100"), `${w}: dialog shows the old best`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/share-${w}.png` });
+  await page.click("#shareBtn");
+  await page.waitForFunction(() => document.getElementById("shareMsg").textContent || !document.getElementById("shareDlg").open);
+  ok(true, `${w}: share button answers (${await page.textContent("#shareMsg")})`);
+  if (await page.isVisible("#shareDlg")) await page.click("#shareLater");
+  ok(!(await page.isVisible("#shareDlg")), `${w}: dialog closes`);
+  // Records: accuracy, not miss rate
+  await page.click("#toHomeBtn");
+  await page.click("#recordsBtn");
+  ok((await page.textContent("#heatGrid")).includes("Accuracy"), `${w}: heat map of accuracy`);
+  await page.locator('#heatGrid rect.k[data-midi="60"][data-staff="treble"]').first().click();
+  ok(/right \(\d+% accuracy\)/.test(await page.textContent("#heatInfo")), `${w}: accuracy in the key info`);
+  await page.locator("[data-back]:visible").click();
+  // Triad stage with labels
+  await page.click("#settingsScrBtn");
+  await page.click("#resetBtn");
+  ok(await page.evaluate(() => document.getElementById("resetBtn").classList.contains("armed")), `${w}: reset button turns red after one press`);
+  await page.waitForTimeout(4300);
+  ok(!(await page.evaluate(() => document.getElementById("resetBtn").classList.contains("armed"))), `${w}: and back after 4 s`);
+  await page.selectOption("#labelSel", "movable-solfege");
+  await page.check("#colorChk");
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/settings-${w}.png`, fullPage: true });
+  await page.locator("[data-back]:visible").click();
+  await page.click("#startBtn");
+  await page.locator(".tab", { hasText: "3 notes" }).click();
+  await page.locator(".cell").first().click();
+  const tri = generateStage(1, "triad", mulberry32(SEED));
+  await playStage(page, tri, (q, i) => (i < 8 ? right(q) : wrong(q)));
+  ok((await page.textContent("#resCorrect")).trim() === "8/10", `${w}: triads 8/10`);
+  ok((await page.textContent("#resRank")).trim() === "A", `${w}: 8 right → A`);
+  await page.click("#toHomeBtn");
+  // Records
+  await page.click("#recordsBtn");
+  ok((await page.locator("#heatGrid svg").count()) === 4, `${w}: 4 heat maps`);
+  await page.locator('#heatGrid rect.k[data-midi="64"][data-staff="treble"]').first().click();
+  ok((await page.textContent("#heatInfo")).includes("answers") || (await page.textContent("#heatInfo")).includes("not asked"), `${w}: heat map info`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/records-${w}.png`, fullPage: true });
+  // Weak practice runs
+  await page.click("#weakBtn");
+  await page.waitForSelector("#scrPlay:not([hidden])");
+  await page.click("#quitBtn"); await page.click("#quitBtn");
+  ok(await page.isVisible("#scrRecords"), `${w}: quit weak practice (two presses)`);
+  // Records survive a reload
+  await page.reload(); await page.waitForSelector("#startBtn");
+  await page.click("#startBtn");
+  ok((await page.locator(".cell.locked").count()) === 8, `${w}: Lv2 stays open after reload`);
+  await ctx.close();
+  ok(!errors.length, `${w}: no console errors ${errors.join(" | ")}`);
+}
+
+// Japanese and Korean pages (generated, with <base href>), if built
+for (const l of ["ja", "ko"]) {
+  try { await readFile(join(ROOT, "noteflash", l, "index.html")); } catch { console.log(`skip ${l}: not built`); continue; }
+  const { page, ctx, errors } = await newPage({ width: 390, height: 844 }, `/noteflash/${l}/`);
+  ok((await page.getAttribute("html", "lang")) === l, `${l}: lang`);
+  await page.click("#startBtn");
+  await page.locator(".cell").first().click();
+  await playStage(page, generateStage(1, "single", mulberry32(SEED)), right);
+  ok((await page.textContent("#resRank")).trim() === "S", `${l}: plays`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/result-${l}.png` });
+  await ctx.close();
+  ok(!errors.length, `${l}: no console errors ${errors.join(" | ")}`);
+}
+await browser.close();
+server.close();
+if (failures) { console.error(failures + " failure(s)"); process.exit(1); }
+console.log("all ok");

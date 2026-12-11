@@ -1,0 +1,44 @@
+# NoteFlash
+
+五線譜に出た音符・和音を、時間内にピアノの鍵盤で答える譜読み練習ゲーム。公開 URL: https://ktkwmr.com/noteflash/ （日本語: /noteflash/ja/、韓国語: /noteflash/ko/）
+構成・開発の詳細は README.md。
+
+## 共通ベースライン
+- 独自機能以外の共通項目は ktkwmr/webapp-baseline（非公開）の WEBAPP_BASELINE.md に従う。
+  セッションに無ければ add_repo（read。更新するときは push）で追加して読む。
+- 各項目の状態は docs/baseline-status.md に記録する。
+- どのアプリにも当てはまる新しい作業・設定・落とし穴が出てきたら、作業の最後に
+  ベースラインへの追記案を出す（ユーザーが了承したらベースラインのリポジトリに PR）。
+- 共通部分のファイル（`wrangler.jsonc`、`public/_headers`、`sw.js`、workflows など）を直したら、`webapp-baseline/templates/` の同じファイルも直す案を出す。
+
+## このアプリの値
+- スラッグ: `noteflash` / ドメイン: `ktkwmr.com` / 言語: en（既定）+ ja（`/ja/`）+ ko（`/ko/`。about・privacy も `/ko/<slug>/`）
+- 運営者: ktkwmr / 問い合わせ: ktkwmrdev@gmail.com（公開用）・GitHub Issues
+- Cloudflare Web Analytics token: `5c53079cb9a64d819d1ca53e8533ca63`（ほかのアプリと同じサイト）
+- ホスティング: Cloudflare Workers 静的アセット。別 Worker `noteflash` に Route `ktkwmr.com/noteflash*` だけを割り当てる（ベースライン §0 の A）。
+  ドメイン直下（トップページ・`robots.txt`・ルートの `sitemap.xml`・ルートの 404）は `ktkwmr/ktkwmr.com`（Worker `ktkwmr-home`）。このアプリの sitemap は `/noteflash/sitemap.xml`。
+- ライセンス: MIT。音楽記号は Bravura（SIL OFL 1.1）の字形を SVG のパスとして `glyphs.mjs` に入れている（フォントファイルは配信しない）。
+- 広告: なし（2026-12-10 の判断。入れるときは NoteNamer と同じアンカー広告だけ、CSP・プライバシーの説明も直す）。
+- 計測: Cloudflare Web Analytics だけ。§17（Zaraz + GA4）は未導入（入れるかは公開後に決める）。
+
+## ルール
+- 手で編集するのは `public/noteflash/index.html`・`*.mjs`（`glyphs.mjs` を除く）・`sw.js`・`manifest.json`、`scripts/`、`tests/`。
+  生成ファイルは編集しない:
+  - `public/noteflash/ja/index.html`・`ko/index.html` → `node scripts/build-ja.mjs`
+  - `about/`・`privacy/`（と `ja/`・`ko/` の下）、`sitemap.xml` → `node scripts/build-pages.mjs`（文章は `scripts/pages/*.mjs`）
+  - `glyphs.mjs` → `python3 scripts/build-glyphs.py <Bravura.otf>`（fontTools が必要。Bravura は https://github.com/steinbergmedia/bravura）
+  - `og-image.png` → `node scripts/render-og-image.mjs`（`scripts/og-image.html`）、`icons/*.png` → `node scripts/render-icons.mjs`
+  - 生成ファイルが最新かは `--check`（`npm run check`）で確かめる。
+- 画面の文言は `index.html` の `I18N`（en / ja / ko。キーは 3 言語でそろえる。`build-ja.mjs` が確かめる）。`I18N` の閉じかっこは 6 字下げの `};`（`build-ja.mjs` の正規表現）。要素には `data-i18n` / `data-i18n-html` / `data-i18n-attr`、JS で作る文言は `t()`。子要素を持つ要素に `data-i18n` は付けない。
+- `ja/`・`ko/` には `<base href="/noteflash/">` がある。モジュールは `importApp("x.mjs")`（`document.baseURI` 基準。Safari はインラインスクリプトの `import()` を `<base>` で解決しない）で読む。
+- `note-names.mjs` は ktkwmr/NoteNamer の `public/notenamer/note-names.mjs`（コミット `ef48158`）から必要な部分をコピーした。音名の不具合を直したら、NoteNamer にも移植する案を出す。
+- 出題（`generator.mjs`）は乱数を引数で受ける（mulberry32）。デイリーチャレンジは 2026-12-11 にユーザーの指示でなくした（記録の `daily` は読まない）。
+- 判定は音高クラス（オクターブ違いも正解）。和音は押した鍵の音高クラスの集合が答えと同じなら正解。
+- レベルは 10 段階（2026-12-11 にユーザーの指示で 5 → 10。5 段階では Lv3 で急に難しくなり離脱しそうだったため）。1 レベルで新しい要素は 1 つ（音域 → 加線 → ヘ音記号 → 両方 → 調号 → 臨時記号 → 大譜表）。♯・♭ は「調号中心」（2026-12-10 にユーザーが選択）: Lv7 から調号、Lv9・10 で臨時記号を少し。値は `config.mjs`（`tests/generator.test.mjs` が段差の大きさを確かめる）。HARD は Lv10 のクリアで出る。
+- 記録は `localStorage` の `noteflash-state`（`storage.mjs`。読み込んだ値は検証してから使う）。形を変えるときは `v` を上げ、古い形を読めるようにする。
+- 音（`audio.mjs`）は iPhone のマナーモード対策（`audioSession.type = "playback"`・無音の `<audio>`）と、running のまま時計が止まる context の作り直し（ベースライン 9-19・9-22）を入れている。iPhone の実機での確認はユーザーに頼む。
+- 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（`scripts/pages/privacy.mjs`、アプリ内の `privacy.body`、README）を同じ PR で直す。
+- トップページ（https://ktkwmr.com/）のアプリ一覧にこのアプリを載せる（`ktkwmr/ktkwmr.com` の `scripts/pages/home.mjs` の `APPS`・`ICON`・`PREVIEW`・`tags`、`public/robots.txt` の `Sitemap:` 行）。アプリ名・説明・アイコンを変えたら、そちらにも PR を出す（ベースライン §2-16）。
+- 作業はブランチ → PR → Cloudflare のプレビュービルド確認 → squash マージ。
+- 動作確認: `npm test`、`npm run check`、`npx wrangler dev` ＋ `scripts/test/e2e.mjs`（Playwright の Chromium。`_headers` の CSP を付けて配信し、390×844・1280×800・844×390 で全画面を通す。CSP 違反・コンソールエラー 0 件）。Claude の環境では `NODE_PATH=$(npm root -g)` を付ける。
+- 本番サイト・Cloudflare 管理画面にはこの環境から届かないことが多い。確かめられなかったことは「未確認」と書き、ユーザーに確認手順を伝える。
