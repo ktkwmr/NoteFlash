@@ -1,6 +1,6 @@
 {
-  "name": "NoteFlash",
-  "short_name": "NoteFlash",
+  "name": "Note Flash",
+  "short_name": "Note Flash",
   "description": "A note reading game: press the piano key for the note on the staff before time runs out. 五線譜の音符をピアノの鍵盤で答える譜読みゲーム",
   "start_url": "./",
   "scope": "./",

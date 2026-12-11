@@ -16,7 +16,7 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SLUG = "noteflash";
-const NAME = "NoteFlash";
+const NAME = "Note Flash";
 // For the Artifact gallery's search: what the page is and does
 const SEARCH = "A note reading game: a note or chord appears on a music staff and you press the matching key on an on-screen piano before a timer runs out. Ten levels with treble and bass clef, key signatures and the grand staff, HARD mode, ranks, and records of weak notes. Similar to sight-reading flashcards.";
 // Files the page fetches or starts with a relative URL

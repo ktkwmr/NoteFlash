@@ -14,9 +14,9 @@ export default {
     heading: "Privacy policy",
     nav: "Privacy policy",
     description:
-      "How NoteFlash handles information: the game runs in your browser, records saved in your browser, external services (Cloudflare), and analytics without cookies. No accounts and no ads.",
+      "How Note Flash handles information: the game runs in your browser, records saved in your browser, external services (Cloudflare), and analytics without cookies. No accounts and no ads.",
     body: () => `
-<p class="lead">This policy explains how NoteFlash (https://ktkwmr.com/noteflash/, "this site") handles information. In short: the game runs in your browser, your answers and records are not sent anywhere, and there are no accounts, ads, or tracking cookies.</p>
+<p class="lead">This policy explains how Note Flash (https://ktkwmr.com/noteflash/, "this site") handles information. In short: the game runs in your browser, your answers and records are not sent anywhere, and there are no accounts, ads, or tracking cookies.</p>
 
 <nav class="toc" aria-label="Contents"><b>Contents</b><ol>
   <li><a href="#app">What you do in the app</a></li>
@@ -72,9 +72,9 @@ export default {
     heading: "プライバシーポリシー",
     nav: "プライバシーポリシー",
     description:
-      "NoteFlash のプライバシーポリシー。ゲームはブラウザの中で動くこと、ブラウザに保存する記録、外部への送信（Cloudflare）、Cookie を使わないアクセス解析について。アカウント・広告はありません。",
+      "Note Flash のプライバシーポリシー。ゲームはブラウザの中で動くこと、ブラウザに保存する記録、外部への送信（Cloudflare）、Cookie を使わないアクセス解析について。アカウント・広告はありません。",
     body: () => `
-<p class="lead">NoteFlash（https://ktkwmr.com/noteflash/、以下「本サイト」）での情報の取り扱いについて説明します。要点は、ゲームはブラウザの中で動き、答えや記録をどこにも送らないこと、アカウント・広告・追跡用の Cookie がないことです。</p>
+<p class="lead">Note Flash（https://ktkwmr.com/noteflash/、以下「本サイト」）での情報の取り扱いについて説明します。要点は、ゲームはブラウザの中で動き、答えや記録をどこにも送らないこと、アカウント・広告・追跡用の Cookie がないことです。</p>
 
 <nav class="toc" aria-label="目次"><b>目次</b><ol>
   <li><a href="#app">アプリで行うこと</a></li>
@@ -130,9 +130,9 @@ export default {
     heading: "개인정보 처리방침",
     nav: "개인정보 처리방침",
     description:
-      "NoteFlash의 개인정보 처리방침. 게임은 브라우저 안에서 동작하고, 기록은 브라우저에 저장되며, 외부 전송(Cloudflare)과 쿠키를 쓰지 않는 접속 분석에 대해. 계정과 광고는 없습니다.",
+      "Note Flash의 개인정보 처리방침. 게임은 브라우저 안에서 동작하고, 기록은 브라우저에 저장되며, 외부 전송(Cloudflare)과 쿠키를 쓰지 않는 접속 분석에 대해. 계정과 광고는 없습니다.",
     body: () => `
-<p class="lead">NoteFlash(https://ktkwmr.com/noteflash/, 이하 '이 사이트')의 정보 처리 방법을 설명합니다. 요점은 게임이 브라우저 안에서 동작하고, 답과 기록을 어디에도 보내지 않으며, 계정·광고·추적용 쿠키가 없다는 것입니다.</p>
+<p class="lead">Note Flash(https://ktkwmr.com/noteflash/, 이하 '이 사이트')의 정보 처리 방법을 설명합니다. 요점은 게임이 브라우저 안에서 동작하고, 답과 기록을 어디에도 보내지 않으며, 계정·광고·추적용 쿠키가 없다는 것입니다.</p>
 
 <nav class="toc" aria-label="목차"><b>목차</b><ol>
   <li><a href="#app">앱에서 하는 일</a></li>

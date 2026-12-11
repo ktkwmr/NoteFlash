@@ -1,4 +1,4 @@
-# NoteFlash
+# Note Flash
 
 A note reading game. A note (or an interval, or a chord) appears on the staff: press the piano keys before time runs out.
 
