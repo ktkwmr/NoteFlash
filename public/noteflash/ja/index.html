@@ -180,7 +180,12 @@
     .scale-controls .tabs { flex: 1 1 240px; max-width: 360px; }
     .scale-controls .field { flex: 1 1 200px; }
     .scale-staff { display: flex; justify-content: center; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 0; }
-    .scale-scroll { min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .scale-right { min-width: 0; display: flex; flex-direction: column; }
+    .scale-scroll { min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .scale-scroll::-webkit-scrollbar { display: none; }
+    .scale-bar { position: relative; height: 22px; margin: 2px 10px 2px 0; touch-action: none; cursor: pointer; }
+    .scale-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 6px; border-radius: 3px; background: var(--line); }
+    .scale-thumb { position: absolute; top: 5px; height: 12px; min-width: 36px; border-radius: 6px; background: var(--muted); }
     .scale-staff svg { display: block; height: 170px; width: auto; color: var(--ink); }
     .scale-staff .sn { cursor: pointer; }
     .scale-staff .sn.hl { fill: #1c7ed6; }
@@ -351,6 +356,7 @@
         </div>
         <div class="title-main">
           <button type="button" class="btn primary big" id="startBtn" data-i18n="title.start">スタート</button>
+          <button type="button" class="btn" id="scaleTitleBtn" data-i18n="result.scale">音階を確認</button>
           <div class="row">
             <button type="button" class="btn" id="recordsBtn" data-i18n="title.records">記録</button>
             <button type="button" class="btn" id="settingsScrBtn" data-i18n="title.settings">設定</button>
@@ -435,7 +441,14 @@
           </div>
         </div>
         <p class="sub" data-i18n="scale.hint">音符をタップすると、その鍵盤に色が付いて音が鳴ります。鍵盤を押すと、その音の音符に色が付きます。調にない音なら ♯・♭・♮ が出ます。</p>
-        <div class="scale-staff"><div id="scaleHead"></div><div class="scale-scroll" id="scaleStaff"></div></div>
+        <div class="scale-staff">
+          <div id="scaleHead"></div>
+          <div class="scale-right">
+            <div class="scale-scroll" id="scaleStaff"></div>
+            <!-- A scroll bar that is always shown (phones hide theirs), to show that the notes scroll sideways -->
+            <div class="scale-bar" id="scaleBar" aria-hidden="true" hidden><div class="scale-thumb" id="scaleThumb"></div></div>
+          </div>
+        </div>
         <div id="scaleKb" aria-label="ピアノの鍵盤" data-i18n-attr="aria-label:kb.label"></div>
       </div>
 
@@ -1422,7 +1435,7 @@
         if ((opened.hard || opened.level || res.rank === "S") && !shareInfo) AU.sfxFanfare(); // with shareInfo, the dialog plays it
         const hasNext = g.kind === "stage" && C.LEVEL_IDS.includes(g.level + 1) && SC.isUnlocked(data.records, g.mode, g.hard, g.level + 1);
         $("nextBtn").hidden = !hasNext;
-        $("scaleBtn").onclick = () => openScale(g);
+        $("scaleBtn").onclick = () => openScale(g, "scrResult");
         // When the next level is open, it is the first and the main button; otherwise "Play again" is
         $("nextBtn").classList.toggle("primary", hasNext);
         $("retryBtn").classList.toggle("primary", !hasNext);
@@ -1558,14 +1571,57 @@
         scaleKb.setLabels(S.labels, scale.fifths);
         scaleKb.setColors(S.colors);
         scaleKb.setSelected(scale.pcs);
+        scaleBar();
       }
       function scaleReset() { scale.hl = new Set(); scale.acc = {}; scale.pcs = []; }
       // Bring the first lit note into view (the staff scrolls sideways on a phone)
-      function scaleShow() {
-        const box = $("scaleStaff"), g = box.querySelector(".sn.hl");
+      // The note of each clef's own line (treble G4, bass F3: the second line from the top): the view
+      // centres on it when the screen opens, and a key shows its lit note nearest to it (2026-12-12)
+      const SCALE_REF = { treble: "G4", bass: "F3" };
+      function scaleCentre(i) {
+        const box = $("scaleStaff"), g = box.querySelector('.sn[data-i="' + i + '"]');
         if (!g) return;
         const b = g.getBoundingClientRect(), r = box.getBoundingClientRect();
-        if (b.left < r.left || b.right > r.right) box.scrollLeft += b.left - r.left - r.width / 2 + b.width / 2;
+        box.scrollLeft += b.left - r.left - r.width / 2 + b.width / 2;
+        scaleBar();
+      }
+      function scaleRefIndex() { const ref = G.parseD(SCALE_REF[scale.staff]); return scaleNotesNow().findIndex((n) => n.d === ref); }
+      function scaleShow() {
+        const notes = scaleNotesNow(), ref = G.parseD(SCALE_REF[scale.staff]);
+        let best = -1;
+        scale.hl.forEach((i) => { if (best < 0 || Math.abs(notes[i].d - ref) < Math.abs(notes[best].d - ref)) best = i; });
+        if (best >= 0) scaleCentre(best);
+      }
+      // The scroll bar under the notes: its thumb follows the scroll; drag it or tap the track
+      function scaleBar() {
+        const box = $("scaleStaff"), bar = $("scaleBar"), th = $("scaleThumb");
+        const max = box.scrollWidth - box.clientWidth;
+        bar.hidden = max <= 1;
+        if (bar.hidden) return;
+        const tw = bar.clientWidth, w = Math.max(36, tw * box.clientWidth / box.scrollWidth);
+        th.style.width = w + "px";
+        th.style.left = (tw - w) * Math.min(1, Math.max(0, box.scrollLeft / max)) + "px";
+      }
+      $("scaleStaff").addEventListener("scroll", scaleBar, { passive: true });
+      new ResizeObserver(scaleBar).observe($("scaleStaff"));
+      {
+        const bar = $("scaleBar"), th = $("scaleThumb");
+        let grab = null;
+        const moveTo = (clientX) => {
+          const box = $("scaleStaff"), r = bar.getBoundingClientRect(), w = th.offsetWidth;
+          const f = Math.min(1, Math.max(0, (clientX - r.left - grab) / Math.max(1, r.width - w)));
+          box.scrollLeft = f * (box.scrollWidth - box.clientWidth);
+        };
+        bar.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          const tr = th.getBoundingClientRect();
+          grab = e.target === th ? e.clientX - tr.left : th.offsetWidth / 2;
+          try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+          moveTo(e.clientX);
+        });
+        bar.addEventListener("pointermove", (e) => { if (grab !== null) moveTo(e.clientX); });
+        const end = () => { grab = null; };
+        bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
       }
       function scaleNote(i) {
         const n = scaleNotesNow()[i];
@@ -1591,17 +1647,18 @@
         if (g) scaleNote(+g.dataset.i);
       });
       document.querySelectorAll("#scaleClef .tab").forEach((b) => b.addEventListener("click", () => {
-        scale.staff = b.dataset.staff; scaleReset(); renderScaleView();
+        scale.staff = b.dataset.staff; scaleReset(); renderScaleView(); scaleCentre(scaleRefIndex());
       }));
       $("scaleKey").addEventListener("change", (e) => { scale.fifths = +e.target.value; scaleReset(); drawScale(); });
-      // From the result screen: the staff of the game just played, C major
-      function openScale(g) {
+      // From the result screen: the staff of the game just played, C major. From the title: treble, C major.
+      function openScale(g, from) {
         const q = g && g.questions && g.questions[0];
         scale.staff = q && q.staff === "bass" ? "bass" : "treble";
         scale.fifths = 0; scaleReset();
-        show("scrScale", "scrResult");
-        $("scaleStaff").scrollLeft = 0;
+        show("scrScale", from);
+        scaleCentre(scaleRefIndex());
       }
+      $("scaleTitleBtn").addEventListener("click", () => { AU.ensureAudio(); openScale(null, "scrTitle"); });
 
       function pressLook(id, m) {
         const b = $(id).querySelector('.key[data-midi="' + m + '"]');

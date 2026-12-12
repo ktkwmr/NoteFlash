@@ -74,6 +74,11 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   const { page, ctx, errors } = await newPage(viewport);
   const w = viewport.width;
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/title-${w}.png` });
+  // Check the scale from the title: treble, back to the title
+  await page.click("#scaleTitleBtn");
+  ok(await page.isVisible("#scrScale") && (await page.locator("#scaleStaff .sn").count()) === 17, `${w}: scale screen from the title`);
+  await page.locator("[data-back]:visible").click();
+  ok(await page.isVisible("#scrTitle"), `${w}: back to the title`);
   // Stage select: only Lv1 open
   await page.click("#startBtn");
   ok((await page.locator(".cell.locked").count()) === 9, `${w}: 9 locked levels at first`);
@@ -111,6 +116,18 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/scale-${w}.png` });
   await page.click('#scaleClef .tab[data-staff="bass"]');
   ok((await page.locator("#scaleStaff .sn").count()) === 15, `${w}: bass E2–E4, 15 notes`);
+  // A key shows its lit note nearest to the clef's own line (bass: F3, the second line from the top)
+  await page.selectOption("#scaleKey", "0");
+  await page.locator('#scaleKb .key[data-midi="65"]').dispatchEvent("pointerdown", { pointerId: 3, button: 0, isPrimary: true });
+  const seen = (i) => page.evaluate((i) => { const b = document.querySelector('#scaleStaff .sn[data-i="' + i + '"]').getBoundingClientRect(), r = document.getElementById("scaleStaff").getBoundingClientRect(); return b.left >= r.left - 1 && b.right <= r.right + 1; }, i);
+  ok(await seen(8), `${w}: the F key shows F3 on the bass staff`);
+  const narrow = await page.evaluate(() => { const b = document.getElementById("scaleStaff"); return b.scrollWidth > b.clientWidth + 1; });
+  ok((await page.isVisible("#scaleBar")) === narrow, `${w}: a scroll bar when the notes scroll (${narrow})`);
+  if (narrow) {
+    const bar = await page.locator("#scaleBar").boundingBox();
+    await page.mouse.click(bar.x + bar.width - 2, bar.y + bar.height / 2);
+    ok(await page.evaluate(() => { const b = document.getElementById("scaleStaff"); return b.scrollLeft >= b.scrollWidth - b.clientWidth - 2; }), `${w}: tapping the end of the bar scrolls to the end`);
+  }
   await page.locator("[data-back]:visible").click();
   ok(await page.isVisible("#scrResult"), `${w}: back to the result`);
   // Lv2 all wrong → C, no next
