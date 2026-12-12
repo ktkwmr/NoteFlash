@@ -1,10 +1,9 @@
 // How to play (with screenshots from scripts/render-guide-images.mjs)
-import { shot, levelTable, toc, TIME_LIMIT, BASE_POINTS, POINTS_PER_TENTH, COMBO, RANK_S_TIME, RANK_A, RANK_B, QUESTIONS, LEVEL_IDS } from "./common.mjs";
+import { shot, levelTable, toc, TIME_LIMIT, BASE_POINTS, POINTS_PER_TENTH, COMBO, RANK_S_TIME, RANK_A, RANK_B, QUESTIONS } from "./common.mjs";
 
-const LAST = LEVEL_IDS[LEVEL_IDS.length - 1];
 const c3 = COMBO.find((c) => c.mult < 2) || COMBO[COMBO.length - 1], c6 = COMBO[0];
 const S = Math.round(RANK_S_TIME * 100);
-const tl = (m) => TIME_LIMIT[m].normal, th = (m) => TIME_LIMIT[m].hard;
+const tl = (m) => TIME_LIMIT[m].normal;
 
 export default {
   slug: "guide",
@@ -13,10 +12,10 @@ export default {
     title: "How to Play NoteFlash: Modes, Levels, Ranks, and Weak Notes",
     heading: "How to play NoteFlash",
     nav: "How to play",
-    description: "How to play NoteFlash, the note reading game: answer with the piano keys, the three modes, ten levels, score and rank, HARD mode, weak-note practice, and settings.",
+    description: "How to play NoteFlash, the note reading game: answer with the piano keys, the three modes, ten levels, score and rank, weak-note practice, and settings (including playing with the sound off).",
     body: () => `
 <p class="lead">A note appears on the staff; you press its key on the piano before the time bar runs out. ${QUESTIONS} questions make one stage. This page shows every screen of the game.</p>
-${toc("On this page", [["start", "Choose a mode and a level"], ["answer", "Answer with the piano keys"], ["score", "Score and rank"], ["levels", "The ten levels"], ["weak", "Weak notes"], ["hard", "HARD mode"], ["settings", "Settings"]])}
+${toc("On this page", [["start", "Choose a mode and a level"], ["answer", "Answer with the piano keys"], ["score", "Score and rank"], ["levels", "The ten levels"], ["weak", "Weak notes"], ["settings", "Settings"]])}
 
 <h2 id="start">1. Choose a mode and a level</h2>
 <p>Press <b>Start</b>, then pick a mode at the top and a level below it.</p>
@@ -56,15 +55,13 @@ ${levelTable("en")}
 ${shot("en", "records", "The records screen: the Practice weak notes button, and keyboard-shaped heat maps of accuracy and slowness for the treble clef, with the keys C4 and D4 in darker blue.", "C4 and D4 were missed once each, so they are darker blue.")}
 <p><b>Practice weak notes</b> makes ${QUESTIONS} single-note questions that favour the notes you miss or answer slowly. It does not change your stage records.</p>
 
-<h2 id="hard">6. HARD mode</h2>
-<p>Clear Level ${LAST} of a mode to unlock its HARD levels. HARD has less time (${th("single")} / ${th("dyad")} / ${th("triad")} seconds for 1 / 2 / 3 notes) and no hints or colours.</p>
 
-<h2 id="settings">7. Settings</h2>
+<h2 id="settings">6. Settings</h2>
 <p>Open the menu (the gear at the top right) → <b>Settings</b>.</p>
 <ul>
   <li><b>Key labels</b>: show note names on the keys: C D E, Do Re Mi, ドレミ, 도레미, German (H), До Ре Ми, movable Do, numbers (jianpu), sargam, or none. Movable Do, numbers, and sargam follow the key signature of each question.</li>
-  <li><b>Show the right keys after a miss</b> and the <b>colour hint</b> (keys and notes coloured by letter name) help at the start. Neither is used in HARD.</li>
-  <li><b>Volume</b> and <b>sound effects</b>.</li>
+  <li><b>Show the right keys after a miss</b> and the <b>colour hint</b> (keys and notes coloured by letter name) help at the start.</li>
+  <li><b>Volume</b> and <b>sound effects</b>. At volume 0 the game makes no sound at all and works the same, so you can play on the train or in a quiet room.</li>
   <li><b>Reset all records</b>: press it twice. Settings are kept.</li>
 </ul>
 <div class="note"><p>Your records are saved in this browser only (nothing is sent anywhere). After the first visit the game also works offline; on a phone, “Add to Home Screen” opens it like an app.</p></div>
@@ -74,10 +71,10 @@ ${shot("en", "records", "The records screen: the Practice weak notes button, and
     title: "NoteFlash の遊び方：モード・レベル・ランク・苦手な音の練習",
     heading: "NoteFlash の遊び方",
     nav: "遊び方",
-    description: "譜読みゲーム NoteFlash の遊び方。ピアノの鍵盤での答え方、3 つのモード、10 のレベル、スコアとランク、HARD モード、苦手な音の練習、設定を画面つきで説明します。",
+    description: "譜読みゲーム NoteFlash の遊び方。ピアノの鍵盤での答え方、3 つのモード、10 のレベル、スコアとランク、苦手な音の練習、設定（音なしで遊ぶ方法も）を画面つきで説明します。",
     body: () => `
 <p class="lead">五線譜に音符が出たら、時間のバーがなくなる前に、その音の鍵盤を押します。${QUESTIONS} 問で 1 ステージです。このページでは、ゲームのすべての画面を順に説明します。</p>
-${toc("このページの内容", [["start", "モードとレベルを選ぶ"], ["answer", "鍵盤で答える"], ["score", "スコアとランク"], ["levels", "10 のレベル"], ["weak", "苦手な音"], ["hard", "HARD モード"], ["settings", "設定"]])}
+${toc("このページの内容", [["start", "モードとレベルを選ぶ"], ["answer", "鍵盤で答える"], ["score", "スコアとランク"], ["levels", "10 のレベル"], ["weak", "苦手な音"], ["settings", "設定"]])}
 
 <h2 id="start">1. モードとレベルを選ぶ</h2>
 <p><b>スタート</b>を押し、上のタブでモードを、その下でレベルを選びます。</p>
@@ -117,15 +114,13 @@ ${levelTable("ja")}
 ${shot("ja", "records", "記録の画面。苦手な音を練習 のボタンと、ト音記号の正解率と遅さの鍵盤の図。C4 と D4 の鍵盤が濃い青。", "C4 と D4 を 1 回ずつまちがえたので、濃い青になっています。")}
 <p><b>苦手な音を練習</b>は、まちがえた音・答えるのが遅かった音ほど多く出る、単音の ${QUESTIONS} 問です。ステージの記録は変わりません。</p>
 
-<h2 id="hard">6. HARD モード</h2>
-<p>あるモードの Lv${LAST} をクリアすると、そのモードの HARD が出ます。HARD は時間が短く（単音・2音・3音で ${th("single")}・${th("dyad")}・${th("triad")} 秒）、ヒントや色分けは使えません。</p>
 
-<h2 id="settings">7. 設定</h2>
+<h2 id="settings">6. 設定</h2>
 <p>右上の歯車のメニュー → <b>設定</b>で変えられます。</p>
 <ul>
   <li><b>鍵盤のラベル</b>：鍵盤に音名を表示します。ドレミ・C D E・Do Re Mi・도레미・ドイツ音名（H）・До Ре Ми・移動ド・数字譜・サルガム・なし。移動ド・数字譜・サルガムは、問題ごとの調号に合わせて変わります。</li>
-  <li><b>ミスしたら正しい鍵盤を光らせる</b>と<b>色分けのヒント</b>（鍵盤と音符を音名ごとの色に）は、慣れるまでの助けに。HARD では使えません。</li>
-  <li><b>音量</b>と<b>効果音</b>。</li>
+  <li><b>ミスしたら正しい鍵盤を光らせる</b>と<b>色分けのヒント</b>（鍵盤と音符を音名ごとの色に）は、慣れるまでの助けに。</li>
+  <li><b>音量</b>と<b>効果音</b>。音量を 0 にすると音はまったく出ず、同じように遊べます。電車の中や静かな場所でもどうぞ。</li>
   <li><b>記録をすべてリセット</b>：2 回押すと消えます。設定は残ります。</li>
 </ul>
 <div class="note"><p>記録はこのブラウザの中にだけ保存されます（どこにも送られません）。一度開いたあとはオフラインでも遊べます。スマホでは「ホーム画面に追加」すると、アプリのように開けます。</p></div>
@@ -135,10 +130,10 @@ ${shot("ja", "records", "記録の画面。苦手な音を練習 のボタンと
     title: "NoteFlash 하는 법: 모드·레벨·랭크·약한 음 연습",
     heading: "NoteFlash 하는 법",
     nav: "하는 법",
-    description: "악보 읽기 게임 NoteFlash 하는 법. 피아노 건반으로 답하는 법, 3가지 모드, 10단계 레벨, 점수와 랭크, HARD 모드, 약한 음 연습, 설정을 화면과 함께 설명합니다.",
+    description: "악보 읽기 게임 NoteFlash 하는 법. 피아노 건반으로 답하는 법, 3가지 모드, 10단계 레벨, 점수와 랭크, 약한 음 연습, 설정(소리 없이 하는 법 포함)을 화면과 함께 설명합니다.",
     body: () => `
 <p class="lead">오선에 음표가 나오면 시간 막대가 다 줄기 전에 그 음의 건반을 누릅니다. ${QUESTIONS}문제가 한 스테이지입니다. 이 페이지에서는 게임의 모든 화면을 순서대로 설명합니다.</p>
-${toc("이 페이지의 내용", [["start", "모드와 레벨 고르기"], ["answer", "건반으로 답하기"], ["score", "점수와 랭크"], ["levels", "10단계 레벨"], ["weak", "약한 음"], ["hard", "HARD 모드"], ["settings", "설정"]])}
+${toc("이 페이지의 내용", [["start", "모드와 레벨 고르기"], ["answer", "건반으로 답하기"], ["score", "점수와 랭크"], ["levels", "10단계 레벨"], ["weak", "약한 음"], ["settings", "설정"]])}
 
 <h2 id="start">1. 모드와 레벨 고르기</h2>
 <p><b>시작</b>을 누르고, 위의 탭에서 모드를, 그 아래에서 레벨을 고릅니다.</p>
@@ -178,15 +173,13 @@ ${levelTable("ko")}
 ${shot("ko", "records", "기록 화면. 약한 음 연습하기 버튼과 높은음자리표의 정답률·느림 건반 그림. C4와 D4 건반이 진한 파랑.", "C4와 D4를 한 번씩 틀려서 진한 파랑이 되었습니다.")}
 <p><b>약한 음 연습하기</b>는 틀린 음, 늦게 답한 음일수록 많이 나오는 단음 ${QUESTIONS}문제입니다. 스테이지 기록은 바뀌지 않습니다.</p>
 
-<h2 id="hard">6. HARD 모드</h2>
-<p>한 모드의 Lv${LAST}을 클리어하면 그 모드의 HARD가 등장합니다. HARD는 시간이 짧고(단음·2음·3음에서 ${th("single")}·${th("dyad")}·${th("triad")}초) 힌트와 색깔 힌트를 쓸 수 없습니다.</p>
 
-<h2 id="settings">7. 설정</h2>
+<h2 id="settings">6. 설정</h2>
 <p>오른쪽 위 톱니바퀴 메뉴 → <b>설정</b>에서 바꿀 수 있습니다.</p>
 <ul>
   <li><b>건반 표시</b>: 건반에 음이름을 표시합니다. 도레미·C D E·Do Re Mi·ドレミ·독일 음이름(H)·До Ре Ми·이동도·숫자보·사르감·없음. 이동도·숫자보·사르감은 문제마다 조표에 맞춰 바뀝니다.</li>
-  <li><b>틀리면 정답 건반을 표시</b>와 <b>색깔 힌트</b>(건반과 음표를 음이름별 색으로)는 익숙해질 때까지의 도움입니다. HARD에서는 쓸 수 없습니다.</li>
-  <li><b>음량</b>과 <b>효과음</b>.</li>
+  <li><b>틀리면 정답 건반을 표시</b>와 <b>색깔 힌트</b>(건반과 음표를 음이름별 색으로)는 익숙해질 때까지의 도움입니다.</li>
+  <li><b>음량</b>과 <b>효과음</b>. 음량을 0으로 하면 소리가 전혀 나지 않고 똑같이 할 수 있으므로 지하철이나 조용한 곳에서도 할 수 있습니다.</li>
   <li><b>기록 모두 초기화</b>: 두 번 누르면 지워집니다. 설정은 남습니다.</li>
 </ul>
 <div class="note"><p>기록은 이 브라우저 안에만 저장됩니다(어디에도 보내지 않습니다). 한 번 연 뒤에는 오프라인에서도 할 수 있습니다. 스마트폰에서는 '홈 화면에 추가'하면 앱처럼 열 수 있습니다.</p></div>

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/noteflash/icons/icon.svg" />
   <link rel="apple-touch-icon" href="/noteflash/icons/apple-touch-icon.png" />
   <title>NoteFlash のよくある質問：オクターブ・音が出ない・記録・レベル | NoteFlash</title>
-  <meta name="description" content="譜読みゲーム NoteFlash のよくある質問。オクターブちがいは正解か、音が出ないとき、記録の保存先、レベルと HARD の開き方、鍵盤のドレミ表示、オフラインでの利用。" />
+  <meta name="description" content="譜読みゲーム NoteFlash のよくある質問。オクターブちがいは正解か、音なしで遊べるか、音が出ないとき、記録の保存先、レベルの開き方、鍵盤のドレミ表示、オフラインでの利用。" />
   <link rel="canonical" href="https://ktkwmr.com/noteflash/ja/faq/" />
   <link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/faq/" />
   <link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/faq/" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="NoteFlash" />
   <meta property="og:title" content="NoteFlash のよくある質問：オクターブ・音が出ない・記録・レベル" />
-  <meta property="og:description" content="譜読みゲーム NoteFlash のよくある質問。オクターブちがいは正解か、音が出ないとき、記録の保存先、レベルと HARD の開き方、鍵盤のドレミ表示、オフラインでの利用。" />
+  <meta property="og:description" content="譜読みゲーム NoteFlash のよくある質問。オクターブちがいは正解か、音なしで遊べるか、音が出ないとき、記録の保存先、レベルの開き方、鍵盤のドレミ表示、オフラインでの利用。" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="ko_KR" />
@@ -59,6 +59,14 @@
       },
       {
         "@type": "Question",
+        "name": "音なしでも遊べますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "遊べます。音符も鍵盤もすべて画面に出るので、音を消しても同じように遊べます。設定で音量を 0 にすると、音はまったく出ません（iPhone のマナーモードでも鳴らず、聞いている音楽も止めません）。電車の中や静かな場所での練習にどうぞ。"
+        }
+      },
+      {
+        "@type": "Question",
         "name": "音が出ません。",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -79,14 +87,6 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "ランク A（10 問中 8 問以上正解）か S（全問正解で速い）でクリアすると開きます。スコアとランクもご覧ください。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "HARD はどうすれば出ますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "そのモードの Lv10 をクリアすると出ます。HARD は時間が短く（単音で 3 秒）、ヒントは使えません。"
         }
       },
       {
@@ -281,14 +281,14 @@
   <dd>正解です。答えは音名なので、同じ音名の鍵盤ならどれでも正解です（五線譜のドなら、どのドでも）。鍵盤は 1 オクターブしか出ていませんが、正解の鍵盤は楽譜に書かれた高さの音で鳴ります。</dd>
   <dt id="enharmonic">C♯ と D♭ は同じ答えですか？</dt>
   <dd>同じです。ピアノでは同じ鍵盤なので、その黒鍵を押せばどちらでも正解です。</dd>
+  <dt id="silent">音なしでも遊べますか？</dt>
+  <dd>遊べます。音符も鍵盤もすべて画面に出るので、音を消しても同じように遊べます。設定で音量を 0 にすると、音はまったく出ません（iPhone のマナーモードでも鳴らず、聞いている音楽も止めません）。電車の中や静かな場所での練習にどうぞ。</dd>
   <dt id="sound">音が出ません。</dt>
   <dd>鍵盤を 1 回押してください（ブラウザは、画面に触れるまで音を出しません）。端末の音量と、設定の音量も確かめてください。iPhone ではマナーモードでも鳴るようにしています。それでも鳴らないときは、タブを閉じてページを開き直してください。不正解・時間切れの効果音は設定で消せます（鍵盤の音は鳴ります）。</dd>
   <dt id="where">記録はどこに保存されますか？ ほかの端末でも使えますか？</dt>
   <dd>このブラウザの中（localStorage）にだけ保存します。サーバーには送らないので、ほかの端末やブラウザには引き継げません。ブラウザでこのサイトのデータを消すと、記録も消えます。</dd>
   <dt id="next">次のレベルはどうすれば開きますか？</dt>
   <dd>ランク A（10 問中 8 問以上正解）か S（全問正解で速い）でクリアすると開きます。<a href="../guide/#score">スコアとランク</a>もご覧ください。</dd>
-  <dt id="hard">HARD はどうすれば出ますか？</dt>
-  <dd>そのモードの Lv10 をクリアすると出ます。HARD は時間が短く（単音で 3 秒）、ヒントは使えません。</dd>
   <dt id="start-level">どのレベルから始めればいいですか？</dt>
   <dd>譜読みに慣れている人も Lv1 からがおすすめです。1 ステージは 1 分ほどで、レベルは順番に開きます。1 レベルで新しい要素が 1 つずつ増えます（Lv4 で加線、Lv5 でヘ音記号（まずファのまわり）、Lv7 で両方の記号が混ざり、Lv8 で調号）。</dd>
   <dt id="names">鍵盤にドレミを表示できますか？</dt>

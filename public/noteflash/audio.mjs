@@ -51,8 +51,10 @@ function clockFrozen() {
   return !!(ctx && clockProbe && clockProbe.c === ctx && ctx.state === "running" && performance.now() - clockProbe.at > 1500);
 }
 
-// Call in every tap that may make a sound (start, key press)
+// Call in every tap that may make a sound (start, key press). At volume 0 nothing is started at all
+// (no context, no "playback" audio session), so the game stays silent and music in other apps goes on.
 export function ensureAudio() {
+  if (volume <= 0) return false;
   unmuteIOS();
   if (fails && navigator.audioSession) {
     try { navigator.audioSession.type = "auto"; navigator.audioSession.type = "playback"; } catch (e) {}
@@ -76,7 +78,15 @@ export function ensureAudio() {
   probeClock();
   return true;
 }
-export function setVolume(v) { volume = Math.max(0, Math.min(1, v)); if (master) master.gain.value = volume; }
+export function setVolume(v) {
+  volume = Math.max(0, Math.min(1, v));
+  if (master) master.gain.value = volume;
+  if (volume > 0) return;
+  // Sound off: let go of the audio (the next tap after turning it up starts it again)
+  try { if (ctx && ctx.state === "running") ctx.suspend().catch(() => {}); } catch (e) {}
+  try { if (silentAudio) { silentAudio.pause(); silentAudio = null; } } catch (e) {}
+  try { if (navigator.audioSession && navigator.audioSession.type === "playback") navigator.audioSession.type = "auto"; } catch (e) {}
+}
 export function setSfx(on) { sfx = !!on; }
 // For the error line: why there is no sound ("ctx running t=12.3 · fails 1")
 export function audioState() { return ctx ? `ctx ${ctx.state} t=${ctx.currentTime.toFixed(2)} · fails ${fails}` : `no ctx · fails ${fails}`; }

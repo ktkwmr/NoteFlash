@@ -177,6 +177,29 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   ok(!errors.length, `${w}: no console errors ${errors.join(" | ")}`);
 }
 
+// Sound off: the title says the game works without sound; at volume 0 no audio is started at all
+{
+  const { page, ctx, errors } = await newPage({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    window.__ctxMade = 0;
+    const AC = window.AudioContext;
+    window.AudioContext = function (...a) { window.__ctxMade++; return new AC(...a); };
+  });
+  await page.reload(); await page.waitForSelector("#startBtn");
+  ok(await page.isVisible(".silent-ok"), "silent: the title says it works with the sound off");
+  await page.click("#settingsScrBtn");
+  await page.$eval("#volRange", (r) => { r.value = "0"; r.dispatchEvent(new Event("input")); r.dispatchEvent(new Event("change")); });
+  ok((await page.textContent("#scrSettings")).includes("no sound at all"), "silent: the volume note");
+  await page.locator("[data-back]:visible").click();
+  await page.click("#startBtn");
+  await page.locator(".cell").first().click();
+  await playStage(page, generateStage(1, "single", mulberry32(SEED)), right);
+  ok((await page.evaluate(() => window.__ctxMade)) === 0 && !(await page.evaluate(() => window.__keyHz.length)), "silent: volume 0 starts no audio");
+  ok((await page.textContent("#resRank")).trim() === "S", "silent: plays the same");
+  await ctx.close();
+  ok(!errors.length, `silent: no console errors ${errors.join(" | ")}`);
+}
+
 // Japanese and Korean pages (generated, with <base href>), if built
 for (const l of ["ja", "ko"]) {
   try { await readFile(join(ROOT, "noteflash", l, "index.html")); } catch { console.log(`skip ${l}: not built`); continue; }
