@@ -1,4 +1,4 @@
-// Knowledge article: reading the bass clef and ledger lines (the notes NoteFlash asks from Level 4 to 6)
+// Knowledge article: reading the bass clef and ledger lines (the notes NoteFlash asks from Level 4 to 7)
 import { fig } from "./figures.mjs";
 import { nameOf, toc, LEVELS } from "./common.mjs";
 import { wideTable } from "./layout.mjs";
@@ -32,11 +32,12 @@ ${TREBLE.map((l, i) => `      <tr><th scope="row">${POS[lang][i]}</th><td>${name
 
 const bassLv = Object.entries(LEVELS).find(([, v]) => v.staves.includes("bass") && v.staves.length === 1)[0];
 const ledgerLv = Object.entries(LEVELS).find(([, v]) => v.range.treble && v.range.treble[0] < "C4" && v.range.treble[0][1] === "3")[0];
+const bassLv2 = String(+bassLv + 1);
 const bothLv = Object.entries(LEVELS).find(([, v]) => v.staves.length > 1)[0];
 
 export default {
   slug: "bass-clef",
-  modified: "2026-12-11",
+  modified: "2026-12-12",
   en: {
     title: "How to Read the Bass Clef and Ledger Lines (With Charts)",
     heading: "Reading the bass clef and ledger lines",
@@ -74,7 +75,7 @@ ${bassOut("en", "Above the bass staff: A3 (top line), B3, C4 on the first ledger
 <p>Count the ledger lines, not the spaces between them, and check whether the note sits <i>on</i> the last line or <i>just beyond</i> it. A note above the first ledger line above the treble staff is B5; a note on it is A5.</p>
 
 <h2 id="practice">5. Practising in NoteFlash</h2>
-<p>The levels add these one at a time: Level ${ledgerLv} brings ledger lines on the treble staff, Level ${bassLv} the bass clef on its own, and Level ${bothLv} mixes both clefs with their ledger lines. The Records screen shows separate heat maps for the treble and the bass clef, so you can see which side needs work, and Practice weak notes asks those notes more often. See <a href="../guide/#levels">the ten levels</a>.</p>
+<p>The levels add these one at a time: Level ${ledgerLv} brings ledger lines on the treble staff, Levels ${bassLv} and ${bassLv2} the bass clef on its own (first only the notes around its F, then the whole staff), and Level ${bothLv} mixes both clefs with their ledger lines. The Records screen shows separate heat maps for the treble and the bass clef, so you can see which side needs work, and Practice weak notes asks those notes more often. See <a href="../guide/#levels">the ten levels</a>.</p>
 `,
   },
   ja: {
@@ -114,7 +115,7 @@ ${bassOut("ja", "ヘ音記号の上：ラ（A3、第 5 線）・シ（B3）・�
 <p>加線の間ではなく加線の本数を数え、音符がいちばん外の加線の<b>上に乗っている</b>のか、<b>その外側にある</b>のかを見ます。ト音記号の上の加線 1 本の外側（上）にある音はシ（B5）、線の上にある音はラ（A5）です。</p>
 
 <h2 id="practice">5. NoteFlash での練習</h2>
-<p>レベルが 1 つずつ加えていきます。Lv${ledgerLv} でト音記号の加線、Lv${bassLv} でヘ音記号だけ、Lv${bothLv} で両方の記号と加線が混ざります。記録の画面ではト音記号とヘ音記号の図が分かれているので、どちらが苦手かがわかり、「苦手な音を練習」でその音を多めに練習できます。<a href="../guide/#levels">10 のレベル</a>もご覧ください。</p>
+<p>レベルが 1 つずつ加えていきます。Lv${ledgerLv} でト音記号の加線、Lv${bassLv}・Lv${bassLv2} でヘ音記号だけ（まず基準のファのまわり、次に五線全体）、Lv${bothLv} で両方の記号と加線が混ざります。記録の画面ではト音記号とヘ音記号の図が分かれているので、どちらが苦手かがわかり、「苦手な音を練習」でその音を多めに練習できます。<a href="../guide/#levels">10 のレベル</a>もご覧ください。</p>
 `,
   },
   ko: {
@@ -154,7 +155,7 @@ ${bassOut("ko", "낮은음자리표 위: 라(A3, 다섯째 줄)·시(B3)·도(C4
 <p>덧줄 사이의 칸이 아니라 덧줄의 개수를 세고, 음표가 가장 바깥 덧줄 <b>위에 걸쳐 있는지</b>, <b>그 바깥에 있는지</b>를 봅니다. 높은음자리표 위 덧줄 하나의 바깥(위)에 있는 음은 시(B5), 줄 위에 있는 음은 라(A5)입니다.</p>
 
 <h2 id="practice">5. NoteFlash에서 연습하기</h2>
-<p>레벨이 하나씩 더해 갑니다. Lv${ledgerLv}에서 높은음자리표의 덧줄, Lv${bassLv}에서 낮은음자리표만, Lv${bothLv}에서 두 자리표와 덧줄이 섞입니다. 기록 화면에서는 높은음자리표와 낮은음자리표의 그림이 나뉘어 있어 어느 쪽이 약한지 알 수 있고, '약한 음 연습하기'로 그 음을 더 많이 연습할 수 있습니다. <a href="../guide/#levels">10단계 레벨</a>도 참고하세요.</p>
+<p>레벨이 하나씩 더해 갑니다. Lv${ledgerLv}에서 높은음자리표의 덧줄, Lv${bassLv}·Lv${bassLv2}에서 낮은음자리표만(먼저 기준인 파 주변, 다음으로 오선 전체), Lv${bothLv}에서 두 자리표와 덧줄이 섞입니다. 기록 화면에서는 높은음자리표와 낮은음자리표의 그림이 나뉘어 있어 어느 쪽이 약한지 알 수 있고, '약한 음 연습하기'로 그 음을 더 많이 연습할 수 있습니다. <a href="../guide/#levels">10단계 레벨</a>도 참고하세요.</p>
 `,
   },
 };

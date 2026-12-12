@@ -62,6 +62,7 @@ async function playStage(page, questions, answers) {
     await page.waitForFunction((n) => document.getElementById("hudQ").textContent.startsWith(n + "/"), i + 1);
     await page.waitForTimeout(60);
     await pressPcs(page, answers(questions[i], i));
+    if (i === 0) ok((await page.locator(".key.white").count()) === 7, `${page.viewportSize().width}×${page.viewportSize().height}: one octave of keys (C4–B4)`);
     if (i === 0 && SHOTS) await page.screenshot({ path: `${SHOTS}/play-${page.viewportSize().width}.png` });
   }
   await page.waitForSelector("#scrResult:not([hidden])", { timeout: 15000 });
@@ -114,11 +115,12 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   await page.waitForTimeout(700);
   ok(await page.evaluate(() => { const c = document.getElementById("confetti"); const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) return true; return false; }), `${w}: confetti`);
   ok((await page.textContent("#shareBody")).includes("up from 100"), `${w}: dialog shows the old best`);
+  ok((await page.locator("#shareDlg .dlg-actions button").count()) === 1 && (await page.isVisible("#shareClose")), `${w}: only Share, with × to close`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/share-${w}.png` });
   await page.click("#shareBtn");
   await page.waitForFunction(() => document.getElementById("shareMsg").textContent || !document.getElementById("shareDlg").open);
   ok(true, `${w}: share button answers (${await page.textContent("#shareMsg")})`);
-  if (await page.isVisible("#shareDlg")) await page.click("#shareLater");
+  if (await page.isVisible("#shareDlg")) await page.click("#shareClose");
   ok(!(await page.isVisible("#shareDlg")), `${w}: dialog closes`);
   // Records: accuracy, not miss rate
   await page.click("#toHomeBtn");
@@ -154,8 +156,19 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   // Weak practice runs
   await page.click("#weakBtn");
   await page.waitForSelector("#scrPlay:not([hidden])");
-  await page.click("#quitBtn"); await page.click("#quitBtn");
-  ok(await page.isVisible("#scrRecords"), `${w}: quit weak practice (two presses)`);
+  await page.waitForSelector("#ready", { state: "hidden" });
+  await page.click("#quitBtn");
+  ok(await page.isVisible("#quitDlg"), `${w}: × asks before quitting`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/quit-${w}.png` });
+  const bar = () => page.evaluate(() => document.getElementById("timefill").style.transform);
+  const b1 = await bar(); await page.waitForTimeout(400);
+  ok(b1 === (await bar()), `${w}: the clock stops while asking`);
+  await page.click("#quitNo");
+  ok(!(await page.isVisible("#quitDlg")) && (await page.isVisible("#scrPlay")), `${w}: keep playing`);
+  await page.waitForTimeout(200);
+  ok(b1 !== (await bar()), `${w}: the clock runs again`);
+  await page.click("#quitBtn"); await page.click("#quitYes");
+  ok(await page.isVisible("#scrRecords"), `${w}: quit weak practice`);
   // Records survive a reload
   await page.reload(); await page.waitForSelector("#startBtn");
   await page.click("#startBtn");

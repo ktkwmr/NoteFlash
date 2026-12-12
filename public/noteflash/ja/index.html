@@ -173,7 +173,7 @@
     .pick-line b { color: var(--ink); }
 
     /* Keyboard (keyboard.mjs) */
-    .kb { position: relative; height: clamp(120px, 30dvh, 230px); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; flex: none; }
+    .kb { position: relative; width: 100%; max-width: 720px; margin: 0 auto; height: clamp(120px, 30dvh, 230px); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; flex: none; }
     .key { position: absolute; top: 0; margin: 0; padding: 0; appearance: none; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; font-family: var(--sans); touch-action: none; }
     .key.white { bottom: 0; background: #fff; border: 1px solid #222; border-radius: 0 0 6px 6px; z-index: 1; color: #222; box-shadow: inset 0 -6px 0 #eee; }
     .key.black { height: 60%; background: #111; border: 1px solid #000; border-radius: 0 0 4px 4px; z-index: 2; color: #fff; box-shadow: inset 0 -4px 0 #333; }
@@ -279,6 +279,7 @@
     dialog.msg::backdrop { background: rgba(0, 0, 0, 0.55); }
     dialog.msg h2 { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
     .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .quit-body { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
     /* New-record dialog (rank S, beating an earlier best) */
     dialog.share { text-align: center; overflow: visible; }
     dialog.share::backdrop { background: rgba(0, 0, 0, 0.45); }
@@ -291,6 +292,7 @@
     dialog.share #shareBody { margin: 0 0 8px; }
     dialog.share .share-msg { min-height: 1.6em; margin: 0 0 8px; color: var(--muted); font-size: 13px; }
     dialog.share .dlg-actions { justify-content: center; flex-wrap: wrap; }
+    dialog.share > .dlg-x { position: absolute; top: 8px; right: 8px; z-index: 3; border-color: transparent; background: transparent; }
     .help-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; margin-bottom: 16px; -webkit-overflow-scrolling: touch; }
     .help-list { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.7; color: var(--muted); }
     .help-list li { margin-bottom: 10px; }
@@ -369,7 +371,7 @@
         </div>
         <div class="pick-line"><span id="pickInfo"></span><span id="playMsg" role="status" aria-live="polite"></span></div>
         <div id="keyboard" aria-label="ピアノの鍵盤" data-i18n-attr="aria-label:kb.label"></div>
-        <div class="kb-foot"><p class="kb-keys" data-i18n-html="kb.keys">パソコンのキー：<kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>K</kbd> で C4〜C5</p></div>
+        <div class="kb-foot"><p class="kb-keys" data-i18n-html="kb.keys">パソコンのキー：<kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>J</kbd> で C4〜B4</p></div>
       </div>
 
       <!-- 4. Result -->
@@ -495,7 +497,7 @@
         <li><b>スコア</b> – 正解で100点、残り時間0.1秒ごとに1点を足します。3問連続正解から×1.5、6問連続から×2。</li>
         <li><b>ランク</b> – S：全問正解で、平均回答時間が制限時間の40%以内。A：8問以上。B：6問以上。C：それ未満。A 以上でクリアになり、次のレベルが開きます。</li>
         <li><b>HARD</b> – あるモードの Lv10 をクリアすると、そのモードの HARD が出現します。時間が短く、ヒントや色分けは使えません。</li>
-        <li><b>設定</b> – 鍵盤のラベル（ドレミ・C D E・数字譜など）、ヒント、色分け、音量。パソコンでは A W S E D F T G Y H U J K のキーで C4〜C5 を弾けます。</li></ol>
+        <li><b>設定</b> – 鍵盤のラベル（ドレミ・C D E・数字譜など）、ヒント、色分け、音量。パソコンでは A W S E D F T G Y H U J のキーで C4〜B4 を弾けます。</li></ol>
       <p class="help-more" data-i18n-html="help.more">くわしくは<a href="/noteflash/ja/guide/" target="_blank" rel="noopener">遊び方のガイド</a>と<a href="/noteflash/ja/faq/" target="_blank" rel="noopener">よくある質問</a>へ。</p>
     </div>
     <div class="dlg-actions"><button class="btn primary" id="helpClose" type="button" data-i18n="close">閉じる</button></div>
@@ -515,14 +517,23 @@
 
   <dialog class="msg share" id="shareDlg" tabindex="-1" aria-labelledby="shareTitle">
     <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+    <button type="button" class="btn icon-btn dlg-x" id="shareClose" aria-label="閉じる" data-i18n-attr="aria-label:close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
     <p class="share-rank" aria-hidden="true">S</p>
     <h2 id="shareTitle">Congratulations!</h2>
     <p class="share-sub" data-i18n="share.title">S ランクで新記録！</p>
     <p id="shareBody"></p>
     <p class="share-msg" id="shareMsg" role="status"></p>
     <div class="dlg-actions">
-      <button class="btn" id="shareLater" type="button" data-i18n="share.later">あとで</button>
       <button class="btn primary" id="shareBtn" type="button" data-i18n="share.btn">結果をシェアする</button>
+    </div>
+  </dialog>
+
+  <dialog class="msg" id="quitDlg" tabindex="-1" aria-labelledby="quitTitle">
+    <h2 id="quitTitle" data-i18n="quit.title">ゲームを中断しますか？</h2>
+    <p class="quit-body" data-i18n="quit.body">このゲームのスコアは記録されません。</p>
+    <div class="dlg-actions">
+      <button class="btn" id="quitNo" type="button" data-i18n="quit.no">続ける</button>
+      <button class="btn primary" id="quitYes" type="button" data-i18n="quit.yes">中断する</button>
     </div>
   </dialog>
 
@@ -556,7 +567,6 @@
           "share.title": "New record with rank S!",
           "share.body": "{stage}: {score} points, up from {old}. Share your result and challenge your friends!",
           "share.btn": "Share the result",
-          "share.later": "Not now",
           "share.text": "New record on NoteFlash! {stage}: rank S, {score} points. Can you read the notes faster?",
           "share.url": "https://ktkwmr.com/noteflash/",
           "share.copied": "Copied. Paste it anywhere to share.",
@@ -582,10 +592,10 @@
           "lv.2": "Treble clef, C4–C5 (white keys)",
           "lv.3": "Treble clef, C4–G5 (white keys)",
           "lv.4": "Treble clef with ledger lines, A3–C6 (white keys)",
-          "lv.5": "Bass clef, F2–C4 (white keys)",
-          "lv.6": "Treble or bass clef, with ledger lines (white keys)",
-          "lv.7": "Treble or bass clef; key signatures with 1 sharp or flat",
-          "lv.8": "Treble or bass clef; key signatures up to 3",
+          "lv.5": "Bass clef, around F: D3–A3 (white keys)",
+          "lv.6": "Bass clef, G2–C4 (white keys)",
+          "lv.7": "Treble or bass clef, with ledger lines (white keys)",
+          "lv.8": "Treble or bass clef; key signatures up to 2 sharps or flats",
           "lv.9": "Treble or bass clef; key signatures up to 4; some accidentals",
           "lv.10": "Grand staff, E2–C6; key signatures up to 5; accidentals with ♮",
           "play.time": "Time left",
@@ -600,9 +610,12 @@
           "play.stage": "{mode} · Lv{lv}",
           "play.stageHard": "{mode} · HARD Lv{lv}",
           "play.weak": "Weak-note practice",
-          "play.quitConfirm": "Press × again to quit",
+          "quit.title": "Quit the game?",
+          "quit.body": "Your score in this game will not be recorded.",
+          "quit.no": "Keep playing",
+          "quit.yes": "Quit",
           "kb.label": "Piano keyboard",
-          "kb.keys": "Computer keys: <kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>K</kbd> play C4–C5",
+          "kb.keys": "Computer keys: <kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>J</kbd> play C4–B4",
           "key.name": "{name}",
           "staff.label": "A staff with the notes to name",
           "result.title": "Result",
@@ -679,7 +692,7 @@
           "rec.empty": "No records yet.",
           "intro.title": "Note reading game: name the notes on the staff with a piano keyboard",
           "intro.body": "<p>NoteFlash is a free game for learning to read music. A note appears on the staff; press the matching piano key before the time bar runs out. In the 2-note and 3-note modes, chords appear and you press every key. Answers count by note name, in any octave, so C♯ and D♭ are the same key.</p>\n        <p>Ten levels take you, one small step at a time, from the five notes around middle C to ledger lines, the bass clef, key signatures with up to five sharps or flats, and the grand staff. Clear a level with rank A or S to open the next one; clear Level 10 to unlock HARD, with less time and no hints.</p>\n        <p>The keys can show note names in many ways: C D E, Do Re Mi, ドレミ, 도레미, German (H), До Ре Ми, movable Do, numbers (jianpu), and sargam. Your records show which notes you miss most, and weak-note practice gives you more of them.</p>\n        <p>It runs in the browser on phones, tablets, and computers. No sign-up; your records stay in your browser.</p>",
-          "help.body": "<li><b>Answer</b> – A note appears on the staff. Press its key on the piano before the bar runs out. Any octave is right: the answer is the note name.</li>\n        <li><b>2 notes, 3 notes</b> – Press each key of the chord, in any order. A pressed key stays selected; press it again to unselect. The answer is checked when you have selected as many keys as there are notes.</li>\n        <li><b>Score</b> – 100 points for a right answer, plus 1 point for each 0.1 second left. From 3 right answers in a row ×1.5, from 6 in a row ×2.</li>\n        <li><b>Rank</b> – S: all right, and fast (on average within 40% of the time). A: 8 or more. B: 6 or more. C: fewer. A or S clears the level and opens the next one.</li>\n        <li><b>HARD</b> – Clear Level 10 of a mode to unlock its HARD levels: less time, no hints, no colours.</li>\n        <li><b>Settings</b> – Key labels (C D E, Do Re Mi, ドレミ, numbers …), hints, colours, volume. On a computer, the keys A W S E D F T G Y H U J K play C4 to C5.</li>",
+          "help.body": "<li><b>Answer</b> – A note appears on the staff. Press its key on the piano before the bar runs out. Any octave is right: the answer is the note name.</li>\n        <li><b>2 notes, 3 notes</b> – Press each key of the chord, in any order. A pressed key stays selected; press it again to unselect. The answer is checked when you have selected as many keys as there are notes.</li>\n        <li><b>Score</b> – 100 points for a right answer, plus 1 point for each 0.1 second left. From 3 right answers in a row ×1.5, from 6 in a row ×2.</li>\n        <li><b>Rank</b> – S: all right, and fast (on average within 40% of the time). A: 8 or more. B: 6 or more. C: fewer. A or S clears the level and opens the next one.</li>\n        <li><b>HARD</b> – Clear Level 10 of a mode to unlock its HARD levels: less time, no hints, no colours.</li>\n        <li><b>Settings</b> – Key labels (C D E, Do Re Mi, ドレミ, numbers …), hints, colours, volume. On a computer, the keys A W S E D F T G Y H U J play C4 to B4.</li>",
           "privacy.body": "<li><b>No accounts, nothing uploaded</b> – The game runs in your browser. Your answers are not sent anywhere.</li>\n        <li><b>Saved in your browser</b> – Your settings, best scores, and how often you missed each note are saved in this browser (localStorage) so they are there next time. “Reset all records” in Settings removes the records; clearing this site's data in your browser removes everything.</li>\n        <li><b>Server logs and page views</b> – This site is hosted on Cloudflare. Standard access logs (such as IP address, time, and the requested page) are kept for operation and security. Cloudflare Web Analytics counts page views without cookies (the page URL, referrer, browser information, and page load time).</li>\n        <li><b>Contact</b> – Questions and feedback: <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>.</li>\n        <li><b>Full policy</b> – See the <a href=\"/noteflash/privacy/\" target=\"_blank\" rel=\"noopener\">privacy policy</a> and <a href=\"/noteflash/about/\" target=\"_blank\" rel=\"noopener\">about this site</a>.</li>",
           "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT License</a> · Music symbols from Bravura (SIL Open Font License) · <a href=\"/noteflash/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>",
           "foot.meta": "<span>NoteFlash · © 2026 ktkwmr</span>\n        <a href=\"/noteflash/privacy/\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>\n        <a href=\"/noteflash/about/\" target=\"_blank\" rel=\"noopener\">About this site</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash\" target=\"_blank\" rel=\"noopener\">Source code on GitHub</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">Feedback</a>\n        <a href=\"https://ktkwmr.com/\" target=\"_blank\" rel=\"noopener\">More apps by ktkwmr</a>",
@@ -702,7 +715,6 @@
           "share.title": "S ランクで新記録！",
           "share.body": "{stage}：{score}点（これまでのベスト {old}点）。結果をシェアして、友だちにも挑戦してもらいましょう！",
           "share.btn": "結果をシェアする",
-          "share.later": "あとで",
           "share.text": "NoteFlash の「{stage}」で S ランク・{score}点の新記録！ 譜読みの速さ、あなたも挑戦してみて",
           "share.url": "https://ktkwmr.com/noteflash/ja/",
           "share.copied": "コピーしました。貼り付けてシェアしてください。",
@@ -728,10 +740,10 @@
           "lv.2": "ト音記号、C4〜C5（白鍵）",
           "lv.3": "ト音記号、C4〜G5（白鍵）",
           "lv.4": "加線ありのト音記号、A3〜C6（白鍵）",
-          "lv.5": "ヘ音記号、F2〜C4（白鍵）",
-          "lv.6": "ト音記号またはヘ音記号、加線あり（白鍵）",
-          "lv.7": "ト音記号またはヘ音記号。調号は♯・♭ 1個",
-          "lv.8": "ト音記号またはヘ音記号。調号は3個まで",
+          "lv.5": "ヘ音記号、ファのまわり D3〜A3（白鍵）",
+          "lv.6": "ヘ音記号、G2〜C4（白鍵）",
+          "lv.7": "ト音記号またはヘ音記号、加線あり（白鍵）",
+          "lv.8": "ト音記号またはヘ音記号。調号は♯・♭ 2個まで",
           "lv.9": "ト音記号またはヘ音記号。調号は4個まで、臨時記号が少し",
           "lv.10": "大譜表、E2〜C6。調号は5個まで、♮ を含む臨時記号",
           "play.time": "残り時間",
@@ -746,9 +758,12 @@
           "play.stage": "{mode} · Lv{lv}",
           "play.stageHard": "{mode} · HARD Lv{lv}",
           "play.weak": "苦手練習",
-          "play.quitConfirm": "もう一度 × を押すとやめます",
+          "quit.title": "ゲームを中断しますか？",
+          "quit.body": "このゲームのスコアは記録されません。",
+          "quit.no": "続ける",
+          "quit.yes": "中断する",
           "kb.label": "ピアノの鍵盤",
-          "kb.keys": "パソコンのキー：<kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>K</kbd> で C4〜C5",
+          "kb.keys": "パソコンのキー：<kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>J</kbd> で C4〜B4",
           "key.name": "{name}",
           "staff.label": "答える音符が書かれた五線譜",
           "result.title": "結果",
@@ -825,7 +840,7 @@
           "rec.empty": "まだ記録がありません。",
           "intro.title": "譜読み練習ゲーム｜五線譜の音符をピアノの鍵盤で答える",
           "intro.body": "<p>NoteFlash（ノートフラッシュ）は、楽譜を読む練習をする無料のゲームです。五線譜に音符が出たら、時間のバーがなくなる前に、ピアノの同じ音の鍵盤を押します。2音・3音のモードでは和音が出るので、すべての音の鍵盤を押します。答えは音名で判定するので、オクターブは問いません。C♯ と D♭ は同じ鍵盤です。</p>\n        <p>レベルは10段階。真ん中のドのまわりの5音から始まり、加線、ヘ音記号、♯・♭ が5個までの調号、大譜表へと少しずつ進みます。A ランク以上でクリアすると次のレベルが開き、Lv10 をクリアすると、時間が短くヒントのない HARD が出現します。</p>\n        <p>鍵盤には、ドレミ・C D E・Do Re Mi・도레미・ドイツ式（H）・До Ре Ми・移動ド・数字譜・サルガムなどの音名を表示できます。記録の画面では苦手な音がひと目でわかり、苦手練習ではその音が多く出ます。</p>\n        <p>スマホ・タブレット・パソコンのブラウザで遊べます。登録は不要で、記録はブラウザの中にだけ保存されます。</p>",
-          "help.body": "<li><b>答え方</b> – 五線譜に音符が出ます。バーがなくなる前に、その音の鍵盤を押します。答えは音名なので、どのオクターブの鍵盤でも正解です。</li>\n        <li><b>2音・3音</b> – 和音のすべての音の鍵盤を、好きな順番で押します。押した鍵盤は選択されたままになり、もう一度押すと解除できます。音符の数だけ選ぶと判定します。</li>\n        <li><b>スコア</b> – 正解で100点、残り時間0.1秒ごとに1点を足します。3問連続正解から×1.5、6問連続から×2。</li>\n        <li><b>ランク</b> – S：全問正解で、平均回答時間が制限時間の40%以内。A：8問以上。B：6問以上。C：それ未満。A 以上でクリアになり、次のレベルが開きます。</li>\n        <li><b>HARD</b> – あるモードの Lv10 をクリアすると、そのモードの HARD が出現します。時間が短く、ヒントや色分けは使えません。</li>\n        <li><b>設定</b> – 鍵盤のラベル（ドレミ・C D E・数字譜など）、ヒント、色分け、音量。パソコンでは A W S E D F T G Y H U J K のキーで C4〜C5 を弾けます。</li>",
+          "help.body": "<li><b>答え方</b> – 五線譜に音符が出ます。バーがなくなる前に、その音の鍵盤を押します。答えは音名なので、どのオクターブの鍵盤でも正解です。</li>\n        <li><b>2音・3音</b> – 和音のすべての音の鍵盤を、好きな順番で押します。押した鍵盤は選択されたままになり、もう一度押すと解除できます。音符の数だけ選ぶと判定します。</li>\n        <li><b>スコア</b> – 正解で100点、残り時間0.1秒ごとに1点を足します。3問連続正解から×1.5、6問連続から×2。</li>\n        <li><b>ランク</b> – S：全問正解で、平均回答時間が制限時間の40%以内。A：8問以上。B：6問以上。C：それ未満。A 以上でクリアになり、次のレベルが開きます。</li>\n        <li><b>HARD</b> – あるモードの Lv10 をクリアすると、そのモードの HARD が出現します。時間が短く、ヒントや色分けは使えません。</li>\n        <li><b>設定</b> – 鍵盤のラベル（ドレミ・C D E・数字譜など）、ヒント、色分け、音量。パソコンでは A W S E D F T G Y H U J のキーで C4〜B4 を弾けます。</li>",
           "privacy.body": "<li><b>アカウントなし・送信なし</b> – ゲームはブラウザの中で動きます。答えた内容はどこにも送られません。</li>\n        <li><b>ブラウザに保存するもの</b> – 設定、ベストスコア、音ごとのミスの回数を、次回のためにこのブラウザ（localStorage）に保存します。設定の「記録をすべてリセット」で記録を消せます。ブラウザの設定でこのサイトのデータを消すと、すべて消えます。</li>\n        <li><b>サーバーのログと閲覧数</b> – このサイトは Cloudflare で配信しています。運用とセキュリティのために、通常のアクセスログ（IP アドレス、日時、リクエストしたページなど）が記録されます。Cloudflare Web Analytics が Cookie を使わずに閲覧数を数えます（ページの URL、参照元、ブラウザの情報、ページの読み込み時間）。</li>\n        <li><b>お問い合わせ</b> – 質問やご意見は <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a> へ。</li>\n        <li><b>詳しくは</b> – <a href=\"/noteflash/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>と<a href=\"/noteflash/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>をご覧ください。</li>",
           "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT ライセンス</a> · 音楽記号は Bravura（SIL Open Font License）から · <a href=\"/noteflash/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>",
           "foot.meta": "<span>NoteFlash · © 2026 ktkwmr</span>\n        <a href=\"/noteflash/ja/privacy/\" target=\"_blank\" rel=\"noopener\">プライバシーポリシー</a>\n        <a href=\"/noteflash/ja/about/\" target=\"_blank\" rel=\"noopener\">運営者情報</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash\" target=\"_blank\" rel=\"noopener\">ソースコード（GitHub）</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">ご意見・不具合の報告</a>\n        <a href=\"https://ktkwmr.com/ja/\" target=\"_blank\" rel=\"noopener\">ktkwmr のほかのアプリ</a>",
@@ -848,7 +863,6 @@
           "share.title": "S 등급 신기록!",
           "share.body": "{stage}: {score}점 (이전 최고 {old}점). 결과를 공유하고 친구들에게도 도전해 보라고 하세요!",
           "share.btn": "결과 공유하기",
-          "share.later": "나중에",
           "share.text": "NoteFlash ‘{stage}’에서 S 등급 {score}점 신기록! 악보 읽기 속도, 당신도 도전해 보세요",
           "share.url": "https://ktkwmr.com/noteflash/ko/",
           "share.copied": "복사했습니다. 붙여 넣어 공유하세요.",
@@ -874,10 +888,10 @@
           "lv.2": "높은음자리표, C4~C5 (흰건반)",
           "lv.3": "높은음자리표, C4~G5 (흰건반)",
           "lv.4": "덧줄이 있는 높은음자리표, A3~C6 (흰건반)",
-          "lv.5": "낮은음자리표, F2~C4 (흰건반)",
-          "lv.6": "높은음자리표 또는 낮은음자리표, 덧줄 포함 (흰건반)",
-          "lv.7": "높은음자리표 또는 낮은음자리표. 조표는 ♯·♭ 1개",
-          "lv.8": "높은음자리표 또는 낮은음자리표. 조표 3개까지",
+          "lv.5": "낮은음자리표, 파 주변 D3~A3 (흰건반)",
+          "lv.6": "낮은음자리표, G2~C4 (흰건반)",
+          "lv.7": "높은음자리표 또는 낮은음자리표, 덧줄 포함 (흰건반)",
+          "lv.8": "높은음자리표 또는 낮은음자리표. 조표는 ♯·♭ 2개까지",
           "lv.9": "높은음자리표 또는 낮은음자리표. 조표 4개까지, 임시표 조금",
           "lv.10": "큰보표, E2~C6. 조표 5개까지, ♮를 포함한 임시표",
           "play.time": "남은 시간",
@@ -892,9 +906,12 @@
           "play.stage": "{mode} · Lv{lv}",
           "play.stageHard": "{mode} · HARD Lv{lv}",
           "play.weak": "약한 음 연습",
-          "play.quitConfirm": "× 를 한 번 더 누르면 그만둡니다",
+          "quit.title": "게임을 중단할까요?",
+          "quit.body": "이 게임의 점수는 기록되지 않습니다.",
+          "quit.no": "계속하기",
+          "quit.yes": "중단하기",
           "kb.label": "피아노 건반",
-          "kb.keys": "컴퓨터 키: <kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>K</kbd> 로 C4~C5",
+          "kb.keys": "컴퓨터 키: <kbd>A</kbd><kbd>W</kbd><kbd>S</kbd><kbd>E</kbd><kbd>D</kbd> … <kbd>J</kbd> 로 C4~B4",
           "key.name": "{name}",
           "staff.label": "맞힐 음표가 그려진 오선보",
           "result.title": "결과",
@@ -971,7 +988,7 @@
           "rec.empty": "아직 기록이 없습니다.",
           "intro.title": "악보 읽기 연습 게임 | 오선보의 음표를 피아노 건반으로 맞히기",
           "intro.body": "<p>NoteFlash(노트플래시)는 악보 읽기를 연습하는 무료 게임입니다. 오선보에 음표가 나오면 시간 막대가 다 줄기 전에 같은 음의 피아노 건반을 누르세요. 2음·3음 모드에서는 화음이 나오므로 모든 음의 건반을 누릅니다. 답은 음이름으로 판정하므로 옥타브는 상관없고, C♯과 D♭은 같은 건반입니다.</p>\n        <p>레벨은 10단계. 가운데 도 주변의 다섯 음에서 시작해 덧줄, 낮은음자리표, ♯·♭이 5개까지인 조표, 큰보표로 조금씩 나아갑니다. A 랭크 이상으로 클리어하면 다음 레벨이 열리고, Lv10을 클리어하면 시간이 짧고 힌트가 없는 HARD가 등장합니다.</p>\n        <p>건반에는 도레미·C D E·Do Re Mi·ドレミ·독일식(H)·До Ре Ми·이동도·숫자보·사르감 등의 음이름을 표시할 수 있습니다. 기록 화면에서 약한 음을 한눈에 볼 수 있고, 약한 음 연습에서는 그 음이 많이 나옵니다.</p>\n        <p>휴대폰·태블릿·컴퓨터의 브라우저에서 할 수 있습니다. 가입이 필요 없고, 기록은 브라우저 안에만 저장됩니다.</p>",
-          "help.body": "<li><b>답하는 법</b> – 오선보에 음표가 나옵니다. 막대가 다 줄기 전에 그 음의 건반을 누르세요. 답은 음이름이므로 어느 옥타브의 건반이든 정답입니다.</li>\n        <li><b>2음·3음</b> – 화음의 모든 음의 건반을 원하는 순서로 누르세요. 누른 건반은 선택된 채로 남고, 한 번 더 누르면 해제됩니다. 음표 수만큼 고르면 판정합니다.</li>\n        <li><b>점수</b> – 정답이면 100점에, 남은 시간 0.1초마다 1점을 더합니다. 3문제 연속 정답부터 ×1.5, 6문제 연속부터 ×2.</li>\n        <li><b>랭크</b> – S: 모두 정답이고 평균 응답 시간이 제한 시간의 40% 이내. A: 8문제 이상. B: 6문제 이상. C: 그 미만. A 이상이면 클리어이고 다음 레벨이 열립니다.</li>\n        <li><b>HARD</b> – 한 모드의 Lv10을 클리어하면 그 모드의 HARD가 등장합니다. 시간이 짧고 힌트와 색깔 힌트를 쓸 수 없습니다.</li>\n        <li><b>설정</b> – 건반 표시(도레미·C D E·숫자보 등), 힌트, 색깔, 음량. 컴퓨터에서는 A W S E D F T G Y H U J K 키로 C4~C5를 칠 수 있습니다.</li>",
+          "help.body": "<li><b>답하는 법</b> – 오선보에 음표가 나옵니다. 막대가 다 줄기 전에 그 음의 건반을 누르세요. 답은 음이름이므로 어느 옥타브의 건반이든 정답입니다.</li>\n        <li><b>2음·3음</b> – 화음의 모든 음의 건반을 원하는 순서로 누르세요. 누른 건반은 선택된 채로 남고, 한 번 더 누르면 해제됩니다. 음표 수만큼 고르면 판정합니다.</li>\n        <li><b>점수</b> – 정답이면 100점에, 남은 시간 0.1초마다 1점을 더합니다. 3문제 연속 정답부터 ×1.5, 6문제 연속부터 ×2.</li>\n        <li><b>랭크</b> – S: 모두 정답이고 평균 응답 시간이 제한 시간의 40% 이내. A: 8문제 이상. B: 6문제 이상. C: 그 미만. A 이상이면 클리어이고 다음 레벨이 열립니다.</li>\n        <li><b>HARD</b> – 한 모드의 Lv10을 클리어하면 그 모드의 HARD가 등장합니다. 시간이 짧고 힌트와 색깔 힌트를 쓸 수 없습니다.</li>\n        <li><b>설정</b> – 건반 표시(도레미·C D E·숫자보 등), 힌트, 색깔, 음량. 컴퓨터에서는 A W S E D F T G Y H U J 키로 C4~B4를 칠 수 있습니다.</li>",
           "privacy.body": "<li><b>계정 없음, 전송 없음</b> – 게임은 브라우저 안에서 동작합니다. 답한 내용은 어디에도 보내지 않습니다.</li>\n        <li><b>브라우저에 저장하는 것</b> – 설정, 최고 점수, 음별 오답 횟수를 다음을 위해 이 브라우저(localStorage)에 저장합니다. 설정의 「기록 모두 초기화」로 기록을 지울 수 있고, 브라우저 설정에서 이 사이트의 데이터를 지우면 모두 지워집니다.</li>\n        <li><b>서버 로그와 조회 수</b> – 이 사이트는 Cloudflare에서 제공합니다. 운영과 보안을 위해 일반적인 접속 기록(IP 주소, 시각, 요청한 페이지 등)이 남습니다. Cloudflare Web Analytics가 쿠키 없이 조회 수를 셉니다(페이지 URL, 참조 페이지, 브라우저 정보, 페이지 로드 시간).</li>\n        <li><b>문의</b> – 질문과 의견은 <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>로 보내 주세요.</li>\n        <li><b>자세히</b> – <a href=\"/noteflash/ko/privacy/\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>과 <a href=\"/noteflash/ko/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>를 보세요.</li>",
           "about.license": "© 2026 ktkwmr · <a href=\"https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">MIT 라이선스</a> · 음악 기호는 Bravura(SIL Open Font License)에서 · <a href=\"/noteflash/ko/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>",
           "foot.meta": "<span>NoteFlash · © 2026 ktkwmr</span>\n        <a href=\"/noteflash/ko/privacy/\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>\n        <a href=\"/noteflash/ko/about/\" target=\"_blank\" rel=\"noopener\">운영자 정보</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash\" target=\"_blank\" rel=\"noopener\">소스 코드 (GitHub)</a>\n        <a href=\"https://github.com/ktkwmr/NoteFlash/issues\" target=\"_blank\" rel=\"noopener\">의견·버그 신고</a>\n        <a href=\"https://ktkwmr.com/\" target=\"_blank\" rel=\"noopener\">ktkwmr의 다른 앱</a>",
@@ -1139,7 +1156,7 @@
         if (!questions.length) return;
         play = Object.assign({}, opts, {
           questions, i: -1, q: null, run: SC.newRun(), limit: SC.timeLimit(opts.mode, opts.hard),
-          selected: [], locked: true, t0: 0, log: [], timer: null, raf: 0, quitArmed: false,
+          selected: [], locked: true, t0: 0, log: [], timer: null, raf: 0, pause: null,
         });
         show("scrPlay");
         $("stageName").textContent =
@@ -1231,17 +1248,45 @@
         clearTimeout(play.timer); cancelAnimationFrame(play.raf);
         play.locked = true;
       }
-      $("quitBtn").addEventListener("click", () => {
-        if (!play) { show("scrTitle"); return; }
-        // Two presses, so a stray tap does not end the game (no confirm(): it does nothing in some frames)
-        if (!play.quitArmed) {
-          play.quitArmed = true; $("playMsg").textContent = t("play.quitConfirm");
-          setTimeout(() => { if (play) { play.quitArmed = false; $("playMsg").textContent = ""; } }, 2500);
-          return;
-        }
+      // × asks first (a stray tap does not end the game); the clock stops while the question is open
+      function pauseGame() {
+        clearTimeout(play.timer); cancelAnimationFrame(play.raf);
+        play.pause = { at: performance.now(), locked: play.locked };
+        play.locked = true;
+      }
+      function resumeGame() {
+        if (!play || !play.pause) return;
+        const p = play.pause; play.pause = null;
+        play.t0 += performance.now() - p.at;
+        play.locked = p.locked;
+        if (!play.locked) tick();
+        else if (!$("ready").hidden) play.timer = setTimeout(() => { $("ready").hidden = true; nextQuestion(); }, 600);
+        else play.timer = setTimeout(nextQuestion, C.NEXT_AFTER_CORRECT);
+      }
+      function quitGame() {
         stopGame(); STO.save(data);
         const kind = play.kind; play = null;
         show(kind === "stage" ? "scrStages" : kind === "weak" ? "scrRecords" : "scrTitle");
+      }
+      const quitDlg = $("quitDlg");
+      $("quitBtn").addEventListener("click", () => {
+        if (!play) { show("scrTitle"); return; }
+        if (play.pause || quitDlg.open) return;
+        if (typeof quitDlg.showModal !== "function") { quitGame(); return; }
+        pauseGame();
+        quitDlg.returnValue = "";
+        quitDlg.showModal(); $("quitNo").focus();
+      });
+      $("quitNo").addEventListener("click", () => quitDlg.close("no"));
+      $("quitYes").addEventListener("click", () => { if (play) quitGame(); quitDlg.close("yes"); });
+      quitDlg.addEventListener("click", (e) => {
+        const r = quitDlg.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) quitDlg.close("no");
+      });
+      // "Keep playing", Esc, and a tap outside: the game goes on ("Quit" has already ended it)
+      quitDlg.addEventListener("close", () => {
+        if (!play) return;
+        resumeGame(); $("quitBtn").focus();
       });
 
       function finishGame() {
@@ -1347,7 +1392,7 @@
         try { await navigator.clipboard.writeText(shareData.text + " " + shareData.url); msg.textContent = t("share.copied"); }
         catch (e) { msg.textContent = t("share.failed"); }
       });
-      $("shareLater").addEventListener("click", () => $("shareDlg").close());
+      $("shareClose").addEventListener("click", () => $("shareDlg").close());
       $("shareDlg").addEventListener("close", () => { const b = $("retryBtn"); if (!$("scrResult").hidden) b.focus(); });
       $("shareDlg").addEventListener("click", (e) => {
         const r = $("shareDlg").getBoundingClientRect();
@@ -1378,8 +1423,8 @@
       $("toStagesBtn").addEventListener("click", () => show("scrStages", "scrTitle"));
       $("toHomeBtn").addEventListener("click", () => show("scrTitle"));
 
-      // Computer keys: A W S E D F T G Y H U J K = C4 … C5 (not while a menu or dialog is open, or in a form field)
-      const KEYMAP = { a: 60, w: 61, s: 62, e: 63, d: 64, f: 65, t: 66, g: 67, y: 68, h: 69, u: 70, j: 71, k: 72 };
+      // Computer keys: A W S E D F T G Y H U J = C4 … B4 (the keys on screen) (not while a menu or dialog is open, or in a form field)
+      const KEYMAP = { a: 60, w: 61, s: 62, e: 63, d: 64, f: 65, t: 66, g: 67, y: 68, h: 69, u: 70, j: 71 };
       document.addEventListener("keydown", (e) => {
         if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing) return;
         if (!$("settingsMenu").hidden || document.querySelector("dialog[open]")) return;
