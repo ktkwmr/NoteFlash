@@ -10,7 +10,8 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { generateStage, mulberry32 } from "../../public/noteflash/generator.mjs";
+import { generateStage, missPractice, mulberry32 } from "../../public/noteflash/generator.mjs";
+import { TIME_LIMIT } from "../../public/noteflash/config.mjs";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const ROOT = fileURLToPath(new URL("../../public/", import.meta.url));
@@ -140,6 +141,23 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   ok((await page.textContent("#resRank")).trim() === "C", `${w}: Lv2 all wrong → C`);
   ok(!(await page.isVisible("#nextBtn")), `${w}: no next level after C`);
   ok((await page.locator(".review li.miss").count()) === 10, `${w}: 10 misses in the review`);
+  // Practice the missed notes: no time limit, the missed questions in random order, the same pool next time
+  const lv2 = generateStage(2, "single", mulberry32(SEED));
+  const seenBefore = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem("noteflash-state")).notes).reduce((a, s) => a + s.seen, 0));
+  ok(await page.isVisible("#missBtn"), `${w}: practice button after misses`);
+  await page.click("#missBtn");
+  await page.waitForSelector("#ready", { state: "hidden" });
+  ok(!(await page.isVisible("#timebar")) || (await page.evaluate(() => getComputedStyle(document.getElementById("timebar")).visibility)) === "hidden", `${w}: no time bar in practice`);
+  const hudQ = await page.textContent("#hudQ");
+  await page.waitForTimeout(Math.ceil(TIME_LIMIT.single.normal * 1000) + 500);
+  ok((await page.textContent("#hudQ")) === hudQ && (await page.isHidden("#verdict")), `${w}: no time-up in practice`);
+  const practice = missPractice(lv2.filter((q, i, a) => a.findIndex((x) => x.id === q.id) === i), mulberry32(SEED));
+  await playStage(page, practice, right);
+  ok(await page.evaluate(() => document.getElementById("scrResult").classList.contains("practice")) && !(await page.isVisible("#resRank")), `${w}: practice result without rank or score`);
+  ok((await page.textContent("#resCorrect")).trim() === "10/10", `${w}: practice 10/10`);
+  ok(await page.isVisible("#missBtn"), `${w}: the missed notes stay for the next practice`);
+  const seenAfter = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem("noteflash-state")).notes).reduce((a, s) => a + s.seen, 0));
+  ok(seenAfter === seenBefore, `${w}: practice does not change the note records`);
   if (w !== 1280) { await ctx.close(); ok(!errors.length, `${w}: no console errors ${errors.join(" | ")}`); continue; }
   // Lv1 again with a lower saved best: rank S and a new record → the congratulation dialog with sharing
   await page.evaluate(() => { const d = JSON.parse(localStorage.getItem("noteflash-state")); d.records["single-n-1"].score = 100; localStorage.setItem("noteflash-state", JSON.stringify(d)); });
@@ -191,9 +209,18 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   await page.locator('#heatGrid rect.k[data-midi="64"][data-staff="treble"]').first().click();
   ok((await page.textContent("#heatInfo")).includes("answers") || (await page.textContent("#heatInfo")).includes("not asked"), `${w}: heat map info`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/records-${w}.png`, fullPage: true });
-  // Weak practice runs
+  // Weak practice runs, without a time limit; × asks, then quits
   await page.click("#weakBtn");
   await page.waitForSelector("#scrPlay:not([hidden])");
+  await page.waitForSelector("#ready", { state: "hidden" });
+  ok((await page.evaluate(() => getComputedStyle(document.getElementById("timebar")).visibility)) === "hidden", `${w}: weak practice has no time bar`);
+  await page.click("#quitBtn"); await page.click("#quitYes");
+  ok(await page.isVisible("#scrRecords"), `${w}: quit weak practice`);
+  // In a stage, × asks and stops the clock while it asks
+  await page.locator("[data-back]:visible").click();
+  await page.click("#startBtn");
+  await page.locator(".tab", { hasText: "1 note" }).click();
+  await page.locator(".cell").first().click();
   await page.waitForSelector("#ready", { state: "hidden" });
   await page.click("#quitBtn");
   ok(await page.isVisible("#quitDlg"), `${w}: × asks before quitting`);
@@ -206,7 +233,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   await page.waitForTimeout(200);
   ok(b1 !== (await bar()), `${w}: the clock runs again`);
   await page.click("#quitBtn"); await page.click("#quitYes");
-  ok(await page.isVisible("#scrRecords"), `${w}: quit weak practice`);
+  ok(await page.isVisible("#scrStages"), `${w}: quit a stage`);
   // Records survive a reload
   await page.reload(); await page.waitForSelector("#startBtn");
   await page.click("#startBtn");

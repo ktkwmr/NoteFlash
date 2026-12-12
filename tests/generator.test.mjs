@@ -178,3 +178,18 @@ test("scale view: every note the game can ask, in the key", async () => {
     if (s) assert.ok(!excluded(s.step, s.alter), `${f} ${pc}`);
   }
 });
+
+test("missed-note practice: 10 questions from the pool, each once before any again, no repeat in a row", async () => {
+  const { missPractice } = await import("../public/noteflash/generator.mjs");
+  const rng = mulberry32(11);
+  const pool = generateStage(3, "single", mulberry32(1)).slice(0, 4);
+  for (let k = 0; k < 50; k++) {
+    const qs = missPractice(pool, rng);
+    assert.equal(qs.length, 10);
+    assert.equal(new Set(qs.slice(0, 4).map((q) => q.id)).size, 4, "every question in the first round");
+    for (let i = 1; i < qs.length; i++) assert.notEqual(qs[i].id, qs[i - 1].id);
+    assert.ok(qs.every((q) => pool.includes(q)));
+  }
+  assert.equal(missPractice([pool[0]], rng).length, 10);
+  assert.deepEqual(missPractice([], rng), []);
+});

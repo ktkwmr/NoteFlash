@@ -217,6 +217,10 @@
 
     /* Result */
     .result-top { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: center; }
+    #scaleBtn { flex-basis: 100%; }
+    /* Practice (no time limit): no score and no rank */
+    #scrResult.practice .big-rank, #scrResult.practice .res-score { display: none; }
+    #scrResult.practice .result-top { grid-template-columns: 1fr; }
     .big-rank { grid-row: span 3; font-size: 76px; line-height: 1; font-weight: 900; font-family: var(--mono); width: 1.2em; text-align: center; }
     .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px 16px; margin: 0; }
     .stats div { display: flex; flex-direction: column; }
@@ -404,7 +408,7 @@
           <div class="big-rank" id="resRank">A</div>
           <p class="sub" id="resStage"></p>
           <dl class="stats">
-            <div><dt data-i18n="result.score">Score</dt><dd id="resScore">0</dd></div>
+            <div class="res-score"><dt data-i18n="result.score">Score</dt><dd id="resScore">0</dd></div>
             <div><dt data-i18n="result.correct">Correct</dt><dd id="resCorrect">0/10</dd></div>
             <div><dt data-i18n="result.avg">Average time</dt><dd id="resAvg">0.0 s</dd></div>
             <div><dt data-i18n="result.combo">Best combo</dt><dd id="resCombo">0</dd></div>
@@ -414,6 +418,7 @@
         <div class="row">
           <button type="button" class="btn primary" id="retryBtn" data-i18n="result.retry">Play again</button>
           <button type="button" class="btn" id="nextBtn" data-i18n="result.next">Next level</button>
+          <button type="button" class="btn" id="missBtn" data-i18n="result.miss">Practice the missed notes</button>
           <button type="button" class="btn" id="toStagesBtn" data-i18n="result.stages">Stages</button>
           <button type="button" class="btn" id="toHomeBtn" data-i18n="result.home">Title</button>
           <button type="button" class="btn" id="scaleBtn" data-i18n="result.scale">See the notes on the keys</button>
@@ -492,7 +497,7 @@
         </div>
         <div class="field">
           <h3 data-i18n="rec.weak">Weak-note practice</h3>
-          <p class="sub" data-i18n="rec.weakNote">10 single notes, the ones you miss or answer slowly more often. Not recorded as a stage.</p>
+          <p class="sub" data-i18n="rec.weakNote">10 single notes, the ones you miss or answer slowly more often. No time limit; not recorded as a stage.</p>
           <div><button type="button" class="btn primary" id="weakBtn" data-i18n="rec.weakStart">Practice weak notes</button></div>
           <p class="msg-line" id="weakMsg"></p>
         </div>
@@ -674,6 +679,10 @@
           "play.stage": "{mode} · Lv{lv}",
           "play.stageHard": "{mode} · HARD Lv{lv}",
           "play.weak": "Weak-note practice",
+          "result.miss": "Practice the missed notes",
+          "play.miss": "Missed-note practice",
+          "play.untimed": "No time limit",
+          "play.correctCount": "{k} right",
           "quit.title": "Quit the game?",
           "quit.body": "Your score in this game will not be recorded.",
           "quit.no": "Keep playing",
@@ -747,7 +756,7 @@
           "set.resetDone": "All records were deleted.",
           "rec.title": "Records",
           "rec.weak": "Weak-note practice",
-          "rec.weakNote": "10 single notes, the ones you miss or answer slowly more often. Not recorded as a stage.",
+          "rec.weakNote": "10 single notes, the ones you miss or answer slowly more often. No time limit; not recorded as a stage.",
           "rec.weakStart": "Practice weak notes",
           "rec.weakNone": "Play a few stages first: there are no answers to learn from yet.",
           "rec.heat": "Weak notes by key",
@@ -841,6 +850,10 @@
           "play.stage": "{mode} · Lv{lv}",
           "play.stageHard": "{mode} · HARD Lv{lv}",
           "play.weak": "苦手練習",
+          "result.miss": "間違った音を練習",
+          "play.miss": "間違った音の練習",
+          "play.untimed": "時間制限なし",
+          "play.correctCount": "{k} 問正解",
           "quit.title": "ゲームを中断しますか？",
           "quit.body": "このゲームのスコアは記録されません。",
           "quit.no": "続ける",
@@ -914,7 +927,7 @@
           "set.resetDone": "記録をすべて消しました。",
           "rec.title": "記録",
           "rec.weak": "苦手練習",
-          "rec.weakNote": "ミスが多い音・答えるのが遅い音ほど多く出る、単音の10問。ステージの記録にはなりません。",
+          "rec.weakNote": "ミスが多い音・答えるのが遅い音ほど多く出る、単音の10問。時間制限なしで、ステージの記録にはなりません。",
           "rec.weakStart": "苦手な音を練習",
           "rec.weakNone": "先にいくつかのステージを遊んでください。まだ答えの記録がありません。",
           "rec.heat": "鍵盤ごとの苦手な音",
@@ -1008,6 +1021,10 @@
           "play.stage": "{mode} · Lv{lv}",
           "play.stageHard": "{mode} · HARD Lv{lv}",
           "play.weak": "약한 음 연습",
+          "result.miss": "틀린 음 연습하기",
+          "play.miss": "틀린 음 연습",
+          "play.untimed": "시간 제한 없음",
+          "play.correctCount": "{k}문제 정답",
           "quit.title": "게임을 중단할까요?",
           "quit.body": "이 게임의 점수는 기록되지 않습니다.",
           "quit.no": "계속하기",
@@ -1081,7 +1098,7 @@
           "set.resetDone": "기록을 모두 지웠습니다.",
           "rec.title": "기록",
           "rec.weak": "약한 음 연습",
-          "rec.weakNote": "자주 틀리거나 늦게 맞힌 음일수록 많이 나오는 단음 10문제. 스테이지 기록에는 남지 않습니다.",
+          "rec.weakNote": "자주 틀리거나 늦게 맞힌 음일수록 많이 나오는 단음 10문제. 시간 제한이 없고 스테이지 기록에는 남지 않습니다.",
           "rec.weakStart": "약한 음 연습하기",
           "rec.weakNone": "먼저 스테이지를 몇 번 해 보세요. 아직 답한 기록이 없습니다.",
           "rec.heat": "건반별 약한 음",
@@ -1273,17 +1290,22 @@
       function startGame(opts) {
         let questions;
         if (opts.kind === "weak") questions = G.generateWeak(data.notes, G.mulberry32((Math.random() * 2 ** 32) >>> 0));
+        else if (opts.kind === "miss") questions = G.missPractice(opts.pool, G.mulberry32((Math.random() * 2 ** 32) >>> 0));
         else questions = G.generateStage(opts.level, opts.mode, G.mulberry32((Math.random() * 2 ** 32) >>> 0));
         if (!questions.length) return;
         play = Object.assign({}, opts, {
           questions, i: -1, q: null, run: SC.newRun(), limit: SC.timeLimit(opts.mode, opts.hard),
           selected: [], locked: true, t0: 0, log: [], timer: null, raf: 0, pause: null,
+          // Practice (weak notes, missed notes) has no time limit (2026-12-12)
+          untimed: opts.kind !== "stage",
         });
         show("scrPlay");
         $("stageName").textContent =
-          opts.kind === "weak" ? t("play.weak") :
+          opts.kind === "weak" ? t("play.weak") : opts.kind === "miss" ? t("play.miss") :
           t(opts.hard ? "play.stageHard" : "play.stage", { mode: modeName(opts.mode), lv: opts.level });
-        $("hudScore").textContent = "0"; $("hudCombo").textContent = ""; $("playMsg").textContent = "";
+        $("hudScore").textContent = play.untimed ? "" : "0"; $("hudCombo").textContent = ""; $("playMsg").textContent = play.untimed ? t("play.untimed") : "";
+        $("timebar").style.visibility = play.untimed ? "hidden" : "";
+        $("timefill").style.transform = "scaleX(1)"; $("timebar").classList.remove("low");
         $("quitBtn").setAttribute("aria-label", t("play.quit"));
         kb.clear(); fitKeyboard();
         $("ready").textContent = t("play.ready"); $("ready").hidden = false;
@@ -1306,7 +1328,7 @@
         tick();
       }
       function tick() {
-        if (!play || play.locked) return;
+        if (!play || play.locked || play.untimed) return;
         const el = (performance.now() - play.t0) / 1000;
         const left = Math.max(0, play.limit - el);
         const frac = left / play.limit;
@@ -1337,16 +1359,18 @@
         const q = play.q;
         play.locked = true;
         cancelAnimationFrame(play.raf);
-        const time = timeout ? play.limit : Math.min(play.limit, (performance.now() - play.t0) / 1000);
+        const el = (performance.now() - play.t0) / 1000;
+        const time = timeout ? play.limit : play.untimed ? el : Math.min(play.limit, el);
         const correct = !timeout && G.isCorrect(q, play.selected);
-        const pts = SC.answer(play.run, { correct, time, limit: play.limit });
-        // Statistics per note (every note of the question)
-        q.notes.forEach((n) => {
+        const pts = SC.answer(play.run, { correct, time, limit: play.untimed ? Math.max(time, 0.001) : play.limit });
+        // Statistics per note (every note of the question). Not from practice: without a time limit
+        // the times say nothing about speed
+        if (!play.untimed) q.notes.forEach((n) => {
           const miss = timeout || !play.selected.includes(n.pc) || !correct;
           STO.addNoteStat(data, G.statKey(q.staff, n), { miss, time, limit: play.limit });
         });
         play.log.push({ q, picked: play.selected.slice(), correct, time, timeout });
-        $("hudScore").textContent = String(play.run.score);
+        $("hudScore").textContent = play.untimed ? t("play.correctCount", { k: play.run.correct }) : String(play.run.score);
         const streak = play.run.streak, mult = SC.comboMultiplier(streak);
         $("hudCombo").textContent = streak >= 2 ? t("play.combo", { n: streak, m: mult }) : "";
         const pcs = q.notes.map((n) => n.pc);
@@ -1387,7 +1411,7 @@
       function quitGame() {
         stopGame(); STO.save(data);
         const kind = play.kind; play = null;
-        show(kind === "stage" ? "scrStages" : kind === "weak" ? "scrRecords" : "scrTitle");
+        show(kind === "stage" || kind === "miss" ? "scrStages" : kind === "weak" ? "scrRecords" : "scrTitle");
       }
       const quitDlg = $("quitDlg");
       $("quitBtn").addEventListener("click", () => {
@@ -1410,6 +1434,7 @@
         resumeGame(); $("quitBtn").focus();
       });
 
+      function uniqueById(qs) { const seen = new Set(); return qs.filter((q) => !seen.has(q.id) && seen.add(q.id)); }
       function finishGame() {
         stopGame();
         const g = play;
@@ -1440,7 +1465,8 @@
         $("resCombo").textContent = String(res.bestCombo);
         const bx = $("resBadges"); bx.textContent = "";
         badges.forEach(([cls, text]) => { const s = document.createElement("li"); s.className = "badge " + cls; s.textContent = text; bx.appendChild(s); });
-        if ((opened.hard || opened.level || res.rank === "S") && !shareInfo) AU.sfxFanfare(); // with shareInfo, the dialog plays it
+        $("scrResult").classList.toggle("practice", g.untimed);
+        if ((opened.hard || opened.level || (res.rank === "S" && !g.untimed)) && !shareInfo) AU.sfxFanfare(); // with shareInfo, the dialog plays it
         const hasNext = g.kind === "stage" && C.LEVEL_IDS.includes(g.level + 1) && SC.isUnlocked(data.records, g.mode, g.hard, g.level + 1);
         $("nextBtn").hidden = !hasNext;
         $("scaleBtn").onclick = () => openScale(g, "scrResult");
@@ -1449,7 +1475,15 @@
         $("retryBtn").classList.toggle("primary", !hasNext);
         if (hasNext) $("retryBtn").before($("nextBtn")); else $("retryBtn").after($("nextBtn"));
         $("toStagesBtn").hidden = g.kind !== "stage";
-        $("retryBtn").onclick = () => { AU.ensureAudio(); startGame({ kind: g.kind, mode: g.mode, level: g.level, hard: g.hard }); };
+        $("retryBtn").onclick = () => { AU.ensureAudio(); startGame({ kind: g.kind, mode: g.mode, level: g.level, hard: g.hard, pool: g.pool }); };
+        // The missed questions of this game (of a missed-note practice: its own pool, so a right answer
+        // does not take a question out of the next practice)
+        const missPool = g.kind === "miss" ? g.pool : uniqueById(g.log.filter((e) => !e.correct).map((e) => e.q));
+        $("missBtn").hidden = !missPool.length;
+        // After a missed-note practice, "Practice the missed notes" is the way on ("Play again" would be the same)
+        if (g.kind === "miss") { $("retryBtn").hidden = true; $("missBtn").classList.add("primary"); $("retryBtn").before($("missBtn")); }
+        else { $("retryBtn").hidden = false; $("missBtn").classList.remove("primary"); $("retryBtn").after($("missBtn")); if (hasNext) $("retryBtn").before($("nextBtn")); }
+        $("missBtn").onclick = () => { AU.ensureAudio(); startGame({ kind: "miss", mode: g.mode, level: g.level, hard: g.hard, pool: missPool }); };
         $("nextBtn").onclick = () => { AU.ensureAudio(); startGame({ kind: "stage", mode: g.mode, level: g.level + 1, hard: g.hard }); };
         if (opened.hard) { ui.mode = g.mode; }
         renderReview(g);
@@ -1905,7 +1939,7 @@
       });
       // A game in the background does not keep running (the timer would run out unseen)
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden && play && !play.locked) { stopGame(); STO.save(data); const kind = play.kind; play = null; show(kind === "stage" ? "scrStages" : "scrTitle"); }
+        if (document.hidden && play && !play.locked && !play.untimed) { stopGame(); STO.save(data); const kind = play.kind; play = null; show(kind === "stage" ? "scrStages" : "scrTitle"); }
       });
 
       // ---------- Start ----------

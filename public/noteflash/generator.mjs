@@ -187,6 +187,22 @@ export function generateWeak(stats, rng, n = QUESTIONS) {
   return out;
 }
 
+// Practice of missed questions (the result screen's "Practice the missed notes"): n questions from the
+// pool, in random order. Every question of the pool comes once before any comes again (rounds of a
+// shuffled pool), and the same question is not asked twice in a row when the pool has more than one.
+// The pool stays the same for the next practice: answering right does not take a question out.
+export function missPractice(pool, rng, n = QUESTIONS) {
+  if (!pool || !pool.length) return [];
+  const out = [];
+  while (out.length < n) {
+    const round = pool.slice();
+    for (let i = round.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [round[i], round[j]] = [round[j], round[i]]; }
+    if (out.length && round.length > 1 && round[0].id === out[out.length - 1].id) round.push(round.shift());
+    out.push(...round);
+  }
+  return out.slice(0, n);
+}
+
 // The pitch to sound for a pressed key. The keyboard has only one or two octaves from C4 and answers count in
 // any octave, so a key that is a note of the question sounds at the height written on the staff
 // (C5 on the staff + the C4 key → C5); any other key sounds as itself.
