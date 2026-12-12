@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/noteflash/icons/icon.svg" />
   <link rel="apple-touch-icon" href="/noteflash/icons/apple-touch-icon.png" />
   <title>NoteFlash 자주 묻는 질문: 옥타브·소리·기록·레벨 | NoteFlash</title>
-  <meta name="description" content="악보 읽기 게임 NoteFlash의 자주 묻는 질문. 옥타브가 달라도 정답인지, 소리가 나지 않을 때, 기록 저장 위치, 레벨과 HARD 여는 법, 건반 도레미 표시, 오프라인 사용." />
+  <meta name="description" content="악보 읽기 게임 NoteFlash의 자주 묻는 질문. 옥타브가 달라도 정답인지, 소리 없이 할 수 있는지, 소리가 나지 않을 때, 기록 저장 위치, 레벨 여는 법, 건반 도레미 표시, 오프라인 사용." />
   <link rel="canonical" href="https://ktkwmr.com/noteflash/ko/faq/" />
   <link rel="alternate" hreflang="en" href="https://ktkwmr.com/noteflash/faq/" />
   <link rel="alternate" hreflang="ja" href="https://ktkwmr.com/noteflash/ja/faq/" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="NoteFlash" />
   <meta property="og:title" content="NoteFlash 자주 묻는 질문: 옥타브·소리·기록·레벨" />
-  <meta property="og:description" content="악보 읽기 게임 NoteFlash의 자주 묻는 질문. 옥타브가 달라도 정답인지, 소리가 나지 않을 때, 기록 저장 위치, 레벨과 HARD 여는 법, 건반 도레미 표시, 오프라인 사용." />
+  <meta property="og:description" content="악보 읽기 게임 NoteFlash의 자주 묻는 질문. 옥타브가 달라도 정답인지, 소리 없이 할 수 있는지, 소리가 나지 않을 때, 기록 저장 위치, 레벨 여는 법, 건반 도레미 표시, 오프라인 사용." />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
@@ -59,6 +59,14 @@
       },
       {
         "@type": "Question",
+        "name": "소리 없이도 할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "할 수 있습니다. 음표와 건반이 모두 화면에 나오므로 소리를 꺼도 똑같이 할 수 있습니다. 설정에서 음량을 0으로 하면 소리가 전혀 나지 않습니다(iPhone 무음 모드에서도 울리지 않고, 듣고 있는 음악도 멈추지 않습니다). 지하철이나 조용한 곳에서 연습할 때 좋습니다."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "소리가 나지 않습니다.",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -79,14 +87,6 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "랭크 A(10문제 중 8문제 이상 정답)나 S(모두 정답이고 빠름)로 클리어하면 열립니다. 점수와 랭크도 참고하세요."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "HARD는 어떻게 나오나요?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "그 모드의 Lv10을 클리어하면 나옵니다. HARD는 시간이 짧고(단음에서 3초) 힌트를 쓸 수 없습니다."
         }
       },
       {
@@ -281,14 +281,14 @@
   <dd>정답입니다. 답은 음이름이므로 같은 음이름의 건반이면 어느 것이든 정답입니다(오선의 도라면 어느 도든). 건반은 1옥타브만 보이지만, 정답 건반은 악보에 적힌 높이의 소리로 울립니다.</dd>
   <dt id="enharmonic">C♯과 D♭은 같은 답인가요?</dt>
   <dd>같습니다. 피아노에서는 같은 건반이므로 그 검은건반을 누르면 어느 쪽이든 정답입니다.</dd>
+  <dt id="silent">소리 없이도 할 수 있나요?</dt>
+  <dd>할 수 있습니다. 음표와 건반이 모두 화면에 나오므로 소리를 꺼도 똑같이 할 수 있습니다. 설정에서 음량을 0으로 하면 소리가 전혀 나지 않습니다(iPhone 무음 모드에서도 울리지 않고, 듣고 있는 음악도 멈추지 않습니다). 지하철이나 조용한 곳에서 연습할 때 좋습니다.</dd>
   <dt id="sound">소리가 나지 않습니다.</dt>
   <dd>건반을 한 번 눌러 주세요(브라우저는 화면을 터치하기 전에는 소리를 내지 않습니다). 기기의 음량과 설정의 음량도 확인해 주세요. iPhone에서는 무음 모드에서도 울리도록 했습니다. 그래도 소리가 나지 않으면 탭을 닫고 페이지를 다시 열어 주세요. 오답·시간 초과 효과음은 설정에서 끌 수 있습니다(건반 소리는 납니다).</dd>
   <dt id="where">기록은 어디에 저장되나요? 다른 기기에서도 쓸 수 있나요?</dt>
   <dd>이 브라우저 안(localStorage)에만 저장합니다. 서버로 보내지 않으므로 다른 기기나 브라우저로 옮길 수 없습니다. 브라우저에서 이 사이트의 데이터를 지우면 기록도 지워집니다.</dd>
   <dt id="next">다음 레벨은 어떻게 여나요?</dt>
   <dd>랭크 A(10문제 중 8문제 이상 정답)나 S(모두 정답이고 빠름)로 클리어하면 열립니다. <a href="../guide/#score">점수와 랭크</a>도 참고하세요.</dd>
-  <dt id="hard">HARD는 어떻게 나오나요?</dt>
-  <dd>그 모드의 Lv10을 클리어하면 나옵니다. HARD는 시간이 짧고(단음에서 3초) 힌트를 쓸 수 없습니다.</dd>
   <dt id="start-level">어느 레벨부터 시작하면 되나요?</dt>
   <dd>악보 읽기에 익숙한 사람도 Lv1부터를 권합니다. 한 스테이지는 1분 정도이고, 레벨은 순서대로 열립니다. 한 레벨에 새로운 요소가 하나씩 늘어납니다(Lv4에서 덧줄, Lv5에서 낮은음자리표(먼저 파 주변), Lv7에서 두 자리표가 섞이고, Lv8에서 조표).</dd>
   <dt id="names">건반에 도레미를 표시할 수 있나요?</dt>
