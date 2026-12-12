@@ -8,7 +8,7 @@ const tl = (m) => TIME_LIMIT[m].normal, th = (m) => TIME_LIMIT[m].hard;
 
 export default {
   slug: "guide",
-  modified: "2026-12-11",
+  modified: "2026-12-12",
   en: {
     title: "How to Play NoteFlash: Modes, Levels, Ranks, and Weak Notes",
     heading: "How to play NoteFlash",
@@ -33,7 +33,7 @@ ${shot("en", "play", "The play screen: a treble staff with a whole note on a led
 <ul>
   <li><b>Time</b>: ${tl("single")} seconds for 1 note, ${tl("dyad")} for 2 notes, ${tl("triad")} for 3 notes.</li>
   <li><b>2 and 3 notes</b>: press each key of the chord, in any order. A pressed key stays selected; press it again to unselect it. The answer is checked when you have selected as many keys as there are notes.</li>
-  <li><b>On a computer</b>, the keys A W S E D F T G Y H U J K play C4 to C5, like a piano keyboard on the letter rows.</li>
+  <li><b>On a computer</b>, the keys A W S E D F T G Y H U J play C4 to B4, like a piano keyboard on the letter rows.</li>
   <li>The key you press sounds at the height written on the staff when it is right, so you also hear what the note sounds like.</li>
 </ul>
 
@@ -49,7 +49,7 @@ ${shot("en", "result", "The result screen: rank A, score 1416, 8 of 10 right, av
 <h2 id="levels">4. The ten levels</h2>
 <p>Each level adds one new thing, so the step from one level to the next stays small: a wider range, then ledger lines, the bass clef, both clefs mixed, key signatures, a few accidentals, and finally the grand staff.</p>
 ${levelTable("en")}
-<p>Levels 1 to 6 use only the white keys. Sharps and flats come mostly from the key signature (from Level 7); single accidentals (♯, ♭, ♮ on one note) appear only in Levels 9 and 10.</p>
+<p>Levels 1 to 7 use only the white keys. The bass clef starts with the notes around its F (Level 5), then the whole staff (Level 6). Sharps and flats come mostly from the key signature (from Level 8); single accidentals (♯, ♭, ♮ on one note) appear only in Levels 9 and 10.</p>
 
 <h2 id="weak">5. Weak notes</h2>
 <p>Every answer is recorded for each note on each staff. Open <b>Records</b> from the title screen to see two keyboards for each clef: <b>accuracy</b> (darker blue = more misses) and <b>slowness</b> (darker orange = you took more of the time). Tap a key to see its numbers; a table view is also there.</p>
@@ -94,7 +94,7 @@ ${shot("ja", "play", "プレイ画面。ト音記号の五線の下の加線に�
 <ul>
   <li><b>制限時間</b>：単音 ${tl("single")} 秒、2音 ${tl("dyad")} 秒、3音 ${tl("triad")} 秒。</li>
   <li><b>2音・3音</b>：和音のすべての音の鍵盤を、好きな順番で押します。押した鍵盤は選択されたままになり、もう一度押すと解除できます。音符の数だけ選ぶと判定します。</li>
-  <li><b>パソコン</b>では、キーボードの A W S E D F T G Y H U J K で C4〜C5 を弾けます（文字の 2 段をピアノの鍵盤に見立てた並び）。</li>
+  <li><b>パソコン</b>では、キーボードの A W S E D F T G Y H U J で C4〜B4 を弾けます（文字の 2 段をピアノの鍵盤に見立てた並び）。</li>
   <li>正解の鍵盤は、楽譜に書かれた高さの音で鳴ります。音符の音の高さも耳で覚えられます。</li>
 </ul>
 
@@ -110,7 +110,7 @@ ${shot("ja", "result", "結果画面。ランク A、スコア 1416、正解数 
 <h2 id="levels">4. 10 のレベル</h2>
 <p>1 レベルで新しく入るものは 1 つだけなので、段差は小さくなっています。音域が広がり、加線、ヘ音記号、両方の記号の混在、調号、少しの臨時記号、最後に大譜表です。</p>
 ${levelTable("ja")}
-<p>Lv1〜Lv6 は白鍵だけです。♯・♭ は主に調号から出ます（Lv7 から）。1 つの音符だけに付く臨時記号（♯・♭・♮）は Lv9 と Lv10 だけです。</p>
+<p>Lv1〜Lv7 は白鍵だけです。ヘ音記号は、まず基準のファのまわりの音（Lv5）、次に五線全体（Lv6）です。♯・♭ は主に調号から出ます（Lv8 から）。1 つの音符だけに付く臨時記号（♯・♭・♮）は Lv9 と Lv10 だけです。</p>
 
 <h2 id="weak">5. 苦手な音</h2>
 <p>答えはすべて、譜表と音ごとに記録されます。タイトル画面の<b>記録</b>を開くと、ト音記号・ヘ音記号それぞれに 2 つの鍵盤の図が出ます。<b>正解率</b>（青が濃いほどまちがいが多い）と<b>遅さ</b>（橙が濃いほど時間を多く使った）です。鍵盤を押すと数字が出ます。表でも見られます。</p>
@@ -155,7 +155,7 @@ ${shot("ko", "play", "플레이 화면. 높은음자리표 오선 아래 덧줄�
 <ul>
   <li><b>제한 시간</b>: 단음 ${tl("single")}초, 2음 ${tl("dyad")}초, 3음 ${tl("triad")}초.</li>
   <li><b>2음·3음</b>: 화음의 모든 음의 건반을 원하는 순서로 누릅니다. 누른 건반은 선택된 채로 남고, 한 번 더 누르면 해제됩니다. 음표 수만큼 고르면 판정합니다.</li>
-  <li><b>컴퓨터</b>에서는 키보드의 A W S E D F T G Y H U J K로 C4~C5를 칠 수 있습니다(글자 두 줄을 피아노 건반처럼 배치).</li>
+  <li><b>컴퓨터</b>에서는 키보드의 A W S E D F T G Y H U J로 C4~B4를 칠 수 있습니다(글자 두 줄을 피아노 건반처럼 배치).</li>
   <li>정답 건반은 악보에 적힌 높이의 소리로 울립니다. 음표의 음높이도 귀로 익힐 수 있습니다.</li>
 </ul>
 
@@ -171,7 +171,7 @@ ${shot("ko", "result", "결과 화면. 랭크 A, 점수 1416, 정답 8/10, 평�
 <h2 id="levels">4. 10단계 레벨</h2>
 <p>한 레벨에서 새로 들어오는 것은 하나뿐이라 단계 사이의 차이가 작습니다. 음역이 넓어지고, 덧줄, 낮은음자리표, 두 자리표의 혼합, 조표, 약간의 임시표, 마지막으로 큰보표입니다.</p>
 ${levelTable("ko")}
-<p>Lv1~Lv6은 흰건반만 나옵니다. ♯·♭은 주로 조표에서 나옵니다(Lv7부터). 음표 하나에만 붙는 임시표(♯·♭·♮)는 Lv9와 Lv10에만 있습니다.</p>
+<p>Lv1~Lv7은 흰건반만 나옵니다. 낮은음자리표는 먼저 기준인 파 주변의 음(Lv5), 다음으로 오선 전체(Lv6)입니다. ♯·♭은 주로 조표에서 나옵니다(Lv8부터). 음표 하나에만 붙는 임시표(♯·♭·♮)는 Lv9와 Lv10에만 있습니다.</p>
 
 <h2 id="weak">5. 약한 음</h2>
 <p>모든 답은 보표와 음마다 기록됩니다. 타이틀 화면의 <b>기록</b>을 열면 높은음자리표·낮은음자리표마다 건반 그림이 2개씩 나옵니다. <b>정답률</b>(파랑이 진할수록 많이 틀림)과 <b>느림</b>(주황이 진할수록 시간을 많이 씀)입니다. 건반을 누르면 숫자가 나오고, 표로도 볼 수 있습니다.</p>

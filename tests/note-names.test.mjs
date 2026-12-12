@@ -42,9 +42,8 @@ test("movable systems follow the question's key signature; with none, the same a
   assert.deepEqual(keyLabels(67, "solfege", 1), ["Sol"]);
 });
 
-test("keyboard range: at least one octave, at most C4–B5", () => {
-  assert.equal(whiteKeyCount(200), 7);
-  assert.equal(whiteKeyCount(2000), 14);
+test("keyboard range: one octave, C4–B4, at any width", () => {
+  for (const w of [200, 390, 844, 2000]) assert.equal(whiteKeyCount(w), 7);
   const r = keyRange(14);
   assert.equal(r[0], 60); assert.equal(r[r.length - 1], 83); assert.equal(r.length, 24);
   const one = keyRange(7);

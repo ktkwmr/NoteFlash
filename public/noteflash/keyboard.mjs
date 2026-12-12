@@ -23,10 +23,10 @@ export function keyLabels(midi, system, fifths = 0) {
   return [sharp, flat];
 }
 
-// White keys shown, by the keyboard's width: at least one octave (every pitch class), at most two
-// (C4–B5), each white key about 44 px wide or more
+// White keys shown: one octave, C4–B4 (7 white keys, every pitch class once), at any width: the same as
+// on a phone held upright, also when it is held sideways or on a computer (2026-12-12)
 export function whiteKeyCount(widthPx) {
-  return Math.max(7, Math.min(14, Math.floor(widthPx / 44)));
+  return 7;
 }
 // The MIDI notes of the keys from C4 with n white keys (black keys after the last white key are left out)
 export function keyRange(nWhite, low = 60) {

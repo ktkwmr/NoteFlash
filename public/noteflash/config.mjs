@@ -18,7 +18,8 @@ export const TIME_LIMIT = {
 export const LEVEL_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 // Levels: 10 small steps (2026-12-11; 5 levels jumped too much at Lv3). One new thing per level:
-// a wider range, ledger lines, the bass clef, both clefs, then key signatures, accidentals, the grand staff.
+// a wider range, ledger lines, the bass clef around its F (2026-12-12: the whole bass staff at once was
+// too hard), the whole bass staff, both clefs, then key signatures, accidentals, the grand staff.
 // Sharps and flats come mostly from key signatures (decided 2026-12-10), few from accidentals.
 //  staves:   "treble" / "bass" (one is chosen for each question) or "grand" (a grand staff; each question
 //            uses one of its two staves)
@@ -32,10 +33,10 @@ export const LEVELS = {
   2: { staves: ["treble"], range: { treble: ["C4", "C5"] }, keys: [0], accidental: 0, whiteOnly: true },
   3: { staves: ["treble"], range: { treble: ["C4", "G5"] }, keys: [0], accidental: 0, whiteOnly: true },
   4: { staves: ["treble"], range: { treble: ["A3", "C6"] }, keys: [0], accidental: 0, whiteOnly: true },
-  5: { staves: ["bass"], range: { bass: ["F2", "C4"] }, keys: [0], accidental: 0, whiteOnly: true },
-  6: { staves: ["treble", "bass"], range: { treble: ["A3", "C6"], bass: ["E2", "E4"] }, keys: [0], accidental: 0, whiteOnly: true },
-  7: { staves: ["treble", "bass"], range: { treble: ["A3", "C6"], bass: ["E2", "E4"] }, keys: [-1, 0, 1], accidental: 0 },
-  8: { staves: ["treble", "bass"], range: { treble: ["A3", "C6"], bass: ["E2", "E4"] }, keys: [-3, -2, -1, 0, 1, 2, 3], accidental: 0 },
+  5: { staves: ["bass"], range: { bass: ["D3", "A3"] }, keys: [0], accidental: 0, whiteOnly: true },
+  6: { staves: ["bass"], range: { bass: ["G2", "C4"] }, keys: [0], accidental: 0, whiteOnly: true },
+  7: { staves: ["treble", "bass"], range: { treble: ["A3", "C6"], bass: ["E2", "E4"] }, keys: [0], accidental: 0, whiteOnly: true },
+  8: { staves: ["treble", "bass"], range: { treble: ["A3", "C6"], bass: ["E2", "E4"] }, keys: [-2, -1, 0, 1, 2], accidental: 0 },
   9: { staves: ["treble", "bass"], range: { treble: ["A3", "C6"], bass: ["E2", "E4"] }, keys: [-4, -3, -2, -1, 0, 1, 2, 3, 4], accidental: 0.15 },
   10: { staves: ["grand"], range: { treble: ["A3", "C6"], bass: ["E2", "E4"] }, keys: [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5], accidental: 0.25 },
 };

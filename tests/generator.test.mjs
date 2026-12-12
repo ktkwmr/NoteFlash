@@ -68,6 +68,15 @@ test("Lv1 single notes cover C4–G4 only", () => {
   assert.deepEqual([...seen].sort((a, b) => a - b), [60, 62, 64, 65, 67]);
 });
 
+test("the bass clef starts around its F (F3), then the whole staff", () => {
+  const first = Object.keys(LEVELS).map(Number).find((l) => LEVELS[l].staves.length === 1 && LEVELS[l].staves[0] === "bass");
+  const rng = mulberry32(2), seen = new Set();
+  for (let i = 0; i < 300; i++) seen.add(generateQuestion(first, "single", rng).notes[0].midi);
+  assert.deepEqual([...seen].sort((a, b) => a - b), [50, 52, 53, 55, 57]); // D3 E3 F3 G3 A3
+  assert.deepEqual(LEVELS[first + 1].staves, ["bass"]);
+  assert.deepEqual(LEVELS[first + 1].range.bass, ["G2", "C4"]);
+});
+
 test("accidentals appear at roughly the configured share", () => {
   for (const level of Object.keys(LEVELS).map(Number).filter((l) => LEVELS[l].accidental > 0)) {
     const rng = mulberry32(7);
