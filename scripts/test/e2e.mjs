@@ -54,7 +54,7 @@ async function newPage(viewport, path = "/noteflash/") {
 }
 // Press the key of each pitch class (keys on screen start at C4 = 60)
 async function pressPcs(page, pcs) {
-  for (const pc of pcs) await page.locator(`.key[data-midi="${60 + pc}"]`).dispatchEvent("pointerdown", { pointerId: 1 + pc, button: 0, isPrimary: true });
+  for (const pc of pcs) await page.locator(`#keyboard .key[data-midi="${60 + pc}"]`).dispatchEvent("pointerdown", { pointerId: 1 + pc, button: 0, isPrimary: true });
 }
 async function playStage(page, questions, answers) {
   await page.waitForSelector("#ready", { state: "hidden" });
@@ -62,7 +62,7 @@ async function playStage(page, questions, answers) {
     await page.waitForFunction((n) => document.getElementById("hudQ").textContent.startsWith(n + "/"), i + 1);
     await page.waitForTimeout(60);
     await pressPcs(page, answers(questions[i], i));
-    if (i === 0) ok((await page.locator(".key.white").count()) === 7, `${page.viewportSize().width}×${page.viewportSize().height}: one octave of keys (C4–B4)`);
+    if (i === 0) ok((await page.locator("#keyboard .key.white").count()) === 7, `${page.viewportSize().width}×${page.viewportSize().height}: one octave of keys (C4–B4)`);
     if (i === 0 && SHOTS) await page.screenshot({ path: `${SHOTS}/play-${page.viewportSize().width}.png` });
   }
   await page.waitForSelector("#scrResult:not([hidden])", { timeout: 15000 });
@@ -96,6 +96,23 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   ok(!(await page.isVisible("#shareDlg")), `${w}: no new-record dialog on the first try`);
   ok(!/\d/.test(await page.locator(".review li b").first().textContent()), `${w}: answers without an octave number`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/result-${w}.png`, fullPage: true });
+  // Check the scale: every note of the game on the staff, linked to the keyboard both ways
+  await page.click("#scaleBtn");
+  ok(await page.isVisible("#scrScale"), `${w}: scale screen opens from the result`);
+  ok((await page.locator("#scaleStaff .sn").count()) === 17, `${w}: treble A3–C6, 17 notes`);
+  await page.locator('#scaleStaff .sn[data-i="2"] .hit').click(); // C4
+  ok(await page.evaluate(() => document.querySelector('#scaleKb .key[data-midi="60"]').classList.contains("sel")), `${w}: a note lights its key`);
+  ok(await page.evaluate(() => document.querySelector('#scaleStaff .sn[data-i="2"]').classList.contains("hl")), `${w}: and itself`);
+  await page.selectOption("#scaleKey", "1"); // G major
+  await page.locator('#scaleKb .key[data-midi="66"]').dispatchEvent("pointerdown", { pointerId: 1, button: 0, isPrimary: true });
+  ok((await page.locator("#scaleStaff .sn.hl").count()) === 2 && !(await page.locator("#scaleStaff .acc").count()), `${w}: F♯ key in G lights the F notes, no accidental`);
+  await page.locator('#scaleKb .key[data-midi="65"]').dispatchEvent("pointerdown", { pointerId: 2, button: 0, isPrimary: true });
+  ok((await page.locator("#scaleStaff .sn.hl").count()) === 2 && (await page.locator("#scaleStaff .acc").count()) === 2, `${w}: F key in G shows a natural`);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/scale-${w}.png` });
+  await page.click('#scaleClef .tab[data-staff="bass"]');
+  ok((await page.locator("#scaleStaff .sn").count()) === 15, `${w}: bass E2–E4, 15 notes`);
+  await page.locator("[data-back]:visible").click();
+  ok(await page.isVisible("#scrResult"), `${w}: back to the result`);
   // Lv2 all wrong → C, no next
   await page.click("#nextBtn");
   await playStage(page, generateStage(2, "single", mulberry32(SEED)), wrong);

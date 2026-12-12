@@ -154,3 +154,27 @@ test("a right key sounds at the written height; other keys sound as themselves",
   assert.equal(soundingMidi(66, [fs5]), 78); // F♯4 key for F♯5
   assert.equal(soundingMidi(60, []), 60);
 });
+
+test("scale view: every note the game can ask, in the key", async () => {
+  const { scaleRange, scaleNotes, spellOutside } = await import("../public/noteflash/generator.mjs");
+  assert.deepEqual(scaleRange("treble"), [parseD("A3"), parseD("C6")]);
+  assert.deepEqual(scaleRange("bass"), [parseD("E2"), parseD("E4")]);
+  const g = scaleNotes("treble", 1);
+  assert.equal(g.length, parseD("C6") - parseD("A3") + 1);
+  assert.ok(g.every((n) => n.acc === null));
+  assert.equal(g.find((n) => n.step === "F").alter, 1); // F♯ in G major
+  // Keys the key has: nothing to write
+  assert.equal(spellOutside(6, 1), null); // F♯ in G
+  assert.equal(spellOutside(0, 0), null);
+  // A natural that cancels the key signature first
+  assert.deepEqual(spellOutside(5, 1), { step: 3, alter: 0, acc: "natural" }); // F♮ in G
+  assert.deepEqual(spellOutside(11, -1), { step: 6, alter: 0, acc: "natural" }); // B♮ in F
+  // Otherwise ♯ in C and sharp keys, ♭ in flat keys
+  assert.deepEqual(spellOutside(1, 0), { step: 0, alter: 1, acc: "sharp" }); // C♯
+  assert.deepEqual(spellOutside(1, -2), { step: 1, alter: -1, acc: "flat" }); // D♭ in B♭
+  // Every pitch class outside every key of the game gets a spelling, never E♯ B♯ F♭ C♭
+  for (let f = -5; f <= 5; f++) for (let pc = 0; pc < 12; pc++) {
+    const s = spellOutside(pc, f);
+    if (s) assert.ok(!excluded(s.step, s.alter), `${f} ${pc}`);
+  }
+});
