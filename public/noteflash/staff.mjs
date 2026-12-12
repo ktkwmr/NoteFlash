@@ -118,3 +118,51 @@ export function renderStaff(q, options = {}) {
   const title = options.title ? `<title>${String(options.title).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</title>` : "";
   return `<svg class="staff-svg" viewBox="0 0 ${WIDTH} ${L.height}" role="img" xmlns="http://www.w3.org/2000/svg">${title}<g fill="currentColor" stroke="none">${parts.join("")}</g></svg>`;
 }
+
+// The scale view: one staff with its clef and key signature, and the given notes in a row, low → high.
+// Two SVGs of the same height: the head (clef and key signature) stays put, the notes scroll sideways
+// beside it on a narrow screen. notes: [{ d, step }]. options: { hl: Set of note indexes to highlight,
+// acc: { index: "sharp" | "flat" | "natural" } accidentals to show beside them, colors: colour by
+// letter, title }. Each note is a <g class="sn" data-i="…"> with a transparent rectangle the full
+// height of the staff, so a tap anywhere in its column hits it.
+export const SCALE_GAP = 26; // from one note to the next (room for an accidental in between)
+const staffLines = (x1, x2, top) => Array.from({ length: 5 }, (_, i) => `<line x1="${r(x1)}" x2="${r(x2)}" y1="${top + i * SP}" y2="${top + i * SP}" stroke="currentColor" stroke-width="1.3"/>`).join("");
+export function renderScale(staff, fifths, notes, options = {}) {
+  const top = TOP_MARGIN, height = TOP_MARGIN + 4 * SP + BOTTOM_MARGIN;
+  const hl = options.hl || new Set(), accs = options.acc || {};
+  const svg = (cls, w, body, title = "") => `<svg class="${cls}" viewBox="0 0 ${r(w)} ${height}" width="${r(w)}" height="${height}"${title ? ' role="img"' : ' aria-hidden="true"'} xmlns="http://www.w3.org/2000/svg">${title}<g fill="currentColor" stroke="none">${body}</g></svg>`;
+  // Head: clef and key signature
+  const head = [];
+  const clefX = 11;
+  if (staff === "treble") head.push(glyph("gClef", clefX, top + 3 * SP));
+  else head.push(glyph("fClef", clefX, top + SP));
+  let x = clefX + GLYPHS.gClef.w * K + 6;
+  const f = fifths || 0, pos = f > 0 ? SHARP_POS : FLAT_POS;
+  for (let i = 0; i < Math.abs(f); i++) {
+    const name = f > 0 ? "accidentalSharp" : "accidentalFlat";
+    head.push(glyph(name, x, yOf(staff, top, pos[i] - (staff === "bass" ? 14 : 0))));
+    x += GLYPHS[name].w * K + 2;
+  }
+  const headW = Math.max(x + 4, 44);
+  // Notes
+  const firstX = 18, width = firstX + (notes.length - 1) * SCALE_GAP + HEAD_W + 12;
+  const parts = [staffLines(0, width - 6, top)];
+  const bottomD = BOTTOM[staff], topD = bottomD + 8;
+  const ledger = (nx, d) => `<line x1="${r(nx - 4)}" x2="${r(nx + HEAD_W + 4)}" y1="${yOf(staff, top, d)}" y2="${yOf(staff, top, d)}" stroke="currentColor" stroke-width="1.6"/>`;
+  notes.forEach((n, i) => {
+    const nx = firstX + i * SCALE_GAP, y = yOf(staff, top, n.d);
+    const g = [`<rect class="hit" x="${r(nx - SCALE_GAP / 2 + HEAD_W / 2)}" y="0" width="${SCALE_GAP}" height="${height}" fill="transparent"/>`];
+    for (let d = bottomD - 2; d >= n.d; d -= 2) g.push(ledger(nx, d));
+    for (let d = topD + 2; d <= n.d; d += 2) g.push(ledger(nx, d));
+    const acc = accs[i];
+    if (acc) { const gl = ACC_GLYPH[acc]; g.push(glyph(gl, nx - 3 - GLYPHS[gl].w * K, y, K, K, ' class="acc"')); }
+    const fill = options.colors && !hl.has(i) ? ` fill="${STEP_COLORS[n.step]}"` : "";
+    g.push(glyph("noteheadWhole", nx, y, K, K, fill + ' class="nh"'));
+    parts.push(`<g class="sn${hl.has(i) ? " hl" : ""}" data-i="${i}">${g.join("")}</g>`);
+  });
+  const title = options.title ? `<title>${String(options.title).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</title>` : "";
+  return {
+    head: svg("scale-head", headW, `<line x1="6" x2="6" y1="${top}" y2="${top + 4 * SP}" stroke="currentColor" stroke-width="1.3"/>` + staffLines(6, headW, top) + head.join("")),
+    notes: svg("scale-notes", width, parts.join(""), title),
+  };
+}

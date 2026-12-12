@@ -175,6 +175,26 @@
     .pick-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 22px; font-size: 13px; color: var(--muted); }
     .pick-line b { color: var(--ink); }
 
+    /* See the notes on the keys */
+    .scale-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+    .scale-controls .tabs { flex: 1 1 240px; max-width: 360px; }
+    .scale-controls .field { flex: 1 1 200px; }
+    .scale-staff { display: flex; justify-content: center; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 0; }
+    .scale-right { min-width: 0; display: flex; flex-direction: column; }
+    .scale-scroll { min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .scale-scroll::-webkit-scrollbar { display: none; }
+    .scale-bar { position: relative; height: 22px; margin: 2px 10px 2px 0; touch-action: none; cursor: pointer; }
+    .scale-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 6px; border-radius: 3px; background: var(--line); }
+    .scale-thumb { position: absolute; top: 5px; height: 12px; min-width: 36px; border-radius: 6px; background: var(--muted); }
+    .scale-staff svg { display: block; height: 170px; width: auto; color: var(--ink); }
+    .scale-staff .sn { cursor: pointer; }
+    .scale-staff .sn.hl { fill: #1c7ed6; }
+    .scale-staff .sn .acc { fill: #1c7ed6; }
+    #scaleKb.kb { height: clamp(120px, 28dvh, 200px); }
+    /* Lit keys in the same blue as the lit notes */
+    #scaleKb .key.white.sel { background: #a5d8ff; box-shadow: inset 0 0 0 3px #1c7ed6; }
+    #scaleKb .key.black.sel { background: #1c7ed6; box-shadow: none; }
+
     /* Keyboard (keyboard.mjs) */
     .kb { position: relative; width: 100%; max-width: 720px; margin: 0 auto; height: clamp(120px, 30dvh, 230px); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; flex: none; }
     .key { position: absolute; top: 0; margin: 0; padding: 0; appearance: none; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; font-family: var(--sans); touch-action: none; }
@@ -336,6 +356,7 @@
         </div>
         <div class="title-main">
           <button type="button" class="btn primary big" id="startBtn" data-i18n="title.start">スタート</button>
+          <button type="button" class="btn" id="scaleTitleBtn" data-i18n="result.scale">音符と鍵盤を見てみる</button>
           <div class="row">
             <button type="button" class="btn" id="recordsBtn" data-i18n="title.records">記録</button>
             <button type="button" class="btn" id="settingsScrBtn" data-i18n="title.settings">設定</button>
@@ -397,9 +418,38 @@
           <button type="button" class="btn" id="nextBtn" data-i18n="result.next">次のレベル</button>
           <button type="button" class="btn" id="toStagesBtn" data-i18n="result.stages">ステージ選択</button>
           <button type="button" class="btn" id="toHomeBtn" data-i18n="result.home">タイトル</button>
+          <button type="button" class="btn" id="scaleBtn" data-i18n="result.scale">音符と鍵盤を見てみる</button>
         </div>
         <h3 data-i18n="result.review">振り返り</h3>
         <ol class="review" id="review"></ol>
+      </div>
+
+      <!-- 4b. See the notes on the keys: every note of the game on a staff, in a chosen key, linked to the keyboard -->
+      <div class="screen scale" id="scrScale" hidden>
+        <div class="screen-head">
+          <button type="button" class="btn icon-btn" data-back aria-label="戻る" data-i18n-attr="aria-label:back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg></button>
+          <h2 data-i18n="scale.title">音符と鍵盤を見てみる</h2>
+        </div>
+        <div class="scale-controls">
+          <div class="tabs" id="scaleClef" role="group" aria-label="音部記号" data-i18n-attr="aria-label:scale.clef">
+            <button type="button" class="tab" data-staff="treble" aria-pressed="true" data-i18n="rec.treble">ト音記号</button>
+            <button type="button" class="tab" data-staff="bass" aria-pressed="false" data-i18n="rec.bass">ヘ音記号</button>
+          </div>
+          <div class="field">
+            <label for="scaleKey" data-i18n="scale.key">調</label>
+            <select id="scaleKey"></select>
+          </div>
+        </div>
+        <p class="sub" data-i18n="scale.hint">音符をタップすると、その鍵盤に色が付いて音が鳴ります。鍵盤を押すと、その音の音符に色が付きます。調にない音なら ♯・♭・♮ が出ます。</p>
+        <div class="scale-staff">
+          <div id="scaleHead"></div>
+          <div class="scale-right">
+            <div class="scale-scroll" id="scaleStaff"></div>
+            <!-- A scroll bar that is always shown (phones hide theirs), to show that the notes scroll sideways -->
+            <div class="scale-bar" id="scaleBar" aria-hidden="true" hidden><div class="scale-thumb" id="scaleThumb"></div></div>
+          </div>
+        </div>
+        <div id="scaleKb" aria-label="ピアノの鍵盤" data-i18n-attr="aria-label:kb.label"></div>
       </div>
 
       <!-- 5. Settings -->
@@ -625,6 +675,23 @@
           "key.name": "{name}",
           "staff.label": "A staff with the notes to name",
           "result.title": "Result",
+          "result.scale": "See the notes on the keys",
+          "scale.title": "See the notes on the keys",
+          "scale.clef": "Clef",
+          "scale.key": "Key",
+          "scale.hint": "Tap a note to hear it and see its key. Press a key to see its notes; a sharp, flat, or natural appears when the key is not in the scale.",
+          "scale.label": "Every note of the game on the staff, in the chosen key",
+          "key.0": "C major / A minor (no sharps or flats)",
+          "key.1": "G major / E minor (1♯)",
+          "key.2": "D major / B minor (2♯)",
+          "key.3": "A major / F♯ minor (3♯)",
+          "key.4": "E major / C♯ minor (4♯)",
+          "key.5": "B major / G♯ minor (5♯)",
+          "key.-1": "F major / D minor (1♭)",
+          "key.-2": "B♭ major / G minor (2♭)",
+          "key.-3": "E♭ major / C minor (3♭)",
+          "key.-4": "A♭ major / F minor (4♭)",
+          "key.-5": "D♭ major / B♭ minor (5♭)",
           "result.score": "Score",
           "result.correct": "Correct",
           "result.avg": "Average time",
@@ -775,6 +842,23 @@
           "key.name": "{name}",
           "staff.label": "答える音符が書かれた五線譜",
           "result.title": "結果",
+          "result.scale": "音符と鍵盤を見てみる",
+          "scale.title": "音符と鍵盤を見てみる",
+          "scale.clef": "音部記号",
+          "scale.key": "調",
+          "scale.hint": "音符をタップすると、その鍵盤に色が付いて音が鳴ります。鍵盤を押すと、その音の音符に色が付きます。調にない音なら ♯・♭・♮ が出ます。",
+          "scale.label": "ゲームに出るすべての音符を、選んだ調で並べた五線譜",
+          "key.0": "ハ長調・イ短調（調号なし）",
+          "key.1": "ト長調・ホ短調（♯1）",
+          "key.2": "ニ長調・ロ短調（♯2）",
+          "key.3": "イ長調・嬰ヘ短調（♯3）",
+          "key.4": "ホ長調・嬰ハ短調（♯4）",
+          "key.5": "ロ長調・嬰ト短調（♯5）",
+          "key.-1": "ヘ長調・ニ短調（♭1）",
+          "key.-2": "変ロ長調・ト短調（♭2）",
+          "key.-3": "変ホ長調・ハ短調（♭3）",
+          "key.-4": "変イ長調・ヘ短調（♭4）",
+          "key.-5": "変ニ長調・変ロ短調（♭5）",
           "result.score": "スコア",
           "result.correct": "正解数",
           "result.avg": "平均回答時間",
@@ -925,6 +1009,23 @@
           "key.name": "{name}",
           "staff.label": "맞힐 음표가 그려진 오선보",
           "result.title": "결과",
+          "result.scale": "음표와 건반 보기",
+          "scale.title": "음표와 건반 보기",
+          "scale.clef": "음자리표",
+          "scale.key": "조",
+          "scale.hint": "음표를 누르면 그 건반에 색이 칠해지고 소리가 납니다. 건반을 누르면 그 음의 음표에 색이 칠해집니다. 조에 없는 음이면 ♯·♭·♮가 나옵니다.",
+          "scale.label": "게임에 나오는 모든 음표를 고른 조로 늘어놓은 오선보",
+          "key.0": "다장조·가단조 (조표 없음)",
+          "key.1": "사장조·마단조 (♯1)",
+          "key.2": "라장조·나단조 (♯2)",
+          "key.3": "가장조·올림바단조 (♯3)",
+          "key.4": "마장조·올림다단조 (♯4)",
+          "key.5": "나장조·올림사단조 (♯5)",
+          "key.-1": "바장조·라단조 (♭1)",
+          "key.-2": "내림나장조·사단조 (♭2)",
+          "key.-3": "내림마장조·다단조 (♭3)",
+          "key.-4": "내림가장조·바단조 (♭4)",
+          "key.-5": "내림라장조·내림나단조 (♭5)",
           "result.score": "점수",
           "result.correct": "정답 수",
           "result.avg": "평균 응답 시간",
@@ -1071,7 +1172,7 @@
       function pcText(pc, fifths) { return KB.keyLabels(60 + pc, nameSystem(), fifths).join("/"); }
 
       // ---------- Screens ----------
-      const SCREENS = ["scrTitle", "scrStages", "scrPlay", "scrResult", "scrSettings", "scrRecords"];
+      const SCREENS = ["scrTitle", "scrStages", "scrPlay", "scrResult", "scrScale", "scrSettings", "scrRecords"];
       let backTo = "scrTitle";
       function show(id, from) {
         SCREENS.forEach((s) => { $(s).hidden = s !== id; });
@@ -1080,6 +1181,7 @@
         if (id === "scrStages") renderStages();
         if (id === "scrSettings") renderSettings();
         if (id === "scrRecords") renderRecords();
+        if (id === "scrScale") renderScaleView();
         // Keep the app's top on screen (the page below has the description and footer)
         const top = $("app").getBoundingClientRect().top;
         if (top < 70 || id === "scrPlay") $("app").scrollIntoView({ block: "start" });
@@ -1333,6 +1435,7 @@
         if ((opened.hard || opened.level || res.rank === "S") && !shareInfo) AU.sfxFanfare(); // with shareInfo, the dialog plays it
         const hasNext = g.kind === "stage" && C.LEVEL_IDS.includes(g.level + 1) && SC.isUnlocked(data.records, g.mode, g.hard, g.level + 1);
         $("nextBtn").hidden = !hasNext;
+        $("scaleBtn").onclick = () => openScale(g, "scrResult");
         // When the next level is open, it is the first and the main button; otherwise "Play again" is
         $("nextBtn").classList.toggle("primary", hasNext);
         $("retryBtn").classList.toggle("primary", !hasNext);
@@ -1434,6 +1537,135 @@
       $("toStagesBtn").addEventListener("click", () => show("scrStages", "scrTitle"));
       $("toHomeBtn").addEventListener("click", () => show("scrTitle"));
 
+      // ---------- See the notes on the keys ----------
+      // Every note the game can ask on one staff, in the chosen key. A note: lights its key and sounds at
+      // its written height. A key: lights its notes; a key the scale leaves out shows ♯ / ♭ / ♮ beside
+      // the notes of the letter it is written with (generator.mjs spellOutside).
+      const scale = { staff: "treble", fifths: 0, hl: new Set(), acc: {}, pcs: [] };
+      const KEY_FIFTHS = [0, 1, 2, 3, 4, 5, -1, -2, -3, -4, -5];
+      let scaleKb = null;
+      function scaleNotesNow() { return G.scaleNotes(scale.staff, scale.fifths); }
+      function renderScaleView() {
+        if (!scaleKb) {
+          scaleKb = KB.createKeyboard($("scaleKb"), {
+            onKey: (m) => scaleKey(m),
+            ariaName: (m, f) => KB.keyLabels(m, nameSystem(), f).join(" / ") + " (" + (Math.floor(m / 12) - 1) + ")",
+          });
+          scaleKb.resize(360);
+        }
+        const sel = $("scaleKey");
+        if (!sel.options.length || sel.dataset.lang !== lang) {
+          sel.textContent = "";
+          KEY_FIFTHS.forEach((f) => { const o = document.createElement("option"); o.value = String(f); o.textContent = t("key." + f); sel.appendChild(o); });
+          sel.dataset.lang = lang;
+        }
+        sel.value = String(scale.fifths);
+        document.querySelectorAll("#scaleClef .tab").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.staff === scale.staff)));
+        drawScale();
+      }
+      function drawScale() {
+        const box = $("scaleStaff"), left = box.scrollLeft;
+        const svg = ST.renderScale(scale.staff, scale.fifths, scaleNotesNow(), { hl: scale.hl, acc: scale.acc, colors: S.colors, title: t("scale.label") });
+        $("scaleHead").innerHTML = svg.head; box.innerHTML = svg.notes;
+        box.scrollLeft = left;
+        scaleKb.setLabels(S.labels, scale.fifths);
+        scaleKb.setColors(S.colors);
+        scaleKb.setSelected(scale.pcs);
+        scaleBar();
+      }
+      function scaleReset() { scale.hl = new Set(); scale.acc = {}; scale.pcs = []; }
+      // Bring the first lit note into view (the staff scrolls sideways on a phone)
+      // The note of each clef's own line (treble G4, bass F3: the second line from the top): the view
+      // centres on it when the screen opens (2026-12-12)
+      const SCALE_REF = { treble: "G4", bass: "F3" };
+      function scaleCentre(i) {
+        const box = $("scaleStaff"), g = box.querySelector('.sn[data-i="' + i + '"]');
+        if (!g) return;
+        const b = g.getBoundingClientRect(), r = box.getBoundingClientRect();
+        box.scrollLeft += b.left - r.left - r.width / 2 + b.width / 2;
+        scaleBar();
+      }
+      function scaleRefIndex() { const ref = G.parseD(SCALE_REF[scale.staff]); return scaleNotesNow().findIndex((n) => n.d === ref); }
+      // Treble: the note in the keyboard's own octave (C4–B4; C is the lower C, 2026-12-12). Bass: the
+      // lit note nearest to F3
+      function scaleShow() {
+        const notes = scaleNotesNow(), ref = G.parseD(SCALE_REF[scale.staff]), lit = [...scale.hl];
+        let best = scale.staff === "treble" ? lit.find((i) => notes[i].octave === 4) : undefined;
+        if (best === undefined) lit.forEach((i) => { if (best === undefined || Math.abs(notes[i].d - ref) < Math.abs(notes[best].d - ref)) best = i; });
+        if (best !== undefined) scaleCentre(best);
+      }
+      // The scroll bar under the notes: its thumb follows the scroll; drag it or tap the track
+      function scaleBar() {
+        const box = $("scaleStaff"), bar = $("scaleBar"), th = $("scaleThumb");
+        const max = box.scrollWidth - box.clientWidth;
+        bar.hidden = max <= 1;
+        if (bar.hidden) return;
+        const tw = bar.clientWidth, w = Math.max(36, tw * box.clientWidth / box.scrollWidth);
+        th.style.width = w + "px";
+        th.style.left = (tw - w) * Math.min(1, Math.max(0, box.scrollLeft / max)) + "px";
+      }
+      $("scaleStaff").addEventListener("scroll", scaleBar, { passive: true });
+      new ResizeObserver(scaleBar).observe($("scaleStaff"));
+      {
+        const bar = $("scaleBar"), th = $("scaleThumb");
+        let grab = null;
+        const moveTo = (clientX) => {
+          const box = $("scaleStaff"), r = bar.getBoundingClientRect(), w = th.offsetWidth;
+          const f = Math.min(1, Math.max(0, (clientX - r.left - grab) / Math.max(1, r.width - w)));
+          box.scrollLeft = f * (box.scrollWidth - box.clientWidth);
+        };
+        bar.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          const tr = th.getBoundingClientRect();
+          grab = e.target === th ? e.clientX - tr.left : th.offsetWidth / 2;
+          try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+          moveTo(e.clientX);
+        });
+        bar.addEventListener("pointermove", (e) => { if (grab !== null) moveTo(e.clientX); });
+        const end = () => { grab = null; };
+        bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+      }
+      function scaleNote(i) {
+        const n = scaleNotesNow()[i];
+        if (!n) return;
+        scale.hl = new Set([i]); scale.acc = {}; scale.pcs = [n.pc];
+        AU.ensureAudio(); AU.playKey(n.midi);
+        drawScale();
+      }
+      function scaleKey(midi) {
+        const pc = ((midi % 12) + 12) % 12, notes = scaleNotesNow();
+        scaleReset(); scale.pcs = [pc];
+        const inKey = notes.map((n, i) => (n.pc === pc ? i : -1)).filter((i) => i >= 0);
+        if (inKey.length) inKey.forEach((i) => scale.hl.add(i));
+        else {
+          const sp = G.spellOutside(pc, scale.fifths);
+          if (sp) notes.forEach((n, i) => { if (G.STEPS.indexOf(n.step) === sp.step) { scale.hl.add(i); scale.acc[i] = sp.acc; } });
+        }
+        AU.ensureAudio(); AU.playKey(midi);
+        drawScale(); scaleShow();
+      }
+      $("scaleStaff").addEventListener("click", (e) => {
+        const g = e.target.closest && e.target.closest(".sn");
+        if (g) scaleNote(+g.dataset.i);
+      });
+      document.querySelectorAll("#scaleClef .tab").forEach((b) => b.addEventListener("click", () => {
+        scale.staff = b.dataset.staff; scaleReset(); renderScaleView(); scaleCentre(scaleRefIndex());
+      }));
+      $("scaleKey").addEventListener("change", (e) => { scale.fifths = +e.target.value; scaleReset(); drawScale(); });
+      // From the result screen: the staff of the game just played, C major. From the title: treble, C major.
+      function openScale(g, from) {
+        const q = g && g.questions && g.questions[0];
+        scale.staff = q && q.staff === "bass" ? "bass" : "treble";
+        scale.fifths = 0; scaleReset();
+        show("scrScale", from);
+        scaleCentre(scaleRefIndex());
+      }
+      $("scaleTitleBtn").addEventListener("click", () => { AU.ensureAudio(); openScale(null, "scrTitle"); });
+
+      function pressLook(id, m) {
+        const b = $(id).querySelector('.key[data-midi="' + m + '"]');
+        if (b) { b.classList.add("down"); setTimeout(() => b.classList.remove("down"), 120); }
+      }
       // Computer keys: A W S E D F T G Y H U J = C4 … B4 (the keys on screen) (not while a menu or dialog is open, or in a form field)
       const KEYMAP = { a: 60, w: 61, s: 62, e: 63, d: 64, f: 65, t: 66, g: 67, y: 68, h: 69, u: 70, j: 71 };
       document.addEventListener("keydown", (e) => {
@@ -1441,12 +1673,15 @@
         if (!$("settingsMenu").hidden || document.querySelector("dialog[open]")) return;
         const tag = e.target && e.target.tagName;
         if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+        if (!$("scrScale").hidden) {
+          const m = KEYMAP[e.key.toLowerCase()];
+          if (m) { e.preventDefault(); scaleKey(m); pressLook("scaleKb", m); }
+          return;
+        }
         if ($("scrPlay").hidden) return;
         const m = KEYMAP[e.key.toLowerCase()];
         if (m) {
-          e.preventDefault(); onKey(m);
-          const b = $("keyboard").querySelector('.key[data-midi="' + m + '"]');
-          if (b) { b.classList.add("down"); setTimeout(() => b.classList.remove("down"), 120); }
+          e.preventDefault(); onKey(m); pressLook("keyboard", m);
         } else if (e.key === "Escape") $("quitBtn").click();
       });
 

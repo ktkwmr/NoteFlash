@@ -205,3 +205,36 @@ export function isCorrect(question, pcs) {
   for (const p of got) if (!want.has(p)) return false;
   return true;
 }
+
+// ---------- Scale view (the "Check the scale" screen) ----------
+// Every note the game can ask on a staff (the lowest and highest of all levels), in a key, low → high
+export function scaleRange(staff) {
+  let lo = Infinity, hi = -Infinity;
+  for (const lv of Object.values(LEVELS)) {
+    const r = lv.range[staff];
+    if (!r) continue;
+    lo = Math.min(lo, parseD(r[0])); hi = Math.max(hi, parseD(r[1]));
+  }
+  return [lo, hi];
+}
+export function scaleNotes(staff, fifths) {
+  const [lo, hi] = scaleRange(staff), out = [];
+  for (let d = lo; d <= hi; d++) out.push(makeNote(d, keyAlter(((d % 7) + 7) % 7, fifths), fifths));
+  return out;
+}
+// A pitch class the key leaves out: the letter and the accidental to write it with. A natural that
+// cancels the key signature first (F♮ in G major), otherwise ♯ in sharp keys and C major, ♭ in flat
+// keys. Never E♯ B♯ F♭ C♭. null when the key has the pitch class.
+export function spellOutside(pc, fifths) {
+  const cands = [];
+  for (let i = 0; i < 7; i++) {
+    const ka = keyAlter(i, fifths);
+    if (((SEMI[i] + ka) % 12 + 12) % 12 === pc) return null;
+    for (const a of [-1, 0, 1]) {
+      if (a === ka || excluded(i, a) || ((SEMI[i] + a) % 12 + 12) % 12 !== pc) continue;
+      cands.push({ step: i, alter: a, acc: a === 0 ? "natural" : a === 1 ? "sharp" : "flat" });
+    }
+  }
+  const want = fifths < 0 ? "flat" : "sharp";
+  return cands.find((c) => c.acc === "natural") || cands.find((c) => c.acc === want) || cands[0] || null;
+}
