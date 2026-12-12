@@ -74,7 +74,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   const { page, ctx, errors } = await newPage(viewport);
   const w = viewport.width;
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/title-${w}.png` });
-  // Check the scale from the title: treble, back to the title
+  // See the notes on the keys from the title: treble, back to the title
   await page.click("#scaleTitleBtn");
   ok(await page.isVisible("#scrScale") && (await page.locator("#scaleStaff .sn").count()) === 17, `${w}: scale screen from the title`);
   await page.locator("[data-back]:visible").click();
@@ -101,7 +101,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   ok(!(await page.isVisible("#shareDlg")), `${w}: no new-record dialog on the first try`);
   ok(!/\d/.test(await page.locator(".review li b").first().textContent()), `${w}: answers without an octave number`);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/result-${w}.png`, fullPage: true });
-  // Check the scale: every note of the game on the staff, linked to the keyboard both ways
+  // See the notes on the keys: every note of the game on the staff, linked to the keyboard both ways
   await page.click("#scaleBtn");
   ok(await page.isVisible("#scrScale"), `${w}: scale screen opens from the result`);
   ok((await page.locator("#scaleStaff .sn").count()) === 17, `${w}: treble A3–C6, 17 notes`);

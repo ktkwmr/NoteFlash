@@ -175,7 +175,7 @@
     .pick-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 22px; font-size: 13px; color: var(--muted); }
     .pick-line b { color: var(--ink); }
 
-    /* Check the scale */
+    /* See the notes on the keys */
     .scale-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
     .scale-controls .tabs { flex: 1 1 240px; max-width: 360px; }
     .scale-controls .field { flex: 1 1 200px; }
@@ -356,7 +356,7 @@
         </div>
         <div class="title-main">
           <button type="button" class="btn primary big" id="startBtn" data-i18n="title.start">시작</button>
-          <button type="button" class="btn" id="scaleTitleBtn" data-i18n="result.scale">음계 확인</button>
+          <button type="button" class="btn" id="scaleTitleBtn" data-i18n="result.scale">음표와 건반 보기</button>
           <div class="row">
             <button type="button" class="btn" id="recordsBtn" data-i18n="title.records">기록</button>
             <button type="button" class="btn" id="settingsScrBtn" data-i18n="title.settings">설정</button>
@@ -416,19 +416,19 @@
         <div class="row">
           <button type="button" class="btn primary" id="retryBtn" data-i18n="result.retry">다시 하기</button>
           <button type="button" class="btn" id="nextBtn" data-i18n="result.next">다음 레벨</button>
-          <button type="button" class="btn" id="scaleBtn" data-i18n="result.scale">음계 확인</button>
           <button type="button" class="btn" id="toStagesBtn" data-i18n="result.stages">스테이지 선택</button>
           <button type="button" class="btn" id="toHomeBtn" data-i18n="result.home">타이틀</button>
+          <button type="button" class="btn" id="scaleBtn" data-i18n="result.scale">음표와 건반 보기</button>
         </div>
         <h3 data-i18n="result.review">돌아보기</h3>
         <ol class="review" id="review"></ol>
       </div>
 
-      <!-- 4b. Check the scale: every note of the game on a staff, in a chosen key, linked to the keyboard -->
+      <!-- 4b. See the notes on the keys: every note of the game on a staff, in a chosen key, linked to the keyboard -->
       <div class="screen scale" id="scrScale" hidden>
         <div class="screen-head">
           <button type="button" class="btn icon-btn" data-back aria-label="뒤로" data-i18n-attr="aria-label:back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg></button>
-          <h2 data-i18n="scale.title">음계 확인</h2>
+          <h2 data-i18n="scale.title">음표와 건반 보기</h2>
         </div>
         <div class="scale-controls">
           <div class="tabs" id="scaleClef" role="group" aria-label="음자리표" data-i18n-attr="aria-label:scale.clef">
@@ -675,8 +675,8 @@
           "key.name": "{name}",
           "staff.label": "A staff with the notes to name",
           "result.title": "Result",
-          "result.scale": "Check the scale",
-          "scale.title": "Check the scale",
+          "result.scale": "See the notes on the keys",
+          "scale.title": "See the notes on the keys",
           "scale.clef": "Clef",
           "scale.key": "Key",
           "scale.hint": "Tap a note to hear it and see its key. Press a key to see its notes; a sharp, flat, or natural appears when the key is not in the scale.",
@@ -842,8 +842,8 @@
           "key.name": "{name}",
           "staff.label": "答える音符が書かれた五線譜",
           "result.title": "結果",
-          "result.scale": "音階を確認",
-          "scale.title": "音階を確認",
+          "result.scale": "音符と鍵盤を見てみる",
+          "scale.title": "音符と鍵盤を見てみる",
           "scale.clef": "音部記号",
           "scale.key": "調",
           "scale.hint": "音符をタップすると、その鍵盤に色が付いて音が鳴ります。鍵盤を押すと、その音の音符に色が付きます。調にない音なら ♯・♭・♮ が出ます。",
@@ -1009,8 +1009,8 @@
           "key.name": "{name}",
           "staff.label": "맞힐 음표가 그려진 오선보",
           "result.title": "결과",
-          "result.scale": "음계 확인",
-          "scale.title": "음계 확인",
+          "result.scale": "음표와 건반 보기",
+          "scale.title": "음표와 건반 보기",
           "scale.clef": "음자리표",
           "scale.key": "조",
           "scale.hint": "음표를 누르면 그 건반에 색이 칠해지고 소리가 납니다. 건반을 누르면 그 음의 음표에 색이 칠해집니다. 조에 없는 음이면 ♯·♭·♮가 나옵니다.",
@@ -1537,7 +1537,7 @@
       $("toStagesBtn").addEventListener("click", () => show("scrStages", "scrTitle"));
       $("toHomeBtn").addEventListener("click", () => show("scrTitle"));
 
-      // ---------- Check the scale ----------
+      // ---------- See the notes on the keys ----------
       // Every note the game can ask on one staff, in the chosen key. A note: lights its key and sounds at
       // its written height. A key: lights its notes; a key the scale leaves out shows ♯ / ♭ / ♮ beside
       // the notes of the letter it is written with (generator.mjs spellOutside).

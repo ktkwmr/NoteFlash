@@ -42,9 +42,9 @@ ${shot("en", "play", "The play screen: a treble staff with a whole note on a led
   <li><b>Score</b>: ${BASE_POINTS} points for each right answer, plus ${POINTS_PER_TENTH} point for each 0.1 second left. From ${c3.from} right answers in a row the points are ×${c3.mult}, from ${c6.from} in a row ×${c6.mult}.</li>
   <li><b>Rank</b>: <b>S</b> – all ${QUESTIONS} right and fast (on average within ${S}% of the time); <b>A</b> – ${RANK_A} or more right; <b>B</b> – ${RANK_B} or more; <b>C</b> – fewer. A or S clears the level.</li>
 </ul>
-${shot("en", "result", "The result screen: rank A, score 1416, 8 of 10 right, average time 0.2 seconds, best combo 4, with the notes New record, Cleared, and Lv2 is open, and the buttons Next level, Play again, Check the scale, Stages, and Title.", "Below the buttons, “Review” shows every question with its answer and your time.")}
+${shot("en", "result", "The result screen: rank A, score 1416, 8 of 10 right, average time 0.2 seconds, best combo 4, with the notes New record, Cleared, and Lv2 is open, and the buttons Next level, Play again, Stages, Title, and See the notes on the keys.", "Below the buttons, “Review” shows every question with its answer and your time.")}
 <p>If you beat your best score with rank S on a later try, a congratulation message appears with a button to share your result.</p>
-<p><b>Check the scale</b> (also on the title screen, under Start) shows every note of the game on a staff, with a keyboard below. Choose the clef and the key: tap a note to hear it and light its key, or press a key to light its notes. A key that is not in the chosen key shows its sharp, flat, or natural beside the notes.</p>
+<p><b>See the notes on the keys</b> (also on the title screen, under Start) shows every note of the game on a staff, with a keyboard below. Choose the clef and the key: tap a note to hear it and light its key, or press a key to light its notes. A key that is not in the chosen key shows its sharp, flat, or natural beside the notes.</p>
 
 <h2 id="levels">4. The ten levels</h2>
 <p>Each level adds one new thing, so the step from one level to the next stays small: a wider range, then ledger lines, the bass clef, both clefs mixed, key signatures, a few accidentals, and finally the grand staff.</p>
@@ -102,9 +102,9 @@ ${shot("ja", "play", "プレイ画面。ト音記号の五線の下の加線に�
   <li><b>スコア</b>：正解 1 問で ${BASE_POINTS} 点に、残り時間 0.1 秒ごとに ${POINTS_PER_TENTH} 点を足します。${c3.from} 問連続正解から ×${c3.mult}、${c6.from} 問連続から ×${c6.mult}。</li>
   <li><b>ランク</b>：<b>S</b> は ${QUESTIONS} 問すべて正解で、平均回答時間が制限時間の ${S}% 以内。<b>A</b> は ${RANK_A} 問以上、<b>B</b> は ${RANK_B} 問以上、<b>C</b> はそれ未満。A 以上でクリアです。</li>
 </ul>
-${shot("ja", "result", "結果画面。ランク A、スコア 1416、正解数 8/10、平均回答時間 0.2 秒、最大コンボ 4。自己ベスト更新・クリア・Lv2 が開きました の表示と、次のレベル・もう一度・音階を確認・ステージ選択・タイトルのボタン。", "ボタンの下の「振り返り」で、全問の答えと回答時間を見られます。")}
+${shot("ja", "result", "結果画面。ランク A、スコア 1416、正解数 8/10、平均回答時間 0.2 秒、最大コンボ 4。自己ベスト更新・クリア・Lv2 が開きました の表示と、次のレベル・もう一度・ステージ選択・タイトル・音符と鍵盤を見てみるのボタン。", "ボタンの下の「振り返り」で、全問の答えと回答時間を見られます。")}
 <p>2 回目以降の挑戦で、S ランクで自己ベストを更新すると、お祝いのメッセージと結果をシェアするボタンが出ます。</p>
-<p><b>音階を確認</b>（タイトル画面のスタートの下にもあります）では、ゲームに出るすべての音符が五線譜に並び、その下に鍵盤が出ます。音部記号と調を選び、音符をタップするとその音が鳴って鍵盤に色が付きます。鍵盤を押すと、その音の音符に色が付きます。選んだ調にない音なら、♯・♭・♮ が音符の横に出ます。</p>
+<p><b>音符と鍵盤を見てみる</b>（タイトル画面のスタートの下にもあります）では、ゲームに出るすべての音符が五線譜に並び、その下に鍵盤が出ます。音部記号と調を選び、音符をタップするとその音が鳴って鍵盤に色が付きます。鍵盤を押すと、その音の音符に色が付きます。選んだ調にない音なら、♯・♭・♮ が音符の横に出ます。</p>
 
 <h2 id="levels">4. 10 のレベル</h2>
 <p>1 レベルで新しく入るものは 1 つだけなので、段差は小さくなっています。音域が広がり、加線、ヘ音記号、両方の記号の混在、調号、少しの臨時記号、最後に大譜表です。</p>
@@ -162,9 +162,9 @@ ${shot("ko", "play", "플레이 화면. 높은음자리표 오선 아래 덧줄�
   <li><b>점수</b>: 정답 한 문제에 ${BASE_POINTS}점, 남은 시간 0.1초마다 ${POINTS_PER_TENTH}점을 더합니다. ${c3.from}문제 연속 정답부터 ×${c3.mult}, ${c6.from}문제 연속부터 ×${c6.mult}.</li>
   <li><b>랭크</b>: <b>S</b>는 ${QUESTIONS}문제 모두 정답이고 평균 응답 시간이 제한 시간의 ${S}% 이내. <b>A</b>는 ${RANK_A}문제 이상, <b>B</b>는 ${RANK_B}문제 이상, <b>C</b>는 그 미만. A 이상이면 클리어입니다.</li>
 </ul>
-${shot("ko", "result", "결과 화면. 랭크 A, 점수 1416, 정답 8/10, 평균 응답 시간 0.2초, 최대 콤보 4. 최고 기록 경신·클리어·Lv2가 열렸습니다 표시와 다음 레벨·다시 하기·음계 확인·스테이지 선택·타이틀 버튼.", "버튼 아래의 '돌아보기'에서 모든 문제의 답과 응답 시간을 볼 수 있습니다.")}
+${shot("ko", "result", "결과 화면. 랭크 A, 점수 1416, 정답 8/10, 평균 응답 시간 0.2초, 최대 콤보 4. 최고 기록 경신·클리어·Lv2가 열렸습니다 표시와 다음 레벨·다시 하기·스테이지 선택·타이틀·음표와 건반 보기 버튼.", "버튼 아래의 '돌아보기'에서 모든 문제의 답과 응답 시간을 볼 수 있습니다.")}
 <p>두 번째 도전부터 S 랭크로 최고 기록을 경신하면 축하 메시지와 결과 공유 버튼이 나옵니다.</p>
-<p><b>음계 확인</b>(타이틀 화면의 시작 아래에도 있습니다)에서는 게임에 나오는 모든 음표가 오선보에 늘어서고 그 아래에 건반이 나옵니다. 음자리표와 조를 고르고 음표를 누르면 그 음이 울리고 건반에 색이 칠해집니다. 건반을 누르면 그 음의 음표에 색이 칠해집니다. 고른 조에 없는 음이면 ♯·♭·♮가 음표 옆에 나옵니다.</p>
+<p><b>음표와 건반 보기</b>(타이틀 화면의 시작 아래에도 있습니다)에서는 게임에 나오는 모든 음표가 오선보에 늘어서고 그 아래에 건반이 나옵니다. 음자리표와 조를 고르고 음표를 누르면 그 음이 울리고 건반에 색이 칠해집니다. 건반을 누르면 그 음의 음표에 색이 칠해집니다. 고른 조에 없는 음이면 ♯·♭·♮가 음표 옆에 나옵니다.</p>
 
 <h2 id="levels">4. 10단계 레벨</h2>
 <p>한 레벨에서 새로 들어오는 것은 하나뿐이라 단계 사이의 차이가 작습니다. 음역이 넓어지고, 덧줄, 낮은음자리표, 두 자리표의 혼합, 조표, 약간의 임시표, 마지막으로 큰보표입니다.</p>
