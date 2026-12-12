@@ -108,6 +108,10 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
   await page.locator('#scaleStaff .sn[data-i="2"] .hit').click(); // C4
   ok(await page.evaluate(() => document.querySelector('#scaleKb .key[data-midi="60"]').classList.contains("sel")), `${w}: a note lights its key`);
   ok(await page.evaluate(() => document.querySelector('#scaleStaff .sn[data-i="2"]').classList.contains("hl")), `${w}: and itself`);
+  // Treble: a key shows its note in the keyboard's octave (C → the lower C, C4)
+  await page.evaluate(() => { const b = document.getElementById("scaleStaff"); b.scrollLeft = b.scrollWidth; });
+  await page.locator('#scaleKb .key[data-midi="60"]').dispatchEvent("pointerdown", { pointerId: 9, button: 0, isPrimary: true });
+  ok(await page.evaluate(() => { const b = document.querySelector('#scaleStaff .sn[data-i="2"]').getBoundingClientRect(), r = document.getElementById("scaleStaff").getBoundingClientRect(); return b.left >= r.left - 1 && b.right <= r.right + 1; }), `${w}: the C key shows C4 on the treble staff`);
   await page.selectOption("#scaleKey", "1"); // G major
   await page.locator('#scaleKb .key[data-midi="66"]').dispatchEvent("pointerdown", { pointerId: 1, button: 0, isPrimary: true });
   ok((await page.locator("#scaleStaff .sn.hl").count()) === 2 && !(await page.locator("#scaleStaff .acc").count()), `${w}: F♯ key in G lights the F notes, no accidental`);

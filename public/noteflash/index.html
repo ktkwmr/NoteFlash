@@ -1584,7 +1584,7 @@
       function scaleReset() { scale.hl = new Set(); scale.acc = {}; scale.pcs = []; }
       // Bring the first lit note into view (the staff scrolls sideways on a phone)
       // The note of each clef's own line (treble G4, bass F3: the second line from the top): the view
-      // centres on it when the screen opens, and a key shows its lit note nearest to it (2026-12-12)
+      // centres on it when the screen opens (2026-12-12)
       const SCALE_REF = { treble: "G4", bass: "F3" };
       function scaleCentre(i) {
         const box = $("scaleStaff"), g = box.querySelector('.sn[data-i="' + i + '"]');
@@ -1594,11 +1594,13 @@
         scaleBar();
       }
       function scaleRefIndex() { const ref = G.parseD(SCALE_REF[scale.staff]); return scaleNotesNow().findIndex((n) => n.d === ref); }
+      // Treble: the note in the keyboard's own octave (C4–B4; C is the lower C, 2026-12-12). Bass: the
+      // lit note nearest to F3
       function scaleShow() {
-        const notes = scaleNotesNow(), ref = G.parseD(SCALE_REF[scale.staff]);
-        let best = -1;
-        scale.hl.forEach((i) => { if (best < 0 || Math.abs(notes[i].d - ref) < Math.abs(notes[best].d - ref)) best = i; });
-        if (best >= 0) scaleCentre(best);
+        const notes = scaleNotesNow(), ref = G.parseD(SCALE_REF[scale.staff]), lit = [...scale.hl];
+        let best = scale.staff === "treble" ? lit.find((i) => notes[i].octave === 4) : undefined;
+        if (best === undefined) lit.forEach((i) => { if (best === undefined || Math.abs(notes[i].d - ref) < Math.abs(notes[best].d - ref)) best = i; });
+        if (best !== undefined) scaleCentre(best);
       }
       // The scroll bar under the notes: its thumb follows the scroll; drag it or tap the track
       function scaleBar() {
