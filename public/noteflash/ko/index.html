@@ -123,7 +123,9 @@
     .hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 10px 0 4px; }
     .hero .logo { font-size: 34px; font-weight: 800; letter-spacing: .02em; margin: 0; }
     .hero p { margin: 0; color: var(--muted); }
-    .hero .silent-ok { margin-top: 4px; padding: 3px 12px; border: 1px solid var(--line-strong); border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--ink); }
+    /* A note, not a button: plain text with an icon (no border, no fill, no pointer) */
+    .hero .silent-ok { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .hero .silent-ok svg { flex: none; }
     .title-main { display: grid; gap: 12px; max-width: 520px; width: 100%; margin: 0 auto; }
 
     /* Tabs (modes) and the normal / HARD switch */
@@ -330,7 +332,7 @@
         <div class="hero">
           <p class="logo">NoteFlash</p>
           <p data-i18n="title.tag">음표를 읽고 건반을 누르세요. 얼마나 빨리 맞힐 수 있을까요?</p>
-          <p class="silent-ok" data-i18n="title.silent">소리를 꺼도 할 수 있어요. 지하철에서도</p>
+          <p class="silent-ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg><span data-i18n="title.silent">소리를 꺼도 할 수 있어요. 지하철에서도</span></p>
         </div>
         <div class="title-main">
           <button type="button" class="btn primary big" id="startBtn" data-i18n="title.start">시작</button>
