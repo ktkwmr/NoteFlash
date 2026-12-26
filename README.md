@@ -69,8 +69,8 @@ NODE_PATH=$(npm root -g) node scripts/test/e2e.mjs   # Playwright: plays every s
 
 ## Privacy / プライバシー
 
-The game runs in your browser; answers and records are not sent anywhere. The site is served by Cloudflare (access logs) and counts page views with Cloudflare Web Analytics (no cookies). See the [privacy policy](https://ktkwmr.com/noteflash/privacy/).
-ゲームはブラウザの中で動き、答えや記録はどこにも送りません。配信は Cloudflare（アクセスログ）、閲覧数は Cloudflare Web Analytics（Cookie なし）で数えます。詳しくは[プライバシーポリシー](https://ktkwmr.com/noteflash/ja/privacy/)。
+The game runs in your browser; answers and records are not sent anywhere. The site is served by Cloudflare (access logs) and counts page views with Cloudflare Web Analytics (no cookies). See the [privacy policy](https://ktkwmr.com/privacy/#noteflash).
+ゲームはブラウザの中で動き、答えや記録はどこにも送りません。配信は Cloudflare（アクセスログ）、閲覧数は Cloudflare Web Analytics（Cookie なし）で数えます。詳しくは[プライバシーポリシー](https://ktkwmr.com/ja/privacy/#noteflash)。
 
 ## License / ライセンス
 

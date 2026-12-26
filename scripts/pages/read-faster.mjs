@@ -36,7 +36,7 @@ const triads = (lang, title) =>
 
 export default {
   slug: "read-faster",
-  modified: "2026-12-11",
+  modified: "2026-12-12",
   en: {
     title: "How to Read Notes Faster: Landmark Notes, Steps and Skips, Short Practice",
     heading: "How to read notes faster",

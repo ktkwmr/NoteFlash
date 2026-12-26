@@ -71,7 +71,7 @@ const accLv = LEVEL_IDS.find((id) => LEVELS[id].accidental > 0);
 
 export default {
   slug: "key-signatures",
-  modified: "2026-12-11",
+  modified: "2026-12-12",
   en: {
     title: "How to Read Key Signatures Quickly: The Order of Sharps and Flats",
     heading: "Reading key signatures quickly",
