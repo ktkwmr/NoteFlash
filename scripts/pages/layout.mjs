@@ -9,6 +9,26 @@ export const PUBLISHED = "2026-12-10";
 
 export const pagePath = (lang, slug) => APP_PATH[lang] + slug + "/";
 
+// One About page and one privacy policy cover every app on ktkwmr.com (ktkwmr/ktkwmr.com, scripts/pages/about.mjs and
+// privacy.mjs). What is particular to this app is in its app-notes.mjs, shown under #noteflash.
+export const ABOUT_PATH = { en: "/about/", ja: "/ja/about/", ko: "/noteflash/ko/about/" };
+export const PRIVACY_PATH = { en: "/privacy/#noteflash", ja: "/ja/privacy/#noteflash", ko: "/noteflash/ko/privacy/" };
+const INFO_NAV = { en: ["About", "Privacy policy"], ja: ["運営者情報", "プライバシーポリシー"], ko: ["운영자 정보", "개인정보 처리방침"] };
+
+// Under the title of every article: who checked it, and when it last changed (`modified` of the page)
+const BYLINE = {
+  en: (date) => `Edited and checked by <a href="${ABOUT_PATH.en}">ktkwmr</a>, a software engineer who sings, plays guitar, and writes songs · Updated ${date}`,
+  ja: (date) => `編集・確認：<a href="${ABOUT_PATH.ja}">ktkwmr</a>（歌・ギター・作曲をするソフトウェアエンジニア） · 更新日：${date}`,
+  ko: (date) => `편집·확인: <a href="${ABOUT_PATH.ko}">ktkwmr</a> · 업데이트: ${date}`,
+};
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function byline(lang, page) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(page.modified || "")) throw new Error(`scripts/pages/${page.slug}.mjs: set modified to the date of the last change`);
+  const [y, m, d] = page.modified.split("-").map(Number);
+  const text = lang === "en" ? `${MONTHS[m - 1]} ${d}, ${y}` : lang === "ja" ? `${y}年${m}月${d}日` : `${y}년 ${m}월 ${d}일`;
+  return `      <p class="byline">${BYLINE[lang](`<time datetime="${page.modified}">${text}</time>`)}</p>\n`;
+}
+
 // A table that may be wider than a phone screen: edge shadows plus a hint shown on phones
 export const wideTable = (lang, table) =>
   `<p class="scroll-hint" aria-hidden="true">${UI[lang].scrollHint}</p>
@@ -105,6 +125,7 @@ const CSS = `
 
     main { max-width: 760px; margin: 0 auto; padding: 40px 16px 24px; }
     h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.35; letter-spacing: -0.01em; }
+    .byline { margin: 0 0 20px; color: var(--subtle); font-size: 13px; line-height: 1.6; }
     .lead { margin: 0 0 32px; color: var(--muted); font-size: 17px; }
     h2 { margin: 48px 0 12px; padding-top: 8px; font-size: 22px; line-height: 1.4; }
     h3 { margin: 32px 0 8px; font-size: 18px; line-height: 1.5; }
@@ -198,7 +219,13 @@ const CSS = `
     }`;
 
 // pages: [{ slug, [lang]: { nav } }] in footer order
-export function renderPage({ lang, page, pages, infoPages = [], body, jsonLd }) {
+// The languages a page is written for: all of LANGS, or the page's own `langs`
+export const pageLangs = (page) => page.langs || LANGS;
+// This page in another language. A page this app does not have in that language is somewhere else on ktkwmr.com:
+// page.elsewhere = { en: path, ja: path }
+export const urlIn = (lang, page) => (pageLangs(page).includes(lang) ? pagePath(lang, page.slug) : page.elsewhere[lang]);
+
+export function renderPage({ lang, page, pages, body, jsonLd }) {
   const ui = UI[lang];
   const t = page[lang];
   const others = LANGS.filter((l) => l !== lang);
@@ -209,7 +236,7 @@ export function renderPage({ lang, page, pages, infoPages = [], body, jsonLd }) 
   const nav = pages
     .map((p) => {
       const current = p.slug === page.slug ? ' aria-current="page"' : "";
-      return `          <li><a href="${pagePath(lang, p.slug)}"${current}>${escapeHtml(p[lang].nav)}</a></li>`;
+      return `          <li><a href="${urlIn(lang, p)}"${current}>${escapeHtml(p[lang].nav)}</a></li>`;
     })
     .join("\n");
 
@@ -225,8 +252,8 @@ export function renderPage({ lang, page, pages, infoPages = [], body, jsonLd }) 
   <title>${escapeHtml(fullTitle)}</title>
   <meta name="description" content="${escapeHtml(t.description)}" />
   <link rel="canonical" href="${url}" />
-${LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${ORIGIN + pagePath(l, page.slug)}" />`).join("\n")}
-  <link rel="alternate" hreflang="x-default" href="${enUrl}" />
+${pageLangs(page).map((l) => `  <link rel="alternate" hreflang="${l}" href="${ORIGIN + pagePath(l, page.slug)}" />`).join("\n")}
+${pageLangs(page).includes("en") ? `  <link rel="alternate" hreflang="x-default" href="${enUrl}" />` : ""}
   <meta property="og:type" content="${page.info ? "website" : "article"}" />
   <meta property="og:site_name" content="NoteFlash" />
   <meta property="og:title" content="${escapeHtml(t.title)}" />
@@ -249,7 +276,7 @@ ${JSON.stringify(jsonLd, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "  ")}
     <div class="inner">
       <a class="brand" href="${APP_PATH[lang]}">${MARK}<span>NoteFlash</span></a>
       <nav class="head-links" aria-label="${ui.site}">
-${others.map((l) => `        <a class="lang" href="${pagePath(l, page.slug)}" hreflang="${l}" lang="${l}">${UI[l].label}</a>`).join("\n")}
+${others.map((l) => `        <a class="lang" href="${urlIn(l, page)}" hreflang="${l}" lang="${l}">${UI[l].label}</a>`).join("\n")}
         <a class="btn" href="${APP_PATH[lang]}">${ui.openApp}</a>
       </nav>
     </div>
@@ -257,7 +284,7 @@ ${others.map((l) => `        <a class="lang" href="${pagePath(l, page.slug)}" hr
   <main>
     <article>
       <h1>${escapeHtml(t.heading || t.title)}</h1>
-${body.trim()}
+${page.info ? "" : byline(lang, page)}${body.trim()}
     </article>
     <aside class="cta">
       <h2>${ui.cta}</h2>
@@ -275,7 +302,8 @@ ${nav}
       </nav>
 ` : ""}      <p class="meta">
         <span>${ui.footer}</span>
-${infoPages.map((p) => `        <a href="${pagePath(lang, p.slug)}"${p.slug === page.slug ? ' aria-current="page"' : ""}>${escapeHtml(p[lang].nav)}</a>`).join("\n")}
+        <a href="${ABOUT_PATH[lang]}">${INFO_NAV[lang][0]}</a>
+        <a href="${PRIVACY_PATH[lang]}">${INFO_NAV[lang][1]}</a>
         <a href="https://github.com/ktkwmr/NoteFlash" rel="noopener">${ui.source}</a>
         <a href="https://github.com/ktkwmr/NoteFlash/issues" rel="noopener">${ui.feedback}</a>
         <a href="${ui.homeUrl}">${ui.home}</a>

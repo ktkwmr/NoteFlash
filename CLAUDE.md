@@ -43,8 +43,10 @@
 - 記録は `localStorage` の `noteflash-state`（`storage.mjs`。読み込んだ値は検証してから使う）。形を変えるときは `v` を上げ、古い形を読めるようにする。
 - 音（`audio.mjs`）は iPhone のマナーモード対策（`audioSession.type = "playback"`・無音の `<audio>`）と、running のまま時計が止まる context の作り直し（ベースライン 9-19・9-22）を入れている。iPhone の実機での確認はユーザーに頼む。
 - 記事（ベースライン §10）: 遊び方・FAQ・知識記事 3 本（2026-12-11）。PR のプレビューで人が読んでからマージする（観点は `docs/article-review.md`）。FAQ に「広告なし」と書いているので、広告を入れるときは直す。記事を足したら `build-pages.mjs` の `PAGES`、アプリのフッター（`I18N` の `foot.guides`）、ktkwmr.com の `home.mjs` の `guides` も直す。
-- 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（`scripts/pages/privacy.mjs`、アプリ内の `privacy.body`、README）を同じ PR で直す。
+- 外部ホストを足したら `public/_headers` の CSP と、プライバシーの説明（アプリ内の `privacy.body`、README）を同じ PR で直し、`ktkwmr/ktkwmr.com` の `scripts/pages/app-notes.mjs`（ポリシーの元データ）を直す PR も出す。
 - トップページ（https://ktkwmr.com/）のアプリ一覧にこのアプリを載せる（`ktkwmr/ktkwmr.com` の `scripts/pages/home.mjs` の `APPS`・`ICON`・`PREVIEW`・`tags`、`public/robots.txt` の `Sitemap:` 行）。アプリ名・説明・アイコンを変えたら、そちらにも PR を出す（ベースライン §2-16）。
 - 作業はブランチ → PR → Cloudflare のプレビュービルド確認 → squash マージ。
 - 動作確認: `npm test`、`npm run check`、`npx wrangler dev` ＋ `scripts/test/e2e.mjs`（Playwright の Chromium。`_headers` の CSP を付けて配信し、390×844・1280×800・844×390 で全画面を通す。CSP 違反・コンソールエラー 0 件）。Claude の環境では `NODE_PATH=$(npm root -g)` を付ける。
 - 本番サイト・Cloudflare 管理画面にはこの環境から届かないことが多い。確かめられなかったことは「未確認」と書き、ユーザーに確認手順を伝える。
+- 運営者情報とプライバシーポリシーは全アプリ共通の 1 ページ（`ktkwmr/ktkwmr.com` の `/about/`・`/privacy/`。2026-12-26 に統合）。このアプリの分は `/privacy/#noteflash` に出る。`/noteflash/about/`・`/noteflash/privacy/` は `public/_redirects` で転送する（韓国語の `ko/about/`・`ko/privacy/` だけはこのリポジトリに残っている。`langs: ['ko']`）。
+- 記事の内容を変えたら、そのページの `modified`（`scripts/pages/<slug>.mjs`）も直す。見出しの下の更新日、JSON-LD、sitemap の `lastmod` に出る。

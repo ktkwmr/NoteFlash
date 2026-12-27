@@ -23,12 +23,12 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderPage, ORIGIN, APP_PATH, PUBLISHED, LANGS, pagePath } from "./pages/layout.mjs";
+import { renderPage, ORIGIN, APP_PATH, PUBLISHED, LANGS, pagePath, pageLangs } from "./pages/layout.mjs";
 
 // Footer order
 const PAGES = ["guide", "faq", "read-faster", "bass-clef", "key-signatures"];
 // Site information (operator and privacy policy)
-const INFO_PAGES = ["about", "privacy"];
+const INFO_PAGES = ["about", "privacy"]; // Korean only; English and Japanese are ktkwmr.com/about/ and /privacy/
 
 const CHECK = process.argv.includes("--check");
 const PUBLIC = fileURLToPath(new URL("../public/", import.meta.url));
@@ -36,7 +36,7 @@ const PUBLIC = fileURLToPath(new URL("../public/", import.meta.url));
 async function load(slug) {
   const mod = (await import(`./pages/${slug}.mjs`)).default;
   if (mod.slug !== slug) throw new Error(`scripts/pages/${slug}.mjs: slug is "${mod.slug}"`);
-  for (const lang of LANGS) {
+  for (const lang of pageLangs(mod)) {
     for (const key of ["title", "description", "nav", "body"]) {
       if (!mod[lang] || !mod[lang][key]) throw new Error(`scripts/pages/${slug}.mjs: ${lang}.${key} is missing`);
     }
@@ -95,27 +95,32 @@ function jsonLdFor(lang, page) {
 
 const outputs = new Map();
 for (const page of [...pages, ...infoPages]) {
-  for (const lang of LANGS) {
+  for (const lang of pageLangs(page)) {
     const t = page[lang];
     const body = typeof t.body === "function" ? t.body() : t.body;
-    const html = renderPage({ lang, page, pages, infoPages, body, jsonLd: jsonLdFor(lang, page) });
+    const html = renderPage({ lang, page, pages, body, jsonLd: jsonLdFor(lang, page) });
     outputs.set(PUBLIC + pagePath(lang, page.slug).slice(1) + "index.html", html);
   }
 }
 
 // ---------- sitemap.xml ----------
+// The date of the last change, for the articles (the app page has none)
+const lastmod = (loc) => {
+  const page = pages.find((p) => loc.endsWith(`/${p.slug}/`));
+  return page ? `    <lastmod>${page.modified}</lastmod>\n` : "";
+};
 // Each entry: the paths of one page in each language (the app's ja/ and ko/ pages come from scripts/build-ja.mjs)
 const alternates = (paths) =>
   [
     ...Object.entries(paths).map(([l, path]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}${path}" />`),
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${paths.en}" />`,
+    ...(paths.en ? [`    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${paths.en}" />`] : []),
   ].join("\n");
 const urlEntries = [
   APP_PATH,
-  ...[...pages, ...infoPages].map((p) => Object.fromEntries(LANGS.map((l) => [l, pagePath(l, p.slug)]))),
+  ...[...pages, ...infoPages].map((p) => Object.fromEntries(pageLangs(p).map((l) => [l, pagePath(l, p.slug)]))),
 ]
   .flatMap((paths) =>
-    Object.values(paths).map((loc) => `  <url>\n    <loc>${ORIGIN}${loc}</loc>\n${alternates(paths)}\n  </url>`)
+    Object.values(paths).map((loc) => `  <url>\n    <loc>${ORIGIN}${loc}</loc>\n${lastmod(loc)}${alternates(paths)}\n  </url>`)
   )
   .join("\n");
 outputs.set(
