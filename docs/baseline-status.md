@@ -115,7 +115,7 @@
 | 9-10, 9-11 | 押したときの反応・ダイアログのフォーカス | ✅ | |
 | 9-12 | ステータスバーのにじみ | ✅ | ヘッダーは sticky。プレイ中はヘッダーを固定せず `body::before` の帯。iPhone 実機は未確認 |
 | 9-14 | アプリの下のサイトのフッター | ✅ | 記事の一覧（`foot.guides`）とポリシー・運営者情報など。遊び方のダイアログからもガイド・FAQ へ |
-| 9-18 | 関連アプリへのリンク | ✅ | Note Namer・Sheet Music Player。`related-apps.json` への追加は 👤（ベースラインの PR） |
+| 9-18 | 関連アプリへのリンク | ✅ | メイン機能の下の `<nav class="related">` に 3 つ。つながりの強い Note Namer・Note Chain（定義は webapp-baseline の `related-apps.json`、`node scripts/related-apps.mjs` で写す）と、`/more-apps.js`（ktkwmr/ktkwmr.com）がランダムに選ぶほかのアプリ（2026-12-30） |
 | 9-19, 9-20, 9-22 | iPhone の音 | ✅ | マナーモード対策・時計が止まった context の作り直し。実機は 👤 待ち |
 | 9-25 | 押せるものと押せないものを見た目で分ける | ✅ | タイトル画面の「音を消しても遊べる」は枠なし・消音アイコン付きの文字（`.silent-ok`）。押せるものはボタン・タブ・鍵盤・矢印付きのリンク |
 
